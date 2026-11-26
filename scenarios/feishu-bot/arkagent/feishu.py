@@ -326,12 +326,12 @@ class FeishuSender:
         self._bot_open_id = str((bot or {}).get("open_id") or "")
         return self._bot_open_id
 
-    def ensure_doc_editor(self, doc_token: str, open_id: str) -> str:
-        """Grant edit access to a generated Docx without downgrading existing access."""
+    def ensure_doc_manager(self, doc_token: str, open_id: str) -> str:
+        """Grant and verify full access to a generated Docx."""
         from lark_channel import AccessTokenType, BaseRequest, HttpMethod
 
         if not doc_token.isascii() or not doc_token.isalnum() or not open_id.startswith("ou_"):
-            raise ValueError("报告文档 token 或编辑者 open_id 无效")
+            raise ValueError("报告文档 token 或管理员 open_id 无效")
         members = f"/open-apis/drive/v1/permissions/{doc_token}/members"
 
         def request(method, path, body=None):
@@ -354,16 +354,16 @@ class FeishuSender:
                          and m.get("perm_type") in (None, "container", "single_page")), None)
 
         current = permission()
-        if current in ("edit", "full_access"):
+        if current == "full_access":
             return current
-        body = {"member_type": "openid", "perm": "edit"}
+        body = {"member_type": "openid", "perm": "full_access"}
         if current:
             request(HttpMethod.PUT, f"{members}/{open_id}", body)
         else:
             request(HttpMethod.POST, members, {**body, "member_id": open_id, "type": "user"})
         current = permission()
-        if current not in ("edit", "full_access"):
-            raise RuntimeError("飞书报告编辑权限回读未确认")
+        if current != "full_access":
+            raise RuntimeError("飞书报告管理权限回读未确认")
         return current
 
     def list_chat_members(self, chat_id: str) -> list[tuple[str, str]]:
