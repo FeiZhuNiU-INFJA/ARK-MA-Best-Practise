@@ -18,6 +18,12 @@ def topic(term="好用", ids=None):
             "rationale": "依据原词和已读原帖，不推算总体成效。", "post_ids": ids or []}
 
 
+def model_topic(term_id=1, ids=None):
+    value = topic(ids=ids)
+    del value["terms"]
+    return {**value, "term_ids": [term_id]}
+
+
 class TestWordcloudAdapter(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -77,7 +83,7 @@ class TestWordcloudAdapter(unittest.TestCase):
         prompts = []
         def model(_sys, user, **_kwargs):
             prompts.append(user)
-            return {"topics": [topic("不用")]}
+            return {"topics": [model_topic(2)]}
         with patch("semantic.chat_json", side_effect=model):
             result = adapter.analyze(self.state, chart, self.script_dir, ("转化",))
         self.assertIn('"value": 10.5', prompts[0])
@@ -100,7 +106,7 @@ class TestWordcloudAdapter(unittest.TestCase):
         ])
         prompts = []
         responses = [
-            {"candidates": [{"title": "体验", "terms": ["好用"]}], "initial_post_ids": ["p1"],
+            {"candidates": [{"title": "体验", "term_ids": [1]}], "initial_post_ids": ["p1"],
              "selection_note": "按议题检索，保留另一观点作为补读候选"},
             {"read_posts": [{"post_id": "p1", "note": "阅读全文，愿望并非合作事实",
                              "evidence": [{"field": "text", "excerpt": "希望品牌赞助，并非已经合作。",
@@ -109,9 +115,9 @@ class TestWordcloudAdapter(unittest.TestCase):
             {"read_posts": [{"post_id": "p2", "note": "已读反例全文",
                              "evidence": [{"field": "text", "excerpt": "另一条不赞同此观点。",
                                            "claim": "样本出现分歧", "relation": "contradicts"}]}]},
-            {"topics": [topic(ids=["p1", "p2"])], "supplemental_post_ids": [],
+            {"topics": [model_topic(ids=["p1", "p2"])], "supplemental_post_ids": [],
              "stopping_reason": "全部两条已读，关键愿望与事实歧义已消除"},
-            {"topics": [topic(ids=["p1", "p2"])]},
+            {"topics": [model_topic(ids=["p1", "p2"])]},
         ]
         def model(_sys, user, **kwargs):
             prompts.append(user)
@@ -127,12 +133,30 @@ class TestWordcloudAdapter(unittest.TestCase):
         self.assertEqual(review["read_posts"][0]["evidence"][0]["source"]["pointer"],
                          "/campaigns/campA/overall/raw_source/articles/xiaohongshu/0/content")
 
-    def test_unknown_term_is_retried_not_silently_dropped(self):
-        chart = self.chart()
-        with patch("semantic.chat_json", return_value={"topics": [topic("模型新词")]}) as model:
-            with self.assertRaisesRegex(RuntimeError, "代表词"):
-                adapter.analyze(self.state, chart, self.script_dir, ("转化",))
-        self.assertEqual(model.call_count, 3)
+    def test_repairs_only_invalid_topic_and_preserves_case_and_order(self):
+        for invalid in ([3], [True], [1, 1], ["拼豆"], []):
+            with self.subTest(invalid=invalid):
+                good = dict(model_topic(), title="有效议题")
+                bad = dict(model_topic(), title="待修议题", term_ids=invalid)
+                with patch("semantic.chat_json", side_effect=[
+                    {"topics": [good, bad]}, {"term_ids": [2, 1]},
+                ]) as model:
+                    result = adapter.ask(adapter.SYSTEM, "完整任务", lambda data: None,
+                                         term_field="topics", catalog=["Pingu", "pingu"])
+                self.assertEqual(result["topics"][0]["terms"], ["Pingu"])
+                self.assertEqual(result["topics"][1]["terms"], ["pingu", "Pingu"])
+                repair = model.call_args.args[1]
+                self.assertIn("待修议题", repair)
+                self.assertNotIn("有效议题", repair)
+
+    def test_invalid_term_ids_exhaust_only_local_repairs(self):
+        with patch("semantic.chat_json", side_effect=[
+            {"topics": [model_topic(999)]}, *[{"term_ids": [0]} for _ in range(3)]
+        ]) as model:
+            with self.assertRaisesRegex(RuntimeError, "代表词编号"):
+                adapter.ask(adapter.SYSTEM, "完整任务", lambda data: None,
+                            term_field="topics", catalog=["好用"])
+        self.assertEqual(model.call_count, 4)
 
     def test_unknown_post_id_rejected(self):
         with self.assertRaisesRegex(ValueError, "未读"):
@@ -159,7 +183,7 @@ class TestWordcloudAdapter(unittest.TestCase):
         path = Path(chart["wordcloud_artifacts"]["white_path"])
         from PIL import Image
         Image.new("RGB", (1400, 880), "black").save(path)
-        with patch("semantic.chat_json", return_value={"topics": [topic()]}):
+        with patch("semantic.chat_json", return_value={"topics": [model_topic()]}):
             with self.assertRaisesRegex(RuntimeError, "IMAGE_MISMATCH"):
                 adapter.analyze(self.state, chart, self.script_dir, ())
 

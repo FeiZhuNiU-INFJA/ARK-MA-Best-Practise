@@ -79,10 +79,10 @@ class TestQuoteSelection(unittest.TestCase):
                 "input_path": str(input_file), "output_dir": str(render),
                 "scope": {"campaign": "c", "dimension": "overall", "platform": "xiaohongshu"}}}
             selected = next(c for c in adapter.quote_choices({"text": body}) if "并非" in c["excerpt"])
-            topic = {"title": "使用讨论", "terms": ["好用"], "interpretation": "样本讨论使用感受。",
+            topic = {"title": "使用讨论", "term_ids": [1], "interpretation": "样本讨论使用感受。",
                      "rationale": "原文保留条件，不推断购买效果。", "post_ids": ["p"]}
             responses = [
-                {"candidates": [{"title": "使用讨论", "terms": ["好用"]}],
+                {"candidates": [{"title": "使用讨论", "term_ids": [1]}],
                  "initial_post_ids": ["p"], "selection_note": "按议题选择唯一原帖"},
                 {"read_posts": [{"post_id": "p", "note": "全文保留条件",
                   "evidence": [{"field": "text", "quote_id": selected["quote_id"],
