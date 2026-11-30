@@ -30,7 +30,7 @@ class PresentationTests(unittest.TestCase):
             with self.subTest(backend=backend):
                 renderer.update(backend=backend)
                 self.assertTrue(any("diagram" in issue for issue in presentation_issues(plan)))
-        for backend in ("remotion", "blender"):
+        for backend in ("remotion", "manim", "blender"):
             with self.subTest(backend=backend):
                 plan["shots"][0]["base"].pop("backend", None)
                 renderer.update(backend=backend)

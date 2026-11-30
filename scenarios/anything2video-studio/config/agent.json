@@ -4,11 +4,10 @@
   "description": "按需求自主制作通用视频。支持叙事策划、连续性参考、素材生成、确定性剪辑、声音、实测审片及可恢复交付。",
   "base_agent": "ultra_vision_agent_preview",
   "model": {
-    "provider": "openrouter",
-    "reasoning_effort": "high",
-    "id": "gpt-6.2-astra",
-    "base_url": "https://www.tokenlinks.ai/v1/responses",
-    "protocol": "openai_responses"
+    "id": "deepseek-v4-1-flash-261017",
+    "service_tier": "default",
+    "thinking": "enabled",
+    "reasoning_effort": "high"
   },
   "context_management": [
     {

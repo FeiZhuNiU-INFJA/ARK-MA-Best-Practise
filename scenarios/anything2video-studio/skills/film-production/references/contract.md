@@ -72,7 +72,7 @@
 
 generation_jobs 含 entity_ids、shot_ids、output_paths。视频另有 keyframe_asset_ids（空时解释理由）及原始 duration_seconds。把权威图像放入 Seed 请求的实际引用。需要实际附上已审核关键帧，多实体传入各自相关图。parent_asset_ids 须 accepted 且有 observed_endpoint。工具支持自动时长时用 duration_seconds=-1，采用前测实际长度。Mesh 任务用 kind=mesh、恰好一个已审核的 keyframe_asset_ids和计划 ZIP 路径。衍生素材用 source_asset_ids 链接实际网格、纹理和收据。
 
-每个代码画面（含混合镜头中的代码图层）在编码前关联已审核的 GenImage 或 Seed3D 参考。新制参考在 `generation_jobs` 中登记 `kind=image` 或 `kind=mesh`，用 `shot_ids` 覆盖采用它的镜头。复用已有生成参考时登记资产、来源与对应镜头，无需重复提交生成任务。浏览器、Remotion 和 Blender 的本地渲染本身不占生成任务；由代码渲染的底层填 `base.producer="code"`，后端填 `html_browser`（含 Three.js）、`remotion` 或 `blender`。混合工程的主后端不同，给代码镜头的 `base.backend` 填实际渲染后端。
+每个代码画面（含混合镜头中的代码图层）在编码前关联已审核的 GenImage 或 Seed3D 参考。新制参考在 `generation_jobs` 中登记 `kind=image` 或 `kind=mesh`，用 `shot_ids` 覆盖采用它的镜头。复用已有生成参考时登记资产、来源与对应镜头，无需重复提交生成任务。浏览器、Remotion、Manim 和 Blender 的本地渲染本身不占生成任务；由代码渲染的底层填 `base.producer="code"`，后端填 `html_browser`（含 Three.js、Lottie Web、Motion Canvas）、`remotion`、`manim` 或 `blender`。混合工程的主后端不同，给代码镜头的 `base.backend` 填实际渲染后端。
 
 豆包独立音频任务用 kind=audio，候选路径和任务关联镜头在 generation_jobs 登记。采用音频登记 source=doubao_audio、audio_receipt_asset_id 和实际 SHA，并按生成角色放入 audio_tracks。精确 TTS 可在锁定镜头时长前合成，记录讲稿、字幕和语音收据。
 

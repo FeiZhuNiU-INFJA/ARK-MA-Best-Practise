@@ -4,11 +4,11 @@
 
 交互讲解页：[当前 Agent 实现方案](docs/agent-implementation.html)，包含路线选择、单会话架构、工具与 Skill、制作流程、验收与源码入口；可直接用浏览器打开。
 
-主循环当前使用 TokenLinks 的 **GPT-6.2 Astra**。制作流程遵循[制作契约](skills/film-production/references/contract.md)，使用 presentation_version=1，提供豆包 TTS、Seed Audio 和 HTML/CSS/JS Chromium 渲染。旧话题续聊沿用原会话的模型快照。
+主循环当前使用 方舟原生 **DeepSeek V4.1 Flash**。制作流程遵循[制作契约](skills/film-production/references/contract.md)，使用 presentation_version=1，提供豆包 TTS、Seed Audio 和 HTML/CSS/JS Chromium 渲染。旧话题续聊沿用原会话的模型快照。
 
 新版项目讲解：[79.7秒中文成片](outputs/project-introduction-seed-evolving/run/final.mp4)、[可离线合成重放的工程包](outputs/project-introduction-seed-evolving/run/source.zip)、[实际验收记录](acceptance/project-introduction-seed-evolving.json)。由Agent10原生Seed Evolving在同一session制作，采用前端动画与微软旁白；制作中的调用方介入和验证范围见UPGRADE.md。
 
-本目录有独立的云端 Agent、环境、Skill 和运行状态。新会话通过 `ARK_API_KEY` 访问方舟，通过 `TOKENLINKS_API_KEY` 调用主模型。恢复会话时按模型快照选择凭据。飞书 Bot Gateway 使用本目录的部署配置和凭据。豆包语音另用控制器 `DOUBAO_VOICE_API_KEY`。`.env` 不入库。
+本目录有独立的云端 Agent、环境、Skill 和运行状态。新会话通过 `ARK_API_KEY` 访问方舟并调用原生主模型。恢复会话时按模型快照选择凭据。飞书 Bot Gateway 使用本目录的部署配置和凭据。豆包语音另用控制器 `DOUBAO_VOICE_API_KEY`。`.env` 不入库。
 
 ## 制作方式
 
@@ -18,7 +18,7 @@ Agent 逐镜、逐图层选择制作方式，并记录理由和备选方案：
 - GenImage 使用 Seedream 5.5 生成图像。
 - GenVideo 使用 Seedance 2.5 生成视频。
 - Seed3D 从一张图重建带材质的静态 GLB 网格，供 Three.js 转台、新视角、遮挡和动作预演。精确包装与尺寸使用真实图稿或几何。
-- Code2video 制作精确文字、字幕、图表、UI、二维动画及可重复的时间线。
+- Code2video 制作精确文字、字幕、图表、UI 和可重复的时间线。数学推导使用 Manim，品牌动效 JSON 可用 Lottie Web，TypeScript 二维场景可用 Motion Canvas。[模板和渲染命令](skills/film-production/references/animation-tools.md)
 - Three.js 制作三维结构、空间关系、精确相机和动作预演，既可作为最终画面，也可作为生成模型的参考。
 - 已配置的第三方工具/API，以及上述方式在同一镜头中的组合。
 
@@ -28,8 +28,8 @@ Agent 逐镜、逐图层选择制作方式，并记录理由和备选方案：
 
 | 能力 | 配置 |
 |---|---|
-| MA 主模型 | TokenLinks GPT-6.2 Astra（`gpt-6.2-astra`） |
-| 主模型认证 | `ARK_API_KEY` 用于方舟 MA，`TOKENLINKS_API_KEY` 用于 TokenLinks 主模型 |
+| MA 主模型 | 方舟原生 DeepSeek V4.1 Flash（`deepseek-v4-1-flash-261017`） |
+| 主模型认证 | `ARK_API_KEY` 用于方舟 MA 和原生主模型 |
 | 主模型推理与压缩 | `reasoning_effort: high`，`compact_threshold: 192000` |
 | 图像生成 | `doubao-seedream-5-5-261028` |
 | 视频生成 | `doubao-seedance-2-5-260628` |
@@ -133,7 +133,7 @@ python3 scripts/verify_run.py outputs/demo
 
 ## 飞书 Bot Gateway
 
-在本目录运行下列命令。Gateway 通过飞书长连接收消息，使用 `.env` 的 `FEISHU_APP_ID`、`FEISHU_APP_SECRET`、`ARK_API_KEY`、`TOKENLINKS_API_KEY` 和 `config/deployment.json` 中的 Studio Agent ID 和环境 ID。每个新话题使用平台最新发布的 Agent 和该环境的当前配置，实际 Agent 版本记录在会话条目中。可选的 `A2V_ALLOWED_OPEN_IDS` 接受逗号分隔的飞书用户 open ID。
+在本目录运行下列命令。Gateway 通过飞书长连接收消息，使用 `.env` 的 `FEISHU_APP_ID`、`FEISHU_APP_SECRET`、`ARK_API_KEY` 和 `config/deployment.json` 中的 Studio Agent ID 和环境 ID。每个新话题使用平台最新发布的 Agent 和该环境的当前配置，实际 Agent 版本记录在会话条目中。可选的 `A2V_ALLOWED_OPEN_IDS` 接受逗号分隔的飞书用户 open ID。
 
 ```bash
 .venv/bin/python -m pip install -r requirements-gateway.txt

@@ -16,6 +16,13 @@
       "apt": [
         "blender",
         "python3-numpy",
+        "build-essential",
+        "pkg-config",
+        "python3-dev",
+        "libcairo2-dev",
+        "libpango1.0-dev",
+        "texlive-latex-extra",
+        "dvisvgm",
         "ffmpeg",
         "fonts-noto-cjk",
         "fonts-dejavu-core",
@@ -29,6 +36,7 @@
       ],
       "pip": [
         "Pillow",
+        "manim==0.19.0",
         "numpy",
         "opencv-python-headless",
         "playwright==1.61.0"

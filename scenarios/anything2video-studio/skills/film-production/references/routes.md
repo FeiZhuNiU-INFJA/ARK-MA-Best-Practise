@@ -8,6 +8,9 @@
 | 写实人物、动作或环境 | GenVideo，按需用 GenImage 制作参考图或使用已有参考 | 工具参数、身份、动作、声音、时长和画幅 |
 | 精确界面、图表和文字运动 | HTML/CSS/SVG/JS 与 Chromium，或 Remotion | 实际浏览器预检、字体、可复现逐帧渲染 |
 | React 源工程、数据驱动的多版本图卡、跨镜复用的多层动效 | [Remotion](remotion.md) 组件与逐帧时间线 | 验证代表帧、字幕时钟、最终编码帧数和可重放的 props |
+| 数学推导、几何关系随参数变化 | [Manim Scene](animation-tools.md#manim) | 核对符号、坐标和推导次序 |
+| 已交付的品牌或 UI 动效 JSON | [Lottie Web](animation-tools.md#lottie-web) | 核对源帧率、外部图片、字体和末帧 |
+| TypeScript 场景、算法演示、多段串并行动画 | [Motion Canvas](animation-tools.md#motion-canvas) | 核对状态切换帧和跨段回跳 |
 | 透明图、海报拆层、可编辑设计 | GenImage 制作图像素材，按合成需要用蒙版分层并用代码排版 | Alpha、位置、层级、原文和字体 |
 | 单视图重建的道具、转台和新机位 | Seed3D 重建 GLB → Three.js 渲染 | 单物体分离、轮廓、推断表面、尺寸估计、拓扑和材质 |
 | 可校准的空间、机械动作和接触 | 真实 CAD 转 GLB、供应素材或用 Blender、Three.js 分部件建模 | 尺寸、物理约束、遮挡、接触和渲染预算 |
@@ -34,7 +37,7 @@ Seed3D 适合几何复用且允许推断不可见部分的镜头。包装近景�
 
 ## 代码画面的参考流程
 
-二维代码画面可用 HTML/CSS/SVG/Canvas 与 Chromium 或 Remotion；三维镜头可用 Three.js 或 Blender（含 bpy 脚本）。禁止使用 Python/Pillow、OpenCV、Matplotlib 或 MoviePy 绘制成片帧、图层与字幕。Python 可调用浏览器、FFmpeg 和验收工具。二维布局与动效走浏览器逐帧渲染，三维可用 Three.js 或 Blender，参数化组件用 Remotion。浏览器无法启动时先修复前端环境。
+二维代码画面可用浏览器或 Remotion。数学推导用 Manim，品牌动效 JSON 用 Lottie Web，程序化二维动画可用 Motion Canvas；三维镜头可用 Three.js 或 Blender（含 bpy 脚本）。用 Python 编写画面时走 Manim Scene/Cairo 或 Blender bpy；Python 也可编排工具和验收。禁止直接用 Pillow、OpenCV、Matplotlib 或 MoviePy 绘制成片帧、图层与字幕。浏览器无法启动时先修复前端环境。
 
 1. **先确定参考要解决的问题。** 写或修改任何画面代码前，为受影响的镜头或图层选定目标帧号。构图、图表、排版、字幕安全区和布光用 GenImage 生成目标画幅的关键帧；转台、机位、轮廓或遮挡需要立体参考时，用 [Seed3D](seed-media.md) 从经审核的单主体图生成网格。同一组镜头可复用已生成、已审核且适用的参考，逐镜记录它指导哪个画面决定。
 2. **取得实际产物。** 新生成的参考按[制作契约](contract.md)登记图像或网格任务、关联镜头和输出路径，再调用对应工具。GenImage 提示写清主体位置、光向和文案留白；有指定 UI、原片、CAD 或品牌稿时，用它们约束生成与实现，精确文字、数据和尺寸沿用原稿。Seed3D 取回 ZIP 后解包核实 GLB、纹理和可见轮廓。预算或工具限制使两条路线都无法提供适用参考时，暂停该镜头的画面编码，说明缺少的参考。

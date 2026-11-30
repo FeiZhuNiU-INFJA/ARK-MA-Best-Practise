@@ -1,0 +1,8 @@
+{
+  "name": "studio-lottie-shot",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist && cp -R public/. dist/ && cp index.html node_modules/lottie-web/build/player/lottie.min.js dist/"
+  },
+  "dependencies": {"lottie-web": "5.13.0"}
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Lottie shot</title>
+<style>html,body,#animation{margin:0;width:100%;height:100%;background:#101725}</style>
+<div id="animation"></div>
+<script src="./lottie.min.js"></script>
+<script>
+const animation = lottie.loadAnimation({
+  container: document.getElementById('animation'),
+  renderer: 'svg', loop: false, autoplay: false, path: './animation.json'
+});
+const ready = new Promise((resolve, reject) => {
+  const timeout = setTimeout(() => reject(new Error('Lottie assets did not finish loading')), 30000);
+  animation.addEventListener('DOMLoaded', () => {
+    clearTimeout(timeout);
+    resolve();
+  });
+  animation.addEventListener('data_failed', () => reject(new Error('Cannot load animation.json')));
+  animation.addEventListener('error', () => reject(new Error('Invalid Lottie animation')));
+});
+window.renderFrame = async (frame, {fps}) => {
+  await ready;
+  const sourceFrame = Math.min(frame * animation.frameRate / fps, animation.totalFrames - 1);
+  animation.goToAndStop(sourceFrame, true);
+};
+</script></html>

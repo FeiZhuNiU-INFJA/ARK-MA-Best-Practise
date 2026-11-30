@@ -63,8 +63,8 @@ def presentation_issues(plan):
         for shot in plan.get("shots", []):
             base = shot.get("base") if isinstance(shot, dict) else None
             if isinstance(base, dict) and base.get("producer") == "code":
-                if base.get("backend", renderer.get("backend")) not in ("html_browser", "remotion", "blender"):
-                    issues.append(f"代码镜头 {shot.get('id')} 需要渲染后端 html_browser、remotion 或 blender")
+                if base.get("backend", renderer.get("backend")) not in ("html_browser", "remotion", "manim", "blender"):
+                    issues.append(f"代码镜头 {shot.get('id')} 需要渲染后端 html_browser、remotion、manim 或 blender")
     if isinstance(renderer, dict) and renderer.get("backend") == "html_browser" and renderer.get("entry_asset_id") not in assets:
         issues.append("Register the actual HTML entry source asset")
     if isinstance(renderer, dict):
