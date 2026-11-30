@@ -69,6 +69,6 @@ HTML 定义 async window.renderFrame(frame, context)，context 有 fps、width�
 
 渲染产物（如 MP4）登记为素材。renderer.receipt_asset_ids 只填实际 JSON 收据；无需提交渲染收据的本地路线可以留空。使用前端渲染时按前端规范保留预检和逐段渲染收据。
 
-默认成片检查音轨存在、旁白时间线和代表段的实际字幕，复用已听过的混音预览和语音时间戳。对用户要求的旁白内容或字幕同步仍有疑点时，只核查对应片段。完整交付包的 quality-review.json 另加 narration_review:{speech_present,script_checked,captions_checked,method,observations:[{time_seconds,heard_excerpt,finding}]}。用实际审核和可听证据核对真实讲话及字幕对齐。必需旁白缺失、错位时阻止交付。
+默认成片按[定稿局部复核](focused-review.md)从编码音轨试听最后一句及剪口，核对预期词尾和实际字幕。完整交付包的 quality-review.json 另加 narration_review:{speech_present,script_checked,captions_checked,method,observations:[{time_seconds,heard_excerpt,finding}]}。用实际审核和可听证据核对真实讲话及字幕对齐。必需旁白缺失、错位时阻止交付。
 
 先写一道观众看完应能回答的问题，再找到给出答案的画面。软件演示有真实录屏时从[源片](reediting.md)选操作和结果；已有 React 工程或需要多版图卡时进入[Remotion](remotion.md)。章节重渲后复核必讲点、可读标签和实际发声。

@@ -13,5 +13,6 @@ description: 根据主题、要求和文本、图片、视频或音频制作完�
 - **选材。** 分镜需要环境光、台面材质、道具、人形动作或粒子时，按[免费素材库](references/asset-library.md)调用 `search_assets` 和 `fetch_asset`，比较预览，在目标机位试用并登记采用的工程文件。
 - **先有参考，再写画面代码。** 每个用代码制作或修改画面的镜头、图层，都先按[代码画面的参考流程](references/routes.md#代码画面的参考流程)取得并检查 GenImage 关键帧或 Seed3D 网格，关联到镜头后再动手。二维代码画面可用浏览器或 Remotion。数学推导、品牌动效 JSON 和程序化二维动画见 [Manim、Lottie Web 与 Motion Canvas](references/animation-tools.md)；三维镜头可用 Three.js 或 [Blender 离线渲染](references/offline-scene.md)（含 bpy 脚本）。用 Python 编写画面时走 Manim Scene/Cairo 或 Blender bpy；Python 也可编排工具和验收。禁止直接用 Pillow、OpenCV、Matplotlib 或 MoviePy 绘制成片帧、图层与字幕。改模板、叠字幕和混合镜头同样遵循此流程。
 - **制作。** 对每镜写出可观察的动作、信息或声音。生图用 MA 内置 GenImage，生视频用 GenVideo。需比较多种方案时读[镜头与图层选型](references/routes.md)。生成前查看真实参考，用 `submit_asset_review` 登记观察，把已采用的身份、动作和机位参考传入实际工具参数。只复用已接受的实际端点。开始付费任务或恢复中断任务前核对[任务与恢复](references/recovery.md)。
+- **语音、因果与材质。** 有必听词尾、跨镜状态变化或依赖真实外观的镜头时，按[定稿局部复核](references/focused-review.md)登记采用区间、事件或试片，快速交付同样执行。
 - **剪辑。** 保留候选、弃用理由、实际采用区间与帧映射。需要核对身份时使用 `review_reference`；按当前工作流要求提交 `commit_edit`。多轨、变速、字幕和原声同步见[剪辑时间线](references/timeline-audio.md)。
 - **交付。** 对编码后的实际成片做[测量与审片](references/rendering.md)，核对规格、用户要求及关键动作或声音。返工定位到具体选段、画层或音轨。默认交付通过快速验收的 MP4，按用户要求提供全片详审或包含实际源文件的可重放工程。

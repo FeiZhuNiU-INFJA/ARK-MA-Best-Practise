@@ -135,15 +135,16 @@ def compose(edit_path, output):
                          f"measured_I={measured['input_i']}:measured_TP={measured['input_tp']}:"
                          f"measured_LRA={measured['input_lra']}:measured_thresh={measured['input_thresh']}:"
                          f"offset={measured['target_offset']}")
+            fades = "" if audio_receipt and audio_receipt["speech_windows"] else (
+                f"afade=t=in:d=0.15,afade=t=out:st={max(0,duration-.3)}:d=0.3,")
             filters.append(f"[{audio_index}:a]apad,atrim=duration={duration},{normalize},"
-                           f"afade=t=in:d=0.15,afade=t=out:st={max(0,duration-.3)}:d=0.3,"
-                           +peak_limiter(duration)+"[a]")
+                           +fades+peak_limiter(duration)+"[a]")
         if filters:
             command += ["-filter_complex", ";".join(filters)]
         command += ["-map", f"[{label}]" if overlays else "0:v"]
         if audio:
             command += ["-map", "[a]", "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k"]
-        command += ["-frames:v", str(total), "-t", str(duration), "-c:v", "libx264", "-preset", "fast",
+        command += ["-t", str(duration), "-c:v", "libx264", "-preset", "fast",
                     "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)]
         run(command)
     receipt={"output": output.name, "frames": total, "duration": duration,

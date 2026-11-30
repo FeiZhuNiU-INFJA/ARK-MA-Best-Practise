@@ -191,6 +191,12 @@ def selection_issues(plan, edit, reference_reviews=None, presentation_receipts=N
             observed = reference_reviews.get(asset.get("sha256"), {})
             if observed.get("reference_signature") != reference_signature(plan) or not set(shot["entity_ids"]) <= set(observed.get("entity_ids", [])):
                 issues.append("Call real review_reference on selected candidate/current references first: " + shot["id"])
+    if plan.get("continuity_events"):
+        from continuity import event_frames
+        try:
+            event_frames(plan, edit)
+        except (KeyError, ValueError, TypeError, ZeroDivisionError) as error:
+            issues.append(str(error))
     if presentation_receipts is not None:
         from presentation_contract import adoption_issues
         issues.extend(adoption_issues(plan, edit, presentation_receipts))

@@ -84,6 +84,9 @@ def mix(edit,project,output):
     if edit.get("audio") and edit.get("audio_tracks"):
         raise ValueError("Choose legacy audio bed or audio_tracks, not both")
     tracks=segments(edit);fps=edit["fps"];duration=sum(s["frames"] for s in edit["shots"])/fps
+    manifest = project / "manifest.json"
+    plan = json.loads(manifest.read_text()) if manifest.exists() else {}
+    windows = speech_windows(edit, plan, project)
     if not tracks:return None
     ffmpeg=os.environ.get("FFMPEG_BINARY","ffmpeg")
     command=[ffmpeg,"-y","-v","error","-filter_complex_threads","1"]
@@ -130,5 +133,58 @@ def mix(edit,project,output):
     command += ["-filter_complex",";".join(filters),"-map","[mix]","-t",str(duration),
                 "-ar","48000","-ac","2","-c:a","pcm_s24le",str(output)]
     run(command)
-    receipt={"duration_seconds":duration,"fps":fps,"tracks":tracks,"output_sha256":hashlib.sha256(output.read_bytes()).hexdigest()}
+    receipt={"speech_windows":windows,"duration_seconds":duration,"fps":fps,"tracks":tracks,"output_sha256":hashlib.sha256(output.read_bytes()).hexdigest()}
     return receipt
+
+
+def speech_windows(edit, plan, project):
+    """Resolve source-clock utterances against the same tracks used by FFmpeg."""
+    narration = plan.get("presentation", {}).get("narration", {})
+    required = set(narration.get("speech_asset_ids", [])) if narration.get("mode") == "required" else set()
+    assets = {a["id"]: a for a in plan.get("assets", [])}
+    receipts = {}
+    for rid in narration.get("receipt_asset_ids", []):
+        asset = assets[rid]
+        data = (project / asset["path"]).read_bytes()
+        if hashlib.sha256(data).hexdigest() != asset.get("sha256"):
+            raise ValueError("Speech receipt changed: " + rid)
+        receipt = json.loads(data)
+        receipts[receipt["audio_sha256"]] = receipt
+    for track in edit.get("audio_tracks", []):
+        if track.get("mute") and (track.get("speech_interval") is not None or
+                                  (track.get("required") and track.get("role") in ("dialogue", "narration"))):
+            raise ValueError("Required speech track muted: " + track["id"])
+    windows = []
+    covered = set()
+    fps = edit["fps"]
+    for t in segments(edit):
+        aid = t.get("asset_id")
+        span = t.get("speech_interval")
+        if aid not in required and span is None and not (t.get("required") and t.get("role") in ("dialogue", "narration")):
+            continue
+        if t.get("role") not in ("narration", "dialogue") or t.get("loop"):
+            raise ValueError("Required speech needs a dialogue/narration track: " + t["id"])
+        digest = hashlib.sha256((project / t["path"]).read_bytes()).hexdigest()
+        asset = assets.get(aid, {})
+        if asset.get("sha256", digest) != digest or asset.get("path", t["path"]) != t["path"]:
+            raise ValueError("Speech source changed: " + t["id"])
+        if aid in required and narration.get("source") == "tts":
+            receipt = receipts.get(digest, {})
+            if receipt.get("full_decode_pass") is not True or t["playback_rate"] != 1:
+                raise ValueError("Missing natural-rate decoded TTS evidence: " + t["id"])
+            if receipt.get("timing_source") == "decoded_full_audio":
+                span = [0, receipt.get("duration_seconds")]
+            else:
+                span = [receipt.get("first_spoken_start_seconds"), receipt.get("last_spoken_end_seconds")]
+        if not isinstance(span, list) or len(span) != 2 or not all(number(v) for v in span) or not 0 <= span[0] < span[1]:
+            raise ValueError("Record a complete source speech_interval in seconds: " + t["id"])
+        start, end = [(v - t["source_start"]) / t["playback_rate"] for v in span]
+        if start < -1e-6 or end > t["frames"]/fps + 1e-6:
+            raise ValueError("Adopted interval truncates speech: " + t["id"])
+        offset = t["start_frame"]/fps
+        windows.append(dict(id=t["id"], start=offset+start, end=offset+end,
+                            expected=t.get("expected_ending", "")))
+        covered.add(aid)
+    if required - covered:
+        raise ValueError("Missing required speech tracks: " + ", ".join(sorted(required - covered)))
+    return windows

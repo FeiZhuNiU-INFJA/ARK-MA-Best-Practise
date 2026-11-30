@@ -15,7 +15,7 @@ def run(args):
     return subprocess.run(args, capture_output=True, text=True, timeout=300)
 
 
-def measure(video, manifest, sheet=None, *, quick=False):
+def measure(video, manifest, sheet=None, *, quick=False, project=None, edit_path=None, review_dir=None):
     probe_args = [os.environ.get("FFPROBE_BINARY", "ffprobe"), "-v", "error"]
     if not quick:
         probe_args.append("-count_frames")
@@ -64,6 +64,20 @@ def measure(video, manifest, sheet=None, *, quick=False):
         elif mode == "required" or math.isfinite(integrated):
             checks["audible_loudness"] = math.isfinite(integrated) and abs(integrated-audio_config.get("loudness_target_lufs", -15)) <= audio_config.get("loudness_tolerance_lu", 3)
             checks["true_peak"] = peak <= audio_config.get("true_peak_max_db", -1)
+    project = Path(project or Path(video).parent)
+    edit_path = Path(edit_path or project / "edit.json")
+    focused = []
+    required = manifest.get("presentation", {}).get("narration", {}).get("mode") == "required"
+    if edit_path.exists() or required or manifest.get("continuity_events") or manifest.get("material_proofs"):
+        from focused_review import review
+        try:
+            edit = json.loads(edit_path.read_text())
+            extra, focused = review(Path(video), manifest, edit, edit_path.parent,
+                                    Path(review_dir or project / "focused-review"), audio)
+            checks.update(extra)
+        except (ValueError, OSError, KeyError, TypeError, ZeroDivisionError, subprocess.SubprocessError) as error:
+            checks["adopted_timeline"] = False
+            focused = [{"error": str(error)}]
     if sheet:
         thumb_w, thumb_h = 240, round(240 * visual["height"] / visual["width"])
         columns = 4
@@ -89,11 +103,11 @@ def measure(video, manifest, sheet=None, *, quick=False):
         if quick:
             checks["sampled_frames_decode"] = True
     if quick:
-        return {"quick_check_pass": all(checks.values()), "checks": checks, "scope": "sampled",
+        return {"quick_check_pass": all(checks.values()), "checks": checks, "scope": "sampled", "focused_review": focused,
                 "frames_from_container": frames, "fps": fps, "duration_seconds": duration,
                 "audio_present": audio is not None, "evidence_times": evidence_times,
                 "preview_sheet": str(sheet) if sheet else None}
-    return {"technical_pass": all(checks.values()), "checks": checks,
+    return {"technical_pass": all(checks.values()), "checks": checks, "focused_review": focused,
             "sha256": hashlib.sha256(video.read_bytes()).hexdigest(), "frames": frames,
             "fps": fps, "duration_seconds": duration, "probe": metadata,
             "loudness": loudness, "evidence_times": evidence_times,
@@ -107,9 +121,10 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--sheet", type=Path)
     parser.add_argument("--quick", action="store_true", help="快速检查规格并抽查少量实际帧")
+    parser.add_argument("--edit", type=Path, help="实际采用时间线，默认在 manifest 旁读取 edit.json")
     args = parser.parse_args()
     sheet = args.sheet or (args.output.with_suffix(".jpg") if args.quick else None)
-    report = measure(args.video, json.loads(args.manifest.read_text()), sheet, quick=args.quick)
+    report = measure(args.video, json.loads(args.manifest.read_text()), sheet, quick=args.quick, project=args.manifest.parent, edit_path=args.edit, review_dir=args.output.parent/"focused-review")
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n")
     result = "quick_check_pass" if args.quick else "technical_pass"
     print(json.dumps({result: report[result], "checks": report["checks"]}))

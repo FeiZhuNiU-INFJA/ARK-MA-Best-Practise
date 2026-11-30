@@ -1,0 +1,55 @@
+{
+  "audio": {
+    "mode": "optional"
+  },
+  "total_frames": 1440,
+  "fps": 24,
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "shots": [
+    {
+      "start_frame": 0,
+      "end_frame": 1440
+    }
+  ],
+  "continuity_events": [
+    {
+      "id": "kick",
+      "entity": "Cinder",
+      "property": "接触",
+      "trigger": "Frost 抬脚触及 Cinder 头部",
+      "frame": 31,
+      "source_seconds": 1.2916666666666667,
+      "shot_id": "bout",
+      "asset_sha256": "8d39cda1461a0b849d245b82e43283eba1f8665066ebdfbe78a76775a755c478",
+      "before": "接近",
+      "after": "接触"
+    },
+    {
+      "id": "guard",
+      "entity": "Frost",
+      "property": "防御",
+      "trigger": "蓝色盾面首次出现于拳头和身体之间",
+      "frame": 911,
+      "source_seconds": 37.958333333333336,
+      "shot_id": "bout",
+      "asset_sha256": "8d39cda1461a0b849d245b82e43283eba1f8665066ebdfbe78a76775a755c478",
+      "before": "架起前臂",
+      "after": "盾面可见"
+    },
+    {
+      "id": "ko",
+      "entity": "round",
+      "property": "结果",
+      "trigger": "K.O. 字样首次出现",
+      "frame": 1315,
+      "source_seconds": 54.791666666666664,
+      "shot_id": "bout",
+      "asset_sha256": "8d39cda1461a0b849d245b82e43283eba1f8665066ebdfbe78a76775a755c478",
+      "before": "倒地",
+      "after": "K.O."
+    }
+  ]
+}

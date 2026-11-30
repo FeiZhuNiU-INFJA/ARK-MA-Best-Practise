@@ -1,0 +1,11 @@
+{
+  "fps": 24,
+  "shots": [
+    {
+      "shot_id": "bout",
+      "sha256": "8d39cda1461a0b849d245b82e43283eba1f8665066ebdfbe78a76775a755c478",
+      "path": "final.mp4",
+      "frames": 1440
+    }
+  ]
+}
