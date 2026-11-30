@@ -1,0 +1,14 @@
+{
+  "name": "studio-remotion-shot",
+  "private": true,
+  "scripts": {
+    "still": "remotion still index.jsx StudioShot",
+    "render": "remotion render index.jsx StudioShot"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.546",
+    "remotion": "4.0.546",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/EL4CTEO/blender-skills",
+  "commit": "1a1cc6c49312f9f370aae86f52b7b907f29c94f6",
+  "license": "MIT",
+  "read": [
+    "skills/blender-asset-qa/SKILL.md",
+    "skills/blender-lighting-lookdev/SKILL.md",
+    "skills/blender-workflow-recipes/SKILL.md",
+    "skills/blender-pbr-materials/SKILL.md"
+  ],
+  "adopt": ["先数值后实际看图", "主次形与材质审批分开", "反射塑形", "产品实际关键帧lookdev", "接地和材质错误具体定位"],
+  "reject": ["跨技能调用", "固定85mm和采样预设", "游戏UV规则套程序材质", "未观察伪造通过", "自动恢复或重试"],
+  "reuse": "独立原创中文观察方法与版本化报告合同；不复制生成或审美评分实现",
+  "runtime_validation": "pending"
+}

@@ -1,0 +1,21 @@
+# realaman90/ai-film-skills：一条产品发布片怎样从讲稿做到交付
+
+**此前逐项调研的是另一个 owner。** 合集第 630 行收录的是 `62656456/ai-film-skills`，上一轮在提交 `5fda574` 核查了它的导演、道具、世界状态和运镜工具。用户点名的 `realaman90/ai-film-skills` 本轮单独核查到 `0ec2599124ebe0ac477b951f51b6246cbd49a66c`（2026-09-27）。前者有 21 个独立影视模块；后者以一个根 Skill、生成及组片脚本和一部发布片实例组织内容。两个 GitHub 地址、项目入口和根许可证均不同，本次分别计数。关于二者是否分享更早的 Git 历史，本轮没有取得双方完整提交图。[合集原行](https://github.com/AaronAust1n/awesome-video-skills/blob/2003b5b3593e24d4cdd6bfc6ee0aca2097a79a92/README.md#L630) · [旧调研](../followup/skills-collections.md) · [62656456 的入口](https://github.com/62656456/ai-film-skills/blob/5fda5740853969c3dcb690b5b386dd1acc4c5f02/README.md) · [realaman90 的入口](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/SKILL.md)
+
+## 当前仓库究竟提供什么
+
+GitHub 顶部简介还写着 Remotion 和 Seedance 2.0；固定提交里的入口和脚本已经把主组片路径改为 HyperFrames 的 HTML/GSAP，保留 FFmpeg，旧 Remotion 模板位于 `legacy/`。图像、视频和声音分别接上具体供应商，包括 Seedance 2.5、多个视频模型和 ElevenLabs。其 Seedance 2.5 别名实际映射到国际端的 `dreamina-seedance-2-5-260628`，Seedream 脚本默认 `seedream-5-0-260128`。借鉴选片和组片方法时，Studio 应继续用本地已注册的种子模型、语音、预算与收据。上游根许可证为 MIT，收录的 visual-skills 有单独的署名要求。[组片实现](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/scripts/build_hyperframes_timeline.py) · [视频适配](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/scripts/generate_video_seedance.py#L53-L87) · [图像默认值](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/scripts/generate_image_byteplus.py#L63) · [第三方材料来源](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/vendor/VENDOR.md)
+
+## 可迁移的镜头做法与局限
+
+| 场景 | 上游实做与证据 | Studio 可采用的判断 |
+|---|---|---|
+| 软件演示中的鼠标、高亮、弹窗漂移 | `measure_ui.py` 在指定浏览器视口读取元素的 `getBoundingClientRect()`，按文本匹配输出真实边界；案例说明同一目标曾多次靠猜坐标而偏移。[测量实现](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/scripts/measure_ui.py#L14-L44) | 在真实字体加载、动画定位到目标帧后取得元素边界，再按当前 cover/裁切偏移映射到成片。16:9 和 9:16 分别测，核对按钮是否仍在安全区。上游按页面 load 采样，存在动态布局时要显式等待相应状态。 |
+| 产品叙事需要在某句台词上转折 | 实例逐条探测 VO 源时长，给镜头标句子偏移，结合下一镜转场重叠和可用源长度求当前镜头时长。音乐另有专用脚本在叙事转点截断后重组。[按旁白定镜头](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/examples/kontentplus-intro/film/make_spec.py#L45-L70) · [音乐处理](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/examples/kontentplus-intro/film/align_music.py) | 把观众第一次看到成果的帧挂到实际发声的词，再核对前一镜长度、转场占用和产品操作可读性。固定例中的旁白间隔、片尾停留和风格参数只适用于这条片。 |
+| 浏览器截图看起来通过，编码后的镜头色调却跳变 | 作者记录了曾因 CSS 后代选择器没有命中视频元素而漏掉的调色，改为把参数写在实际素材上，并比较定稿同一时刻的暗部、亮部和边缘/中心关系。[案例复盘](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/examples/kontentplus-intro/README.md#L54-L83) | 当需求是“让修过的镜头与已认可版本协调”，取基准定稿和修改后定稿的同帧同区域比较，尤其看竖版裁切后的模块边缘。客户有意安排的年代差异应保留。 |
+| 多轮返工时评分总在同一点 | `jury.py` 以同一个模型扮演三种视角，默认不提供历史分数；带 `--anchored` 可加入旧评分与变更说明。案例 v13 的两次盲评总分为 6.4 和 6，均提及片尾附近的实拍质感。[提示和执行路径](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/scripts/jury.py#L16-L53) · [实际保存的审片反馈](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/examples/kontentplus-intro/refs/blind_jury_v13.json) | 先用现行独立审片入口按 brief 报时间点和可观察缺陷，再使用旧版证据验证修复。三个评审角色共用一个模型，上述分数不代表三名独立评委或创意通过率。 |
+| 客户需要提前审分镜 | `director_sheet.py` 将计划和图像生成单页导演表，按场景 ID 汇总通过、修改、待定和备注。[汇总实现](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/scripts/director_sheet.py) | 当用户需要审稿或交付分镜时，在候选上保留镜头 ID 和反馈。日常自动制片沿用现有权限，避免把上游逐场批准设置成所有生成的前提。 |
+
+## 对公开样例做了什么验证
+
+本轮用独立的只读 JSON 和文件检查核对 KontentPlus 样例，两份规格能对应出 **13 场、12 条旁白**；横版规格为 1920×1080、24 fps，转折位于 **21.99 秒**，最后场景的结束点与时间表总长同为 **49.73 秒**。案例目录含 5 张 JPG，未附 MP4、MP3 或 WAV。规格中 9 个带 `src` 的画面条目均无法在示例工程目录解析到素材文件。可以复核分镜结构、参考画面和审片记录；完整重渲、实际混音、片中动作质量仍需原始媒体。作者报告的成本也不能直接用于本项目预算。[成片规格](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/examples/kontentplus-intro/film/scenes.json) · [旁白与场景实际时间表](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/examples/kontentplus-intro/film/timing.json) · [素材范围与制作记录](https://github.com/realaman90/ai-film-skills/blob/0ec2599124ebe0ac477b951f51b6246cbd49a66c/examples/kontentplus-intro/README.md)

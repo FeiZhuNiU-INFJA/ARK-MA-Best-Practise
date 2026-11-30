@@ -57,3 +57,7 @@ scenarios/feishu-bot/cases/topicx/ma-resources/created_ids.json
 .vscode/
 audit/
 deliverables/
+scenarios/video-workflow-lab/
+.DS_Store
+*.zip
+*.log

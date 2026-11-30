@@ -1,0 +1,36 @@
+{
+  "revision": "overlay-v059",
+  "authorship": "中文方法、合同与Pillow/OpenCV/FFmpeg实现原创；未套skill-creator或外部技能嵌套",
+  "git_sources": [
+    {
+      "url": "https://github.com/remotion-dev/skills",
+      "commit": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "files": ["skills/remotion-markup/SKILL.md", "skills/remotion-markup/effects.md", "skills/remotion-markup/light-leaks.md", "skills/remotion-markup/sequencing.md", "skills/remotion-markup/transitions.md", "skills/remotion-render/transparent-videos.md"],
+      "adopted": ["逐帧独立求值", "局部时间与全局窗口明确映射", "透明输出保alpha", "按内容目的选择短粒子/光效"],
+      "not_adopted": ["因最新例子升级运行时", "把框架固定为唯一renderer", "人工审图或渲染确认门槛"],
+      "reuse": "方法概括，无复制执行代码"
+    },
+    {
+      "url": "https://github.com/bryanwhl/ffmpeg-video-editor",
+      "commit": "d5c3ee6e9896fdabccd4e8b5d68149252bbb682c",
+      "files": ["SKILL.md", "references/FILTERS.md", "references/CODECS.md"],
+      "adopted": ["overlay与时间窗", "setpts源到目标对齐", "显式图层音频政策", "透明格式与编码分别处理"],
+      "not_adopted": ["猜当前FFmpeg支持字段", "用短层shortest截底片"],
+      "reuse": "方法概括，无复制执行代码"
+    },
+    {
+      "url": "https://github.com/heygen-com/hyperframes",
+      "commit": "871333e80215dc460fe46d6f01083d85c2e0da3b",
+      "files": ["skills/hyperframes/references/overlays.md", "skills/hyperframes/references/motion.md"],
+      "adopted": ["独立屏幕图层", "短促入场/反馈与可读布局", "图片可作为独立动态层"],
+      "not_adopted": ["旧目录路径", "运行网页自主计时", "把所有叠层理解为运动跟踪"],
+      "reuse": "方法概括，无复制执行代码"
+    }
+  ],
+  "official_sources": [
+    {"url": "https://ffmpeg.org/ffmpeg-filters.html#overlay", "used": ["alpha", "enable", "eof_action", "repeatlast", "shortest", "setpts"], "runtime_required": "在MA真实FFmpeg版本验证，不将官网当前版本等同云端"},
+    {"url": "https://docs.opencv.org/4.x/dc/d6b/group__video__track.html", "used": ["calcOpticalFlowPyrLK", "逐点状态", "反向误差测量"], "scope": "技术点运动，不提供语义识别或遮挡"}
+  ],
+  "excluded_source": {"url": "https://github.com/JosiahSiegel/ffmpeg-skills", "reason": "本次clone的plugins/ffmpeg-master只有README与LICENSE，未读到SKILL，不称采用该技能"},
+  "validation": "仅源码结构核；真实运行与媒体测试在MA进行"
+}

@@ -1,0 +1,162 @@
+{
+  "v004_revision": {
+    "authorship": "按本轮用户要求原创重构v2及广告/参考/音声合同；未使用skill-creator流程",
+    "git_sources": [
+      {
+        "url": "https://github.com/msitarzewski/agency-agents",
+        "commit": "42d4362c20bd434cd7990f7d2b2ef4c79706e306",
+        "file": "marketing/marketing-short-video-editing-coach.md",
+        "sha256": "4634520ab5e84b26bb6658f4f8c0f737ed7dd0b5c631b9211482a4cf4037ccbf",
+        "read_scope": [
+          "Composition & Camera Language",
+          "Transition design",
+          "Audio Engineering",
+          "Motion Graphics & VFX",
+          "Subtitles & Typography"
+        ],
+        "adopted": [
+          "内容驱动转场",
+          "形状/动作/遮挡匹配",
+          "少量精确动作声点与连续声床"
+        ],
+        "rejected": [
+          "软件固定推荐",
+          "固定滤波/响度/动画时间数值",
+          "默认建立空镜",
+          "默认色板和风格",
+          "审生成媒体美学工作流"
+        ],
+        "license": "MIT",
+        "reuse": "原创中文方法概括，没有安装技能或复制执行代码"
+      }
+    ],
+    "official_sources": [
+      {
+        "url": "https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/match-cut.html",
+        "read_scope": "graphic/action/audio match与制作前规划",
+        "adopted": [
+          "转场有内容联系，规划共同形状/方向/声音"
+        ],
+        "reuse": "仅方法概括，没有复制电影实例或图像"
+      }
+    ],
+    "cross_contract_review": [
+      "shots/jobs分工",
+      "导演v2到独立请求正常化",
+      "逐项控制覆盖",
+      "广告有声与自然旁白",
+      "干净可见输出与真实MD"
+    ],
+    "media_tests": "本轮未运行"
+  },
+  "purpose": "逐份旧版研读与Git原文取舍记录；不是技能运行依赖或能力证明",
+  "authorship": "本地原创重写，未安装第三方技能，未复制其执行代码",
+  "old_sources": [
+    ".trae/skills/a2v-direction-plan/SKILL.md及其references、examples",
+    "skills-new旧checkpoint及其两份reference",
+    "旧导演试写稿，仅用于发现因果、源时长、左右手和层映射错误"
+  ],
+  "git_sources": [
+    {
+      "url": "https://github.com/liyue-aigc/seedance-2-5-video-director",
+      "commit": "ad0e68ba6ce24fb9ae9c67c9276061cef37663f1",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "5811ed42ec024e6c79973fc2a24f9ad5d50ea1f966b11e50fff1b06774c45c64"
+        }
+      ],
+      "adopted": [
+        "参考职责、连续行动、动作与声音共同设计",
+        "提示词内部节拍与真实请求分开"
+      ],
+      "rejected": [
+        "模型名称推断能力和时长",
+        "安装引导、固定模板及跨技能联动",
+        "把边界意图当严格帧保证"
+      ]
+    },
+    {
+      "url": "https://github.com/afloy011-spec/seedance-shotlist-director-en",
+      "commit": "74e6f5e87a7df4d36fe0dd2c26ad773fd679cfef",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e7be5d43616508e1574fa07ee34fb773b374a12262fbb2a60071bfefe01c6346"
+        }
+      ],
+      "adopted": [
+        "镜头目的与可见状态",
+        "源生成长度与成片使用长度分开"
+      ],
+      "rejected": [
+        "默认英文、HTML和固定比例",
+        "固定时长及强制美学元素"
+      ]
+    },
+    {
+      "url": "https://github.com/Shanyin-ai/shanyin-director-master",
+      "commit": "30f0daecaf0754e08cf88ece83fabf3a2372a016",
+      "files": [
+        {
+          "path": "director-master/SKILL.md",
+          "sha256": "ae4f76555163135f948e7c6b3e419820665fdf54ba24bfa23d0ae6a16d366f90"
+        },
+        {
+          "path": "director-master/references/shot-design.md",
+          "sha256": "1f441a4ae2e1d62e5f51ef5d6fffb8b34bd1941313e7e5109eb7a919a162f8cd"
+        },
+        {
+          "path": "director-master/references/core-methodology.md",
+          "sha256": "98c930d450580c59d23a19e5b29181bef66528a8f1d91c196f0700955b310488"
+        }
+      ],
+      "adopted": [
+        "目的决定景别",
+        "动作、信息与反应",
+        "拍听者、空间介入与明确切点",
+        "局部重心需要阅读与反应窗口"
+      ],
+      "rejected": [
+        "每步审批与跨技能调用",
+        "固定出彩比例及未经本项目验证的数据",
+        "全部影片强套同一种镜头公式",
+        "把叙事呈现顺序误当事件因果顺序"
+      ]
+    }
+  ],
+  "standalone_review": {
+    "method": "model_read",
+    "references": [
+      "references/shot-and-production-design.md"
+    ],
+    "scope": "全文、完整三球与真人叠层JSON/MD、镜头目的/反应/连续组/依赖、Markdown来源",
+    "corrections": [
+      "独立辅助任务允许无主镜与primary组",
+      "辅助beat无父镜时shot_id可null",
+      "alpha_mode保持straight而非混入状态字符串",
+      "修辅助子窗口表述"
+    ],
+    "runtime_validation": "not_run"
+  },
+  "local_readback": {
+    "scope": "正文、完整三球例与真人文字层JSON/MD的人工文本回读",
+    "corrections": [
+      "补明job职责与split形状",
+      "未来源长统一null",
+      "辅助层局部0–48对应目标240–288",
+      "人物原生对白无TTS暗替"
+    ],
+    "runtime_tests": "未运行；用户要求全套本地确认后再上传MA测试"
+  },
+  "v012_requirement_update": "本轮新增实际视觉品质要求。此前reject中关于视觉审查的条目仅为历史：本技能仍保持生产/设计职责，调用者另登记实际视觉报告；不跨技能调用。",
+  "v025_authoring_update": {
+    "cause": "真实MA临时草稿构造器的六个视频位置参数均漏identity，声音、参考与动作保护错位",
+    "repair_session": "sesn-20261122223334-rgxt7wivtr",
+    "evidence": "唯一Bash退出0、stderr空、16项全true；七份上传输入哈希独立一致",
+    "adopted": ["直接写完整JSON对象", "逐job/spec使用命名键", "使用已有发布入口生成正式计划和派生关系"],
+    "scope": "完整60秒导演合同发布与字段绑定；未生成媒体，未验证声音或画质",
+    "report_sha256": "594fc0216fdb1b70b54095792bcc86f78a954401c436ff0aa928fbc2f908c156",
+    "order": "独立MA修复验证通过后，才同步技能/system与教材"
+  }
+}

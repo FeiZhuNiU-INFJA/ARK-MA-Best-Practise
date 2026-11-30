@@ -1,0 +1,64 @@
+{
+  "contract_version": "a2v.motion-board/1",
+  "purpose": "motion_board",
+  "canvas_px": [1920, 1080],
+  "clock": {"fps": "60/1", "count": 480, "duration_s": 8, "status": "design"},
+  "camera_side": "同侧侧前机位；A在左、B在右，保留地面支撑",
+  "consumer_job_ids": ["fight_video"],
+  "panels": [
+    {
+      "at_s": 0.0, "label": "动作已经开始", "support": "A左脚、B右脚支撑",
+      "actors": [
+        {"id": "A", "hip": [0.28, 0.62], "hand": [0.37, 0.36], "feet": [[0.21, 0.85], [0.34, 0.85]], "weapon": {"angle_deg": -50, "length_px": 150}},
+        {"id": "B", "hip": [0.72, 0.62], "hand": [0.60, 0.46], "feet": [[0.64, 0.85], [0.80, 0.85]], "weapon": {"angle_deg": -110, "length_px": 150}}
+      ],
+      "arrows": [{"from": [0.39, 0.31], "to": [0.57, 0.52], "style": "attack"}],
+      "contact": null
+    },
+    {
+      "at_s": 0.6, "label": "斜劈与横挡接触", "support": "A前脚承重；B后脚吸收",
+      "actors": [
+        {"id": "A", "hip": [0.34, 0.62], "hand": [0.43, 0.49], "feet": [[0.27, 0.85], [0.41, 0.85]], "weapon": {"angle_deg": -24, "length_px": 150}},
+        {"id": "B", "hip": [0.66, 0.63], "hand": [0.58, 0.49], "feet": [[0.59, 0.85], [0.76, 0.85]], "weapon": {"angle_deg": -156, "length_px": 150}}
+      ],
+      "arrows": [{"from": [0.42, 0.30], "to": [0.54, 0.46], "style": "attack"}, {"from": [0.67, 0.45], "to": [0.59, 0.51], "style": "response"}],
+      "contact": [0.505, 0.441]
+    },
+    {
+      "at_s": 1.5, "label": "余势变成反击", "support": "B踏进；A卸重准备退步",
+      "actors": [
+        {"id": "A", "hip": [0.30, 0.64], "hand": [0.40, 0.47], "feet": [[0.21, 0.85], [0.37, 0.85]], "weapon": {"angle_deg": -42, "length_px": 150}},
+        {"id": "B", "hip": [0.62, 0.62], "hand": [0.53, 0.43], "feet": [[0.55, 0.85], [0.71, 0.85]], "weapon": {"angle_deg": 165, "length_px": 150}}
+      ],
+      "arrows": [{"from": [0.65, 0.36], "to": [0.41, 0.49], "style": "attack"}, {"from": [0.30, 0.60], "to": [0.22, 0.62], "style": "response"}],
+      "contact": null
+    },
+    {
+      "at_s": 3.0, "label": "退步改变距离", "support": "A后脚落地；B前脚稳住",
+      "actors": [
+        {"id": "A", "hip": [0.23, 0.65], "hand": [0.32, 0.49], "feet": [[0.16, 0.85], [0.29, 0.83]], "weapon": {"angle_deg": -45, "length_px": 150}},
+        {"id": "B", "hip": [0.63, 0.62], "hand": [0.54, 0.52], "feet": [[0.55, 0.85], [0.71, 0.85]], "weapon": {"angle_deg": 150, "length_px": 150}}
+      ],
+      "arrows": [{"from": [0.32, 0.63], "to": [0.21, 0.65], "style": "response"}, {"from": [0.30, 0.94], "to": [0.57, 0.94], "style": "camera"}],
+      "contact": null
+    },
+    {
+      "at_s": 5.2, "label": "侧进步再交锋", "support": "双方前脚接地，重心不同",
+      "actors": [
+        {"id": "A", "hip": [0.37, 0.61], "hand": [0.46, 0.49], "feet": [[0.28, 0.85], [0.44, 0.85]], "weapon": {"angle_deg": -70, "length_px": 150}},
+        {"id": "B", "hip": [0.64, 0.64], "hand": [0.56, 0.49], "feet": [[0.57, 0.85], [0.75, 0.85]], "weapon": {"angle_deg": -110, "length_px": 150}}
+      ],
+      "arrows": [{"from": [0.31, 0.61], "to": [0.43, 0.56], "style": "attack"}, {"from": [0.69, 0.49], "to": [0.57, 0.46], "style": "response"}],
+      "contact": [0.51, 0.288]
+    },
+    {
+      "at_s": 7.8, "label": "优势改变，结果即收", "support": "B退脚落地；A保持前进动量",
+      "actors": [
+        {"id": "A", "hip": [0.43, 0.61], "hand": [0.52, 0.46], "feet": [[0.36, 0.85], [0.50, 0.85]], "weapon": {"angle_deg": -25, "length_px": 150}},
+        {"id": "B", "hip": [0.75, 0.66], "hand": [0.65, 0.51], "feet": [[0.67, 0.85], [0.85, 0.85]], "weapon": {"angle_deg": -95, "length_px": 150}}
+      ],
+      "arrows": [{"from": [0.64, 0.64], "to": [0.77, 0.66], "style": "response"}],
+      "contact": null
+    }
+  ]
+}

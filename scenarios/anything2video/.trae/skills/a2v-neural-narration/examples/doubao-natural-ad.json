@@ -1,0 +1,45 @@
+{
+  "contract_version": "a2v.doubao-tts2-request/1",
+  "task_id": "natural_voice_probe",
+  "result_version": "v001",
+  "output_dir": "/mnt/session/storage/tasks/natural-voice-probe",
+  "job": {
+    "job_id": "voice_probe",
+    "implementation": "doubao_tts2_http",
+    "fps": null,
+    "voice": {
+      "voice_id": "zh_female_xiaohe_uranus_bigtts",
+      "source_ref": "https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh",
+      "language": "zh-CN",
+      "base_delivery": "像熟悉的同事在忙碌间隙关心眼前的人，整段口语连贯，轻重自然，不喊口号"
+    },
+    "units": [
+      {
+        "unit_id": "u1", "mode": "paragraph", "line_ids": ["l1", "l2"],
+        "submitted_text": "忙到现在，水喝了吗？先喝口水，再接着忙。",
+        "delivery": "前句是关心的提问，后句顺势提醒；先喝口水连成意群，后半句轻松落下",
+        "context_texts": ["两个人一起赶稿，像熟悉的同事面对面提醒，不是播音；两句自然相接，不逐句重启广告语调，句尾不拖长"],
+        "target_frames": null, "speech_window_frames": null, "placement": "unplaced",
+        "output_asset_id": "voice_u1"
+      }
+    ],
+    "lines": [
+      {
+        "line_id": "l1", "kind": "narration", "speaker": "旁白",
+        "display_text": "忙到现在，水喝了吗？", "locked": true, "required": true,
+        "pronunciation": [], "unit_id": "u1",
+        "submitted_text_range": {"start": 0, "end": 10}
+      },
+      {
+        "line_id": "l2", "kind": "narration", "speaker": "旁白",
+        "display_text": "先喝口水，再接着忙。", "locked": true, "required": true,
+        "pronunciation": [], "unit_id": "u1",
+        "submitted_text_range": {"start": 10, "end": 20}
+      }
+    ]
+  },
+  "provider": {
+    "resource_id": "seed-tts-2.0", "format": "pcm",
+    "sample_rate": 24000, "speech_rate": 0
+  }
+}

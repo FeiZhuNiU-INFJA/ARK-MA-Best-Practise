@@ -1,0 +1,68 @@
+[
+  {
+    "path": "seedance/seedance-2-5.md",
+    "title": "Doubao Seedance 2.5 系列教程",
+    "url": "https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5",
+    "markdown_url": "https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5.md"
+  },
+  {
+    "path": "seedance/seedance-2-5-prompt-guide.md",
+    "title": "Doubao Seedance 2.5 系列提示词指南",
+    "url": "https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5-prompt-guide",
+    "markdown_url": "https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5-prompt-guide.md"
+  },
+  {
+    "path": "seedream/seedream-5-5.md",
+    "title": "Doubao Seedream 5.5 教程",
+    "url": "https://console.volcengine.com/ark/region:cn-beijing/docs/seedream-5-5",
+    "markdown_url": "https://console.volcengine.com/ark/region:cn-beijing/docs/seedream-5-5.md"
+  },
+  {
+    "path": "seed3D/create-3d-generation-task-api.md",
+    "title": "创建 3D 生成任务 API",
+    "url": "https://docs.volcengine.com/docs/ark/create-3d-generation-task-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/create-3d-generation-task-api.md"
+  },
+  {
+    "path": "seed3D/get-3d-generation-task-api.md",
+    "title": "查询 3D 生成任务 API",
+    "url": "https://docs.volcengine.com/docs/ark/get-3d-generation-task-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/get-3d-generation-task-api.md"
+  },
+  {
+    "path": "seed3D/get-3d-generation-task-list-api.md",
+    "title": "查询 3D 生成任务列表",
+    "url": "https://docs.volcengine.com/docs/ark/get-3d-generation-task-list-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/get-3d-generation-task-list-api.md"
+  },
+  {
+    "path": "seed3D/delete-3d-api.md",
+    "title": "取消或删除 3D 生成任务",
+    "url": "https://docs.volcengine.com/docs/ark/delete-3d-api?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/ark/delete-3d-api.md"
+  },
+  {
+    "path": "doubao-voice/audio-generation-http.md",
+    "title": "音频生成（HTTP）",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/audio-generation-http?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/audio-generation-http.md"
+  },
+  {
+    "path": "doubao-voice/unidirectional-streaming-text-to-speech-http.md",
+    "title": "单向流式语音合成（HTTP）",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/unidirectional-streaming-text-to-speech-http.md"
+  },
+  {
+    "path": "doubao-voice/unidirectional-streaming-text-to-speech-websocket.md",
+    "title": "单向流式语音合成（WebSocket）",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-websocket?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/unidirectional-streaming-text-to-speech-websocket.md"
+  },
+  {
+    "path": "doubao-voice/bidirectional-streaming-text-to-speech-websocket.md",
+    "title": "双向流式语音合成（WebSocket）",
+    "url": "https://docs.volcengine.com/docs/doubao-voice/bidirectional-streaming-text-to-speech-websocket?lang=zh",
+    "markdown_url": "https://docs.volcengine.com/docs/zh/doubao-voice/bidirectional-streaming-text-to-speech-websocket.md"
+  }
+]

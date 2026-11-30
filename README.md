@@ -15,10 +15,14 @@ ark-agent-feishu-bot/
 ├── debug-oauth-vault-token-limit.md  # OAuth Vault Token 上限排查记录
 ├── common/                           # 跨场景共享的文档与维护工具
 │   ├── docs/
-│   │   ├── managed-agents-architecture-atlas.html  # MA 交互式架构全景
-│   │   ├── 火山方舟_ManagedAgents_docs.md          # MA 官方文档合集
-│   │   ├── lark_channel_sdk_docs.md                # 飞书 Channel SDK 文档合集
-│   │   └── feishu_bot_permissions.md               # 飞书 Bot 权限说明
+│   │   ├── README.md                 # 分类文档索引
+│   │   ├── MA/                       # MA 官方文档、架构全景、BYOK 与飞书接入
+│   │   ├── seedance/                 # Seedance 2.5 系列教程与提示词指南
+│   │   ├── seedream/                 # Seedream 5.5 教程
+│   │   ├── seed3D/                   # 3D 生成任务 API
+│   │   └── doubao-voice/             # 豆包音频生成、语音合成与鉴权说明
+│   ├── scripts/
+│   │   └── sync_seed_docs.py         # 同步 Seed 系列与豆包语音官方原文
 │   └── skills/                       # 上述文档的同步与校验 skill
 │       ├── volc-docs-sync/
 │       ├── lark-channel-docs-sync/
@@ -38,7 +42,7 @@ ark-agent-feishu-bot/
 
 访问 **[GitHub Pages 在线站点](https://feizhuniu-infja.github.io/ARK-MA-Best-Practise/)**
 可浏览场景索引，并进入
-[Managed Agents 交互式架构全景](common/docs/managed-agents-architecture-atlas.html)、
+[Managed Agents 交互式架构全景](common/docs/MA/managed-agents-architecture-atlas.html)、
 [Topicx 统一入口架构](scenarios/feishu-bot/cases/topicx/topicx_architecture/topicx_architecture.html)、
 [Topic5 营销复盘架构](scenarios/feishu-bot/cases/topic5/topic5_ma_architecture.html)和
 [Topic6 热点周报架构](scenarios/feishu-bot/cases/topic6/topic6_ma_architecture.html)。
@@ -54,10 +58,13 @@ ark-agent-feishu-bot/
 
 ## 通用件（common/）
 
-- **MA 交互式架构全景**：[common/docs/managed-agents-architecture-atlas.html](common/docs/managed-agents-architecture-atlas.html) —— 从组件关系、运行逻辑、权限门禁和生命周期理解 MA。
-- **MA 官方文档合集**：[common/docs/火山方舟_ManagedAgents_docs.md](common/docs/火山方舟_ManagedAgents_docs.md) —— 从火山方舟文档中心抓取拼接的 Managed Agents 文档。
-- **飞书 Channel SDK 文档合集**：[common/docs/lark_channel_sdk_docs.md](common/docs/lark_channel_sdk_docs.md) —— 飞书官方 Python Channel SDK 文档快照。
-- **飞书 Bot 权限说明**：[common/docs/feishu_bot_permissions.md](common/docs/feishu_bot_permissions.md) —— 汇总本项目实际使用的 OpenAPI scope 与常见错误码。
+- **分类文档索引**：[common/docs/](common/docs/README.md) —— MA、Seedance、Seedream、Seed3D、豆包语音五类资料。
+- **MA 交互式架构全景**：[common/docs/MA/managed-agents-architecture-atlas.html](common/docs/MA/managed-agents-architecture-atlas.html) —— 从组件关系、运行逻辑、权限门禁和生命周期理解 MA。
+- **MA 官方文档合集**：[common/docs/MA/火山方舟_ManagedAgents_docs.md](common/docs/MA/火山方舟_ManagedAgents_docs.md) —— 从火山方舟文档中心抓取拼接的 Managed Agents 文档。
+- **飞书 Channel SDK 文档合集**：[common/docs/MA/lark_channel_sdk_docs.md](common/docs/MA/lark_channel_sdk_docs.md) —— 飞书官方 Python Channel SDK 文档快照。
+- **飞书 Bot 权限说明**：[common/docs/MA/feishu_bot_permissions.md](common/docs/MA/feishu_bot_permissions.md) —— 汇总本项目实际使用的 OpenAPI scope 与常见错误码。
+- **Seed 系列官方文档**：[Seedance](common/docs/seedance/README.md)、[Seedream](common/docs/seedream/README.md)、[Seed3D](common/docs/seed3D/README.md)。更新：`python3 common/scripts/sync_seed_docs.py`。
+- **豆包音频与语音文档**：[doubao-voice](common/docs/doubao-voice/README.md) —— 音频生成与三种流式 TTS 接口，使用豆包语音 API Key。更新：`python3 common/scripts/sync_seed_docs.py --category doubao-voice`。
 - **文档维护 skill**：[common/skills/](common/skills/) —— 分别负责同步 MA 文档、同步 Channel SDK 文档及校验 Bot 权限说明。常用命令：
 
   ```bash

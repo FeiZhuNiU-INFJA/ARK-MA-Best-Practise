@@ -1,0 +1,42 @@
+{
+  "contract_version": "a2v.render/1",
+  "task_id": "wash_text",
+  "result_version": "v001",
+  "status": "prepared",
+  "example_only": true,
+  "job_id": "render_end_text",
+  "implementation": "browser_canvas",
+  "normalized_spec": {
+    "job_id": "render_end_text", "implementation": "browser_canvas",
+    "output_asset_id": "end_text_rgba", "role": "overlay",
+    "spec": {"width": 1080, "height": 1920, "fps": "60/1", "total_frames": 120, "background": "transparent", "alpha_mode": "straight", "color_space": "sRGB", "seed": null},
+    "target_frames": {"start": 600, "end": 720},
+    "objects": [], "motion": [],
+    "layers": [{"layer_id": "t_end", "text": "给自己一点时间", "rect_px": [100,1380,980,1560], "local_frames": {"start": 0, "end": 120}}],
+    "text_style": {"font_id": null, "font_size_px": 64, "color": "#FFFFFF", "align": "center"},
+    "instructions": "透明底，精确文字，120帧按已定读字窗静态保持；避让字幕区域"
+  },
+  "runtime": null,
+  "sources": [],
+  "input_assets": [],
+  "fonts": [],
+  "outputs": [
+    {"asset_id": "end_text_rgba", "path": null, "planned_path": "/mnt/session/storage/tasks/wash-text/source/projects/render_end_text/frames/text_%06d.png", "kind": "rgba_sequence", "sha256": null, "bytes": null, "measurements": null}
+  ],
+  "layer_mapping": {
+    "source_local_frames": {"start": 0, "end": 120},
+    "target_frames": {"start": 600, "end": 720},
+    "fps": "60/1", "z_order": 10, "alpha_mode": "straight",
+    "audio_policy": "discard_layer_preserve_base"
+  },
+  "execution": {"command_ref": null, "log_ref": null, "exit_code": null, "status": "not_run"},
+  "checks": [
+    {"check_id": "frames_and_alpha", "status": "not_run", "evidence_ref": null, "detail": "预期120帧RGBA，未产生"}
+  ],
+  "errors": [],
+  "unresolved": [
+    {"description": "登记真实字体及字形、宽度后才能渲染", "affects": ["render_end_text"], "required_before": "render"},
+    {"description": "执行环境与编码/捕获通路尚未确认", "affects": ["render_end_text"], "required_before": "render"}
+  ],
+  "visual_review": "not_requested"
+}

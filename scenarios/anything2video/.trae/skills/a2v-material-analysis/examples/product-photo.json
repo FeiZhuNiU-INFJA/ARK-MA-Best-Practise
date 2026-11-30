@@ -1,0 +1,86 @@
+{
+  "contract_version": "a2v.material/1",
+  "task_id": "photo_example",
+  "material_version": "v001",
+  "status": "example_only",
+  "input": {
+    "mode": "detail",
+    "question": "虚拟教材，说明单张正面照片的可见范围",
+    "paths": [],
+    "requested_ranges": []
+  },
+  "assets": [
+    {
+      "file_id": "photo1",
+      "path": null,
+      "media_type": "image",
+      "bytes": null,
+      "sha256": null,
+      "probe_status": "not_checked",
+      "decode_status": "not_checked",
+      "metadata": {
+        "container_duration_s": null,
+        "stream_duration_s": null,
+        "width": null,
+        "height": null,
+        "rotation_deg": null,
+        "avg_frame_rate": null,
+        "r_frame_rate": null,
+        "time_base": null,
+        "first_video_pts": null,
+        "audio_tracks": [],
+        "cfr_vfr": null,
+        "color": null
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "file_id": "photo1",
+      "requested_ranges": [],
+      "visual_inspected": [],
+      "audio_inspected": [],
+      "uninspected": [
+        {"range": null, "channel": "visual", "reason": "教学例，无真实照片"}
+      ],
+      "method": "example_only",
+      "limitations": ["下列仅为虚拟教材描述"]
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "o1",
+      "file_id": "photo1",
+      "type": "visual",
+      "range": null,
+      "text": "教材画面为一只无可辨品牌的白色泵瓶正面，泵嘴朝左，浅灰背景；未展示背面",
+      "evidence_ids": ["e1"],
+      "basis": "虚拟教材设定",
+      "uncertainty": "具体材质、内部结构与容量未知"
+    }
+  ],
+  "shots": [],
+  "audio_segments": [],
+  "text_segments": [],
+  "evidence": [
+    {
+      "evidence_id": "e1",
+      "file_id": "photo1",
+      "kind": "example_description",
+      "path": null,
+      "locator": null,
+      "derivation": null
+    }
+  ],
+  "unknowns": [
+    {
+      "unknown_id": "u1",
+      "file_id": "photo1",
+      "range": null,
+      "item": "背面标签、容量、内部结构和具体SKU",
+      "reason": "单张正面教材图未提供这些信息",
+      "needed_evidence": "真实背面照片、结构资料或原始产品说明"
+    }
+  ],
+  "tools": []
+}

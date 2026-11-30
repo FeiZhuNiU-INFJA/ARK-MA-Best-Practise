@@ -1,0 +1,70 @@
+{
+  "revision": "aesthetic-agent111",
+  "skill": "a2v-seedance-clips",
+  "authorship": "独立中文方法改编与原创制作代码；不加载、调用或嵌套第三方技能",
+  "research_manifest_sha256": "e0a214583063f08210311c214d13e5c713da3efbc539882a2b1a36f926ddbda2",
+  "pinned_sources": [
+    {
+      "repository": "woodfantasy/Seedance-ShotDesign-Skills",
+      "commit": "05e5c3f1aded04d816d71a2c376d132b9a2f5aaf",
+      "license": "MIT-0",
+      "read_selected": [
+        "references/quality-anchors.md:140-201",
+        "references/micro-expressions.md:19-55",
+        "references/cinematography.md:173-212",
+        "references/director-styles.md:110-122"
+      ],
+      "planned_adoption": [
+        "光源位置、光与材料的行为、整体色调分别写清",
+        "焦点转移必须交接一个具体信息，镜头大小让部件、接触和人物关系可读",
+        "真人皮肤保细节和自然色温，少量可见反应承接刺激，避免塑料假脸和夸张卡通表演",
+        "摄影风格拆成空间、光、色调、材质与运动，不靠导演名字或空泛大片标签"
+      ],
+      "excluded": [
+        "Jimeng 4–30/30–180秒、引用上限、编辑模式或输出分辨率当MA能力",
+        "Unreal/Octane/8K等标签当实际渲染证据",
+        "原文5倍效果、1–3mm等未经本项目验证的数字",
+        "统一2秒表情过渡、强制慢推凝视、每个镜头编排面部肌肉",
+        "模版默认赛博霓虹、微尘、大气雾与浮动粒子",
+        "CLI校验器、错误恢复或跨技能引用"
+      ]
+    },
+    {
+      "repository": "fal-ai-community/skills",
+      "commit": "ca79376d624d244e601f9182fa80b5bf66efec9c",
+      "license": "MIT",
+      "read_full": [
+        "skills/cinematography/SKILL.md",
+        "skills/cinematography/references/lighting-lens-color.md",
+        "skills/h3-cinematic-prompter/references/camera-and-craft.md",
+        "skills/reels-creator/references/design.md",
+        "skills/reels-creator/references/animation-craft.md"
+      ],
+      "planned_adoption": [
+        "主体、处境、镜头、光线、运动和色调的具体提示词组织",
+        "镜头只承担一个主要戏剧功能，切点改变信息且保一个连续锚点",
+        "一个可见对象的动作解释一句核心信息，真人素材成为设计的一部分",
+        "少屏幕文字、真实字体、标签光学对齐、定量信息有真实来源",
+        "代码动画从绝对局部帧推导，资源一次准备，避免状态累积"
+      ],
+      "excluded": [
+        "fal客户端、H3固定格式、专用textkit或host_reel源码",
+        "固定1–4镜头或每镜至少2–2.5秒、封闭small/large/slow/fast词域",
+        "固定24fps、首词0.16秒、ASR/wordtimes/其他TTS依赖",
+        "强制用户选三方向或旧会话反复修补",
+        "未经真人遮罩支持把几何圆形当有机人物抠图",
+        "照搬英文词数上限和网站字号到中文广告"
+      ]
+    }
+  ],
+  "reuse": "方法研读与概括；未复制第三方可执行代码或运行其安装器",
+  "source_byte_verification": "所选Git文件在研究目录按commit和blob SHA核对；非媒体验证",
+  "runtime_and_aesthetic_validation": "pending_actual_MA_evidence",
+  "excluded_workflows": [
+    "强制审批",
+    "跨技能调用",
+    "固定镜长或帧率",
+    "其他TTS/ASR",
+    "通用循环重试、静默兜底或抹去首次失败"
+  ]
+}

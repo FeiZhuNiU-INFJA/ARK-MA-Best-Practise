@@ -602,7 +602,7 @@
   - [topic6-fetch-normalize/SKILL.md](./ma-resources/skills/topic6-fetch-normalize/SKILL.md)
   - [topic6-annotation/SKILL.md](./ma-resources/skills/topic6-annotation/SKILL.md)
   - [topic6-insight/SKILL.md](./ma-resources/skills/topic6-insight/SKILL.md)
-- **参考**:[火山方舟 MA 文档](../../../../common/docs/火山方舟_ManagedAgents_docs.md#L1451-L1470)("按以下约束组织自定义 Skills")、event-registry / web-report 两个已经带 frontmatter 的 SKILL.md 做参照。
+- **参考**:[火山方舟 MA 文档](../../../../common/docs/MA/火山方舟_ManagedAgents_docs.md#L1451-L1470)("按以下约束组织自定义 Skills")、event-registry / web-report 两个已经带 frontmatter 的 SKILL.md 做参照。
 - **应对规约**:后续新增 skill 必须先写 frontmatter(`name` / `version` / `description`),再落 Markdown 正文。命名统一走 `topic6-<kebab-case>`。
 
 ### CreateSkill 必须带 `X-Ark-Beta: agentic-2026-06-01` header
@@ -612,7 +612,7 @@
 - **影响文件**:
   - [tools/upload_skills.py](./tools/upload_skills.py)
   - [ma-resources/create_all.sh](./ma-resources/create_all.sh)(所有 curl 统一走 `ark_post` 封装,顺带解决 response 有时包 `.data` 壳的问题——用 `.data.id // .id` 兼容)
-- **参考**:同仓 [ark_min.py](../../../ma-replica/skills/ma-replica-builder/scripts/ark_min.py#L29-L30) 已验证过的写法、[MA 文档 L1477](../../../../common/docs/火山方舟_ManagedAgents_docs.md#L1477)。
+- **参考**:同仓 [ark_min.py](../../../ma-replica/skills/ma-replica-builder/scripts/ark_min.py#L29-L30) 已验证过的写法、[MA 文档 L1477](../../../../common/docs/MA/火山方舟_ManagedAgents_docs.md#L1477)。
 - **应对规约**:所有直接打 `/api/v3/*` (MA 面) 的脚本必须带 beta header。走火山官方 SDK 的话 SDK 会自动补,不用管。
 
 ### CreateEnvironment 请求体必须嵌套在 `config` 下,且字段名固定为 `packages.pip` / `env` / `tos`
@@ -620,7 +620,7 @@
 - **现象**:`POST /api/v3/environments` 返回 `400`。
 - **根因**:方舟 Environment 的 API 契约把所有沙箱配置塞在 `config` 对象里,顶层只放 `name` / `description`。若把 `type` / `networking` / `pip_packages` / `env_vars` 直接平铺到顶层,或用 `pip_packages` / `env_vars` 这类自造字段名,后端解析不到必需字段,返回 InvalidParameter。方舟对未知字段的容忍度比想象中低——不认识的字段直接 400,不会 silently ignore。
 - **影响文件**:[ma-resources/environment.json](./ma-resources/environment.json) 整体重构。
-- **正确形状**(节选,详见 [MA 文档 L2430-L2490](../../../../common/docs/火山方舟_ManagedAgents_docs.md#L2430)):
+- **正确形状**(节选,详见 [MA 文档 L2430-L2490](../../../../common/docs/MA/火山方舟_ManagedAgents_docs.md#L2430)):
   ```json
   {
     "name": "...",
@@ -649,7 +649,7 @@
 ### 内置工具必须通过 `agent_toolset_20260701` 配置
 
 - **现象**:`POST /api/v3/agents` 返回 `400 InvalidParameter: tools[0].type: unsupported tool type "bash"`。
-- **根因**:方舟 MA 把 `bash` / `read` / `write` / `edit` / `glob` / `grep` / `web_fetch` / `web_search` **聚合成一个内置工具集**,type 只写一个 `agent_toolset_20260701` 就默认全开(见 [MA 文档 L1881-L1898](../../../../common/docs/火山方舟_ManagedAgents_docs.md#L1881))。除内置工具集外，`tools[]` 还可包含 `custom`、`evolution` 和 `mcp_toolset`；不能把 `bash`、`read` 等单个内置工具名直接写成 type。
+- **根因**:方舟 MA 把 `bash` / `read` / `write` / `edit` / `glob` / `grep` / `web_fetch` / `web_search` **聚合成一个内置工具集**,type 只写一个 `agent_toolset_20260701` 就默认全开(见 [MA 文档 L1881-L1898](../../../../common/docs/MA/火山方舟_ManagedAgents_docs.md#L1881))。除内置工具集外，`tools[]` 还可包含 `custom`、`evolution` 和 `mcp_toolset`；不能把 `bash`、`read` 等单个内置工具名直接写成 type。
 - **影响文件**:
   - [agents/annotator.json](./ma-resources/agents/annotator.json)
   - [agents/insighter.json](./ma-resources/agents/insighter.json)

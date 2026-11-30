@@ -1,0 +1,59 @@
+{
+  "contract_version": "a2v.narration/1",
+  "task_id": "balls_explain",
+  "result_version": "v001",
+  "status": "prepared",
+  "example_only": true,
+  "job_id": "voice_balls",
+  "normalized_job": {
+    "job_id": "voice_balls",
+    "implementation": "doubao_tts2_http",
+    "fps": "60/1",
+    "voice": {"voice_id": null, "source_ref": null, "language": "zh-CN", "base_delivery": "清楚自然，不喊"},
+    "units": [{
+      "unit_id": "u1", "mode": "sentence", "line_ids": ["l1"],
+      "submitted_text": "三个小球先聚拢，再各自回到原位。",
+      "delivery": "聚拢和各自回到原位是重心；两个意群自然承接，句尾落下",
+      "target_frames": {"start": 30, "end": 420},
+      "speech_window_frames": {"start": 30, "end": 390},
+      "placement": "start", "output_asset_id": "voice_u1"
+    }],
+    "lines": [{
+      "line_id": "l1", "kind": "narration", "speaker": "解说",
+      "display_text": "三个小球先聚拢，再各自回到原位。",
+      "locked": true, "required": true, "pronunciation": [],
+      "unit_id": "u1", "submitted_text_range": {"start": 0, "end": 16}
+    }]
+  },
+  "provider": null,
+  "input_assets": [],
+  "requests": [],
+  "attempts": [],
+  "units": [{
+    "unit_id": "u1", "line_ids": ["l1"],
+    "asset": {
+      "asset_id": "voice_u1", "path": null,
+        "planned_path": "/mnt/session/storage/tasks/balls-voice/source/audio/voice_balls/u1.original.wav",
+      "sha256": null, "bytes": null, "measurements": null
+    },
+    "source_samples": null,
+    "target_placement": {"fps": "60/1", "start_frame": 30, "actual_end_s": null, "end_frame": null},
+    "content_check": {
+      "status": "pending", "expected_lines": ["l1"], "observed_text": null,
+      "differences": [], "evidence_ref": null
+    },
+    "alignment": {"status": "not_run", "method": null, "evidence_ref": null, "segments": []}
+  }],
+  "checks": [
+    {"check_id": "provider_and_actual_request", "status": "not_run", "evidence_ref": null, "detail": "没有当前提供者和声线，未构造实际请求"},
+    {"check_id": "decoded_audio", "status": "not_run", "evidence_ref": null, "detail": "尚未生成声音"},
+    {"check_id": "speech_content_and_timing", "status": "not_run", "evidence_ref": null, "detail": "内容核对与真实句界尚未进行"}
+  ],
+  "unresolved": [
+    {"description": "确定当前真实TTS接口与已授权中文voice", "affects": ["u1"], "required_before": "submit"},
+    {"description": "按实际schema准备请求并完成必需文本检查", "affects": ["u1"], "required_before": "submit"},
+    {"description": "生成后测量有效声段是否容纳于30–390帧预算，并核对锁定句", "affects": ["u1"], "required_before": "complete"}
+  ],
+  "errors": [],
+  "requirements_state": "pending"
+}

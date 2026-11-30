@@ -1,0 +1,26 @@
+.env
+.runtime/
+.gateway/
+outputs/
+__pycache__/
+*.pyc
+config/deployment.json
+.venv/
+research/.firecrawl/
+
+# 本地模型探测结果；模型配置模板仍入库
+config/model-loop-probe.json
+config/model-alternatives-probe.json
+config/ma-model-loop-verification.json
+
+# 逐次会话验收与离线重放产物；保留整理后的验收摘要
+acceptance/sesn-*.json
+acceptance/narrated-forward/
+acceptance/upgrade-offline/
+
+# 网页抓取过程索引；保留研究报告与固定提交源码索引
+research/**/web-index.json
+
+!skills/film-production/assets/library/particles.zip
+
+temp/

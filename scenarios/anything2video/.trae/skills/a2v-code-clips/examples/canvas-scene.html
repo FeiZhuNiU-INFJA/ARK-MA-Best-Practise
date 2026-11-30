@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Canvas完整版本结构示例</title>
+  <style>
+    html, body { margin: 0; background: #06181a; overflow: hidden; }
+    canvas { display: block; width: 1920px; height: 1080px; }
+  </style>
+</head>
+<body>
+<canvas id="scene" width="1920" height="1080"></canvas>
+<script>
+'use strict';
+window.a2vReady = false;
+// 教学规格：1920×1080、60fps、240帧（4秒）。正式job整体改写完整版本，
+// 捕获的 --width/--height/--fps/--count 与本版 spec 一致。
+const spec = Object.freeze({
+  width: 1920, height: 1080, fps: 60, frames: 240,
+  background: '#06181A', water: '#0F4A4E', light: '#D9F2F0'
+});
+const canvas = document.getElementById('scene');
+const ctx = canvas.getContext('2d');
+
+function progress(frame, start, end) {
+  return Math.max(0, Math.min(1, (frame - start) / (end - start)));
+}
+
+function background(frame) {
+  const glow = ctx.createRadialGradient(960, 660, 20, 960, 660, 1000);
+  glow.addColorStop(0, spec.water);
+  glow.addColorStop(1, spec.background);
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, spec.width, spec.height);
+}
+
+function droplet(frame) {
+  const fall = progress(frame, 0, 75);
+  const opacity = 1 - progress(frame, 75, 90);
+  const y = 210 + 450 * fall * fall;
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  ctx.fillStyle = spec.light;
+  ctx.beginPath();
+  ctx.ellipse(960, y, 14, 22 + 16 * fall, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function ripples(frame) {
+  ctx.save();
+  ctx.strokeStyle = spec.light;
+  ctx.lineWidth = 3;
+  for (let ring = 0; ring < 3; ring++) {
+    const start = 75 + ring * 20;
+    const p = progress(frame, start, spec.frames);
+    const active = frame >= start ? 1 : 0;
+    ctx.globalAlpha = active * (1 - p) * 0.72;
+    ctx.beginPath();
+    ctx.ellipse(960, 660, 18 + 690 * p, 8 + 190 * p, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+window.renderFrame = function renderFrame(frame) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, spec.width, spec.height);
+  background(frame);
+  droplet(frame);
+  ripples(frame);
+};
+// 本例没有外部图片；字体等待结束后才允许捕获入口调用绘制函数。
+document.fonts.ready.then(() => { window.a2vReady = true; });
+</script>
+</body>
+</html>

@@ -142,4 +142,4 @@ python -m pytest -q scenarios/feishu-bot/tests/test_seedance.py
 
 测试使用模拟 MA／飞书接口验证接入链路，不调用生成模型。真实生成需完成服务开通、模型选择和飞书应用配置。
 
-参考：[官方 Seedance MA 教程](https://docs.volcengine.com/docs/ark/visual-creation-agent?lang=zh) · [文件上传、挂载与产物获取](https://ark.volcengine.com/region:cn-beijing/docs/upload-and-mount-files) · [飞书 Bot 权限说明](../../../../common/docs/feishu_bot_permissions.md)。
+参考：[官方 Seedance MA 教程](https://docs.volcengine.com/docs/ark/visual-creation-agent?lang=zh) · [文件上传、挂载与产物获取](https://ark.volcengine.com/region:cn-beijing/docs/upload-and-mount-files) · [飞书 Bot 权限说明](../../../../common/docs/MA/feishu_bot_permissions.md)。

@@ -1,0 +1,112 @@
+{
+  "purpose": "逐份研读后的原创方法重写；来源不是执行依赖",
+  "old_source": {
+    "path": ".trae/skills/a2v-reference-images",
+    "read": [
+      "SKILL.md",
+      "references/character-scene-refs.md",
+      "references/first-last-frame-and-storyboard.md",
+      "examples/reference-job.example.json",
+      "examples/reference-manifest.example.json"
+    ],
+    "keep": [
+      "参考职责",
+      "实拍优先",
+      "真实抽帧来源",
+      "简笔箭头",
+      "请求与技术状态分开"
+    ],
+    "change": [
+      "去掉固定6–9格与四格例冲突",
+      "不强制JPEG",
+      "不固定85mm和auto比例",
+      "不把低方差判空图",
+      "不固定两次重试"
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://github.com/papperrollinggery/jingzao-image-forge",
+      "commit": "f1b2ac8f4b8eff7ea62a218c6fba2e0cc77d7150",
+      "license": "license_not_provided",
+      "files": [
+        {
+          "path": "references/reference-distillation.md",
+          "sha256": "fd66b5ff12107b17e5ce869411a8679a85aaf2aff0f05ed3487f4a4b5130c581"
+        },
+        {
+          "path": "references/reference-delivery.md",
+          "sha256": "1b8e84396bddf282d2138d4aaaa096fcba13fe62b5be52b7cc476c39447f9d42"
+        },
+        {
+          "path": "references/prompt-hygiene.md",
+          "sha256": "ffd85afd3ef4f244fbcd848639aa1e0074092d6fcdd7b8eb883d9948cb84a5ee"
+        }
+      ],
+      "adopt": [
+        "按当前用途选择参考贡献",
+        "真实图片必须进入调用",
+        "多图先分职责",
+        "清除无关历史提示词"
+      ],
+      "reject": [
+        "Codex字段和五张上限",
+        "固定14项表",
+        "全量胶囊",
+        "生成后视觉审核与强制审批",
+        "跨技能调用"
+      ],
+      "reuse": "只原创概括方法，不复制正文或实现代码"
+    },
+    {
+      "url": "https://github.com/hechucaixuanzhi/character-anchor-skill",
+      "commit": "ad91076cd478a3331230958bc7ba31724ddd3d55",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3e8feb502719bd93f5161905e652d712a3ad176821a783ebeb04fcbf776a4f71"
+        },
+        {
+          "path": "characters/mira-vale/anchor-library/invariants.md",
+          "sha256": "4c178202847979ed538c5d2e0c1df99799ed832483343f2e707e6a8d3c1a5a76"
+        },
+        {
+          "path": "characters/mira-vale/anchor-library/allowed-variations.md",
+          "sha256": "ebe482bf814b94326b85f9be61540e99e32d3fe917aa476fa94119bf736cac7a"
+        },
+        {
+          "path": "docs/model-adapters.md",
+          "sha256": "dbf945fc789441fc32ee3faf80413382aa69e07b1340da18333f4698c29d3ef6"
+        }
+      ],
+      "adopt": [
+        "稳定身份与临时造型分开",
+        "新生成图不自动覆盖主身份源",
+        "变体与来源可追溯"
+      ],
+      "reject": [
+        "四张golden强制",
+        "逐字段向导",
+        "完整角色数据库",
+        "默认英文或Codex",
+        "0–5视觉评分"
+      ],
+      "reuse": "原创正文与教材；保留真实许可"
+    }
+  ],
+  "standalone_review": {
+    "method": "model_read",
+    "references": [
+      "references/anchor-design-and-prompts.md"
+    ],
+    "scope": "全文、身份/产品/空间完整提示词、四格简笔箭头、真实边界与输入职责",
+    "corrections": [
+      "只参考脸不自动继承发型与衣服",
+      "原创造型补充与参考复制项分开"
+    ]
+  },
+  "local_review": "全文与四格教材模型回读完成",
+  "runtime_validation": "not_run",
+  "v012_requirement_update": "本轮新增实际视觉品质要求。此前reject中关于视觉审查的条目仅为历史：本技能仍保持生产/设计职责，调用者另登记实际视觉报告；不跨技能调用。"
+}

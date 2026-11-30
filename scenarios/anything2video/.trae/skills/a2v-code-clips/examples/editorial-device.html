@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-output-mode="opaque">
+<head><meta charset="utf-8"><title>原创耳机结构说明</title>
+<style>html,body{margin:0;overflow:hidden;background:transparent}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="art"></canvas><script>
+'use strict';
+window.a2vReady=false;
+// 完整二维示意教材。透明层把data-output-mode改为rgba；不是实际3D模型或SKU证据。
+const spec=Object.freeze({width:1920,height:1080,fps:60,count:240,
+  ink:'#F3F0E9',muted:'#B4BAB7',accent:'#DFB08A',background:'#162023'});
+const artCanvas=document.getElementById('art');
+artCanvas.width=spec.width;artCanvas.height=spec.height;
+const paint=artCanvas.getContext('2d');
+const alphaMode=document.documentElement.dataset.outputMode==='rgba';
+const fontFiles=[
+  ['A2V Regular','fonts/NotoSansCJKsc-Regular.otf','400'],
+  ['A2V Bold','fonts/NotoSansCJKsc-Bold.otf','700']
+];
+const layoutEvidence=[];
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function progress(f,a,b){return clamp((f-a)/(b-a))}
+function outCubic(v){return 1-Math.pow(1-v,3)}
+function smooth(v){return v*v*(3-2*v)}
+function line(points,color,width=2){
+  paint.beginPath();paint.moveTo(...points[0]);for(const p of points.slice(1))paint.lineTo(...p);
+  paint.strokeStyle=color;paint.lineWidth=width;paint.lineCap='round';paint.stroke();
+}
+function label(text,x,y,size,color=spec.ink,bold=false){
+  paint.font=`${bold?700:400} ${size}px "${bold?'A2V Bold':'A2V Regular'}"`;
+  paint.textAlign='left';paint.textBaseline='alphabetic';
+  const m=paint.measureText(text);
+  paint.fillStyle=color;paint.fillText(text,x,y);
+  return {text,x,y,size,width:m.width,ascent:m.actualBoundingBoxAscent,
+    descent:m.actualBoundingBoxDescent,font:bold?'A2V Bold':'A2V Regular'};
+}
+function cuff(side,open){
+  paint.save();paint.translate(side*179,120);paint.rotate(side*(-.12+open*.4));
+  // 厚壳、软垫开口、网布与承接叉架分别画；本例是二维说明。
+  paint.fillStyle='#747F7D';paint.beginPath();paint.roundRect(-75,-52,150,207,64);paint.fill();
+  const pad=paint.createLinearGradient(-75,0,75,0);
+  pad.addColorStop(0,'#222C2E');pad.addColorStop(.38,'#3C494A');pad.addColorStop(1,'#101A1D');
+  paint.fillStyle=pad;paint.beginPath();paint.roundRect(-62,-35,124,177,53);paint.fill();
+  paint.strokeStyle='#929E99';paint.lineWidth=1.8;paint.stroke();
+  paint.fillStyle='#10191C';paint.beginPath();paint.roundRect(-37,-13,74,133,30);paint.fill();
+  paint.save();paint.beginPath();paint.roundRect(-34,-10,68,127,28);paint.clip();
+  for(let i=-50;i<130;i+=7)line([[-35,i],[35,i+20]],'#354144',1);
+  paint.restore();
+  line([[-66,-44],[-80,-78],[-48,-93]],spec.accent,7);
+  line([[66,-44],[80,-78],[48,-93]],spec.accent,7);
+  paint.fillStyle=spec.accent;paint.beginPath();paint.arc(-65,-40,6,0,Math.PI*2);paint.fill();
+  paint.beginPath();paint.arc(65,-40,6,0,Math.PI*2);paint.fill();
+  paint.restore();
+}
+function headphone(f){
+  const open=smooth(progress(f,30,57))*(1-smooth(progress(f,155,179)));
+  const settle=outCubic(progress(f,0,21));
+  paint.save();paint.translate(1260,510+(1-settle)*38);paint.globalAlpha=settle;
+  // 轻微角度改变说明佩戴结构，停止后不无限漂移。
+  paint.rotate(-.04+open*.025);
+  paint.strokeStyle='#7F8A84';paint.lineWidth=28;paint.lineCap='round';
+  paint.beginPath();paint.moveTo(-190,74);paint.bezierCurveTo(-211,-297,211,-297,190,74);paint.stroke();
+  paint.strokeStyle='#D9D2C4';paint.lineWidth=10;
+  paint.beginPath();paint.moveTo(-187,6);paint.bezierCurveTo(-178,-262,178,-262,187,6);paint.stroke();
+  paint.strokeStyle='#273539';paint.lineWidth=18;
+  paint.beginPath();paint.moveTo(-161,-110);paint.bezierCurveTo(-121,-211,121,-211,161,-110);paint.stroke();
+  cuff(-1,open);cuff(1,open);paint.restore();
+}
+function annotations(f){
+  const enter=outCubic(progress(f,57,73)),exit=1-progress(f,142,153);
+  paint.save();paint.globalAlpha=enter*exit;
+  const dy=(1-enter)*12;
+  line([[1430,655],[1518,655],[1518,495+dy],[1658,495+dy]],spec.accent,2);
+  paint.fillStyle=spec.accent;paint.beginPath();paint.arc(1430,655,4,0,Math.PI*2);paint.fill();
+  label('软垫开口',1518,460+dy,30);
+  line([[1254,280],[1254,194+dy],[1434,194+dy]],'#889591',1.5);
+  label('弯曲头梁',1275,170+dy,28,spec.muted);
+  paint.restore();
+}
+function words(f){
+  const arrival=outCubic(progress(f,0,17));
+  paint.save();paint.globalAlpha=arrival;paint.translate(0,(1-arrival)*18);
+  label('留一点',132,370,98,spec.ink,true);
+  label('自己的空间',132,494,98,spec.ink,true);
+  paint.restore();
+  const reveal=outCubic(progress(f,22,36));
+  paint.save();paint.globalAlpha=reveal;
+  line([[136,556],[201,556]],spec.accent,3);
+  label('从头梁，到耳罩',132,627,34,spec.muted);
+  paint.restore();
+  const end=outCubic(progress(f,181,195));
+  paint.save();paint.globalAlpha=end;
+  label('戴上，出发。',132,756,44,spec.accent,true);paint.restore();
+}
+window.renderFrame=function(frame){
+  paint.setTransform(1,0,0,1,0,0);paint.globalAlpha=1;paint.globalCompositeOperation='source-over';
+  paint.clearRect(0,0,spec.width,spec.height);
+  if(!alphaMode){
+    paint.fillStyle=spec.background;paint.fillRect(0,0,spec.width,spec.height);
+    // 用低对比背景分离主体，不靠满屏粒子。它是二维绘图背景。
+    const glow=paint.createRadialGradient(1270,430,90,1270,430,680);
+    glow.addColorStop(0,'#2B3A3D');glow.addColorStop(1,spec.background);
+    paint.fillStyle=glow;paint.fillRect(0,0,spec.width,spec.height);
+  }
+  headphone(frame);annotations(frame);words(frame);
+  window.a2vEvidence={implementation:'browser_canvas',spec,lastRenderedFrame:frame,
+    representation:'明确原创二维耳机说明；非真实GLB或产品性能',alphaMode,
+    loadedFonts:fontFiles.map(([family,path,weight])=>({family,path,weight})),
+    layoutEvidence,protectedIntent:[132,910,1788,1060],
+    motion:'到达→耳罩展开→部件标注→合拢→行动句；绝对帧求值'};
+};
+async function boot(){
+  await Promise.all(fontFiles.map(async([family,path,weight])=>{
+    const face=new FontFace(family,`url("${path}")`,{weight});
+    await face.load();document.fonts.add(face);
+  }));
+  await document.fonts.ready;
+  for(const [text,size,maxWidth] of [['自己的空间',98,640],['软垫开口',30,240],['戴上，出发。',44,580]]){
+    const m=label(text,0,0,size,spec.ink,size>40);
+    if(m.width>maxWidth)throw new Error(`文字超宽：${text}`);
+    layoutEvidence.push({...m,maxWidth});
+  }
+  paint.clearRect(0,0,spec.width,spec.height);
+  window.a2vReady=true;
+}
+boot().catch(error=>{console.error(error);throw error});
+</script></body></html>

@@ -1,0 +1,83 @@
+{
+  "voice_and_rhythm_revision_20261125": {
+    "official_sources": [
+      "https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh",
+      "https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh",
+      "https://www.volcengine.com/docs/6561/1871062?lang=zh"
+    ],
+    "verified_documentation": [
+      "官方2.0内置表列出多种男女声及部分方言，voice_id不受本教材例子限制",
+      "HTTP speech_rate范围[-50,100]，端点为0.5倍和2.0倍",
+      "context_texts表达情绪、语气、语速与音调方向；pitch范围[-12,12]",
+      "silence_duration仅用于文本尾静音，语音标签有指定音色范围"
+    ],
+    "corrections": [
+      "移除仅列两种女声的入口表述",
+      "同一视频同一解说者保持voice一致，跨视频按内容自由选择",
+      "将官方当前显示名小天与zh_male_taocheng_uranus_bigtts对应",
+      "区分整体读速、意群节奏、服务方向与真实核听效果"
+    ],
+    "runtime_evidence": "pending_current_mount_and_real_male_voice_request",
+    "implementation_change": "仅正文与教材；原客户端已接受任意非空且有来源的voice_id与官方delivery_controls"
+  },
+  "functional_protocol_revision": {
+    "v008_evidence": "sesn-20261122175727-8za5zbl1qs：text子串误报合法context_texts",
+    "v010_evidence": "sesn-20261122183037-fsqwbxyvtm：preflight.bindings的actual项缺role，消费时KeyError",
+    "corrections": ["自带prepare/preflight/synthesize入口", "HTTP与WS分别按精确JSON键和路径核", "报告bindings统一role/path/sha256", "消费真实JSON先读小样本键/类型"],
+    "authorship": "原创协议专用检查，来源于已部署客户端合同与MA实际错误证据",
+    "cloud_validation": "pending_new_session"
+  },
+  "v005_revision": {
+    "provider": "doubao-tts2", "resource_id": "seed-tts-2.0",
+    "official_sources": [
+      "https://docs.volcengine.com/docs/doubao-voice/bidirectional-streaming-text-to-speech-websocket?lang=zh",
+      "https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh",
+      "https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh"
+    ],
+    "implementation": "自带中文接入教材与原创Python客户端；HTTP和双向WebSocket两路，同一模型/voice",
+    "capability_evidence": "MA WebSocket握手空正文envoy403；同凭证HTTP真实产出2.256s与2.040s音频及16个服务字时戳",
+    "response_correction": "真实HTTP响应普通code=0，成功终止code=20000000/message=OK/data=null，保原始错误与修复记录",
+    "limits": ["技术产声与内容/自然表达核对分开", "未从provider文字声称独立核听通过", "密钥仅MA Vault注入，不在任何源码/产物记录"]
+  },
+  "v004_revision": {
+    "sources": [
+      {"url": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/speech/references/voiceover.md", "read_scope": "表达基调、用途与CTA重点、prompt方向分离", "pinning": "本轮在线教材阅读；未把main当固定实现或MA声线证明"},
+      {"source": "本文件已记录commit中的speech/narration与prompting教材", "read_scope": "关系、意群、重音和停顿"}
+    ],
+    "adopted": ["关系与听众决定语气", "问题/动作/CTA有自然变化", "内容核对与表达核听分开"],
+    "rejected": ["固定cedar/marin或供应商voice", "字字重读与夸张呼吸", "服务文字一致就称拟人通过", "不可用就静音替代"],
+    "authorship": "原创中文方法；未克隆声音、未安装第三方TTS客户端",
+    "media_tests": "本轮未生成、未核听声音"
+  },
+  "old_source": {
+    "path": ".trae/skills/a2v-code-clips/references/typography-audio.md",
+    "read": ["旁白能力、逐句生成、必说句、实际声音证据"],
+    "draft_read": ["skills-new/skills/a2v-neural-narration/SKILL.md", "references/tts.md"],
+    "keep": ["真实TTS", "读法与原文分开", "实际声段与目标窗分开", "必说句不能用静音替代"],
+    "change": ["不固定一句一个文件", "不把0dB峰值直接当削波", "provider时戳不是实际发音正确证明", "没有真实字界不平摊字时戳", "不把句界机械裁到帧边"]
+  },
+  "sources": [{
+    "url": "https://github.com/openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "license": "Apache-2.0 (speech技能内LICENSE.txt)",
+    "files": [
+      {"path": "skills/.curated/speech/SKILL.md", "sha256": "d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52"},
+      {"path": "skills/.curated/speech/references/narration.md", "sha256": "3e68829fe4a5a47c3d37cbe9a1ed95ff3cedf1b303ff02a10501e56ad5e7c74a"},
+      {"path": "skills/.curated/speech/references/voiceover.md", "sha256": "a4bb96c31c8be6a62d35a103f9d7fc700b8004df2efd10595d00b63f0c096486"},
+      {"path": "skills/.curated/speech/references/prompting.md", "sha256": "2adcb001813be04e56918eb0d34d9a45f9326aa0fb240526ae74a926522b6554"},
+      {"path": "skills/.curated/speech/scripts/text_to_speech.py", "sha256": "0000014efdf1194512c017ffa0d0574ae65881f6a1340b7ed822053b6e3d3c44", "read_scope": "176–232、304–435，实际参数丢弃、流保存、句批量映射与重试"},
+      {"path": "skills/.curated/transcribe/SKILL.md", "sha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09"}
+    ],
+    "adopt": ["逐字文本与表演方向分离", "按关系分句/段落", "重音与停顿简洁不冲突", "单因素迭代", "实际序列化字段与原音频留存", "实际转写用于核对"],
+    "reject": ["固定OpenAI服务/模型/voice/rpm/长度", "临时请求删除", "API缺失就引导用户本机调用", "发音拼写直接覆盖逐字原文", "静默丢instructions", "把批量执行叫完全确定性"],
+    "reuse": "原创中文方法与内部合同；没有复制TTS客户端代码，保留实际许可"
+  }],
+  "standalone_review": {
+    "method": "model_read",
+    "references": ["references/delivery-and-pronunciation.md"],
+    "scope": "全文、完整prepared结果、表达/意群/读法/时钟与Git提供者方法",
+    "corrections": ["未放置的独立旁白可用null视频规格及unplaced", "当前允许内置voice可自行选择并登记", "目标放置和真实声音完成分开"]
+  },
+  "local_review": "正文和完整prepared结果模型回读；不声明实际声音或提供者已验证",
+  "runtime_validation": "not_run"
+}

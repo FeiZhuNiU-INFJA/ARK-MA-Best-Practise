@@ -1,0 +1,9 @@
+{
+  "revision": "type-design-20261125",
+  "sources": [
+    {"repo": "TaurenRen/motion-stack-director", "commit": "4c73f6dde526a45ae397f63ee060b6cab1360d67", "files": ["references/capability-matrix.md", "assets/v720/fx.tsx"], "license": "MIT", "adopted": "徽章/引用/字重/组时钟与真实字形测量"},
+    {"repo": "remotion-dev/skills", "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9", "files": ["skills/remotion-markup/text-highlights.md"], "license": "未核得仓库授权，不复制代码", "adopted": "标记的前后层级与确定性进度"}
+  ],
+  "implementation": "本目录type_design.py独立Pillow字形/遮罩/字距/压印/高光实现；不引入第三方运行库或嵌套技能；尺寸/fps/count来自当前正式spec",
+  "runtime_evidence": "pending_MA"
+}

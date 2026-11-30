@@ -1,0 +1,100 @@
+{
+  "name": "anything2video-studio-sandbox",
+  "display_name": "Anything2Video 视频导演",
+  "description": "按需求自主制作通用视频。支持叙事策划、连续性参考、素材生成、确定性剪辑、声音、实测审片及可恢复交付。",
+  "base_agent": "ultra_vision_agent_preview",
+  "model": {
+    "provider": "openrouter",
+    "reasoning_effort": "high",
+    "id": "gpt-6.2-astra",
+    "base_url": "https://www.tokenlinks.ai/v1/responses",
+    "protocol": "openai_responses"
+  },
+  "context_management": [
+    {
+      "type": "compaction",
+      "compact_threshold": 192000
+    }
+  ],
+  "tools": [
+    {
+      "type": "agent_toolset_20260916",
+      "configs": [
+        {
+          "name": "web_search",
+          "enabled": false
+        }
+      ],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_allow"
+        }
+      }
+    },
+    {
+      "type": "agent_toolset_multimodal_20260825",
+      "configs": [
+        {
+          "name": "image_generate",
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          },
+          "models": [
+            {
+              "name": "doubao-seedream-5-5",
+              "id": "doubao-seedream-5-5-261028",
+              "default": true,
+              "version": "261028"
+            }
+          ]
+        },
+        {
+          "name": "video_generate",
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          },
+          "models": [
+            {
+              "name": "doubao-seedance-2-5",
+              "id": "doubao-seedance-2-5-260628",
+              "default": true,
+              "version": "260628"
+            }
+          ]
+        },
+        {
+          "name": "visual_search",
+          "enabled": true
+        },
+        {
+          "name": "general_search",
+          "enabled": true
+        },
+        {
+          "name": "compose_video",
+          "enabled": true
+        },
+        {
+          "name": "todo_write",
+          "enabled": true
+        }
+      ],
+      "default_config": {
+        "enabled": false,
+        "permission_policy": {
+          "type": "always_allow"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "project": "anything2video-studio",
+    "config_revision": "13",
+    "sandbox_production": "1",
+    "audio_provider": "doubao_tts",
+    "presentation_version": "1"
+  }
+}

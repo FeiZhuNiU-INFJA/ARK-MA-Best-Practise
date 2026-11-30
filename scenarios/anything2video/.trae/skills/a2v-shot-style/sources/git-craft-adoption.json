@@ -1,0 +1,35 @@
+{
+  "revision": "scene-information-type-20261125",
+  "approach": "定向研读公开技能与实现后独立编写中文方法；不下载或调用第三方技能，不沿用示例尺寸或把其效果当本项目证据。",
+  "sources": [
+    {
+      "repo": "TaurenRen/motion-stack-director",
+      "commit": "4c73f6dde526a45ae397f63ee060b6cab1360d67",
+      "files_read": ["references/capability-matrix.md", "assets/v720/fx.tsx"],
+      "license": "MIT",
+      "adopted": ["按内容与具体元素选实现", "局部信息层和确定性时钟", "字族/版式/材料/运动分开设计"],
+      "not_adopted": ["720p示例规格", "需要另装的框架", "他人样片通过作为本项目效果证据"]
+    },
+    {
+      "repo": "remotion-dev/skills",
+      "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+      "files_read": ["skills/remotion-markup/text-highlights.md", "skills/remotion-markup/transitions.md"],
+      "license": "未核得仓库授权，不复制代码",
+      "adopted": ["文字背后/上方标记的职责", "转场重叠与透明叠层对总时间的区别"],
+      "implementation": "现有Pillow与原生WebGL独立实现，无新增运行依赖"
+    },
+    {
+      "repo": "gl-transitions/gl-transitions",
+      "commit": "a450cb351445cf293ec0cc21f46607a15c8ca6bb",
+      "files_read": ["transitions/BloomDissolve.glsl", "transitions/BokehDissolve.glsl"],
+      "license": "上述两文件头部MIT，仓库总体NOASSERTION",
+      "adopted": ["亮部扩散与散焦交接有不同观感和场景用途", "真实双方像素/确定性进度/端点处理"],
+      "implementation": "原生WebGL独立实现，未复制着色器正文"
+    }
+  ],
+  "official_facts": [
+    {"url": "https://docs.volcengine.com/docs/ark/3d-generation?lang=zh", "fact": "Seed3D生成带纹理/PBR的模型资产，预览不是成片"},
+    {"url": "https://threejs.org/manual/en/load-gltf.html", "fact": "模型加载后仍需相机、灯光、动画及renderer逐帧渲染"}
+  ],
+  "craft_decisions": "声画互补、场景摄影配方与字效适配是本次独立设计判断，测试前不声称质量改善已验证。"
+}

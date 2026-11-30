@@ -1,0 +1,7 @@
+{
+  "provider": "openrouter",
+  "reasoning_effort": "high",
+  "id": "claude-opus-5-5",
+  "base_url": "https://www.tokenlinks.ai/v1/messages",
+  "protocol": "anthropic_messages"
+}

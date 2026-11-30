@@ -2,7 +2,7 @@
 
 > 面向：交付 / 二次开发同学。本文是 MA 平台的**静态视角**——有哪些组件、各是什么、谁包含谁、谁绑定谁、何时创建 / 绑定 / 销毁。
 > 想看「一条消息怎么流过这些组件」的**动态视角**，见 [四卡点数据流转说明](./MA迁移Demo-四卡点数据流转说明.md)。
-> 每个组件先给**官方通用定义**（依据 [火山方舟 ManagedAgents 官方文档](../../../../common/docs/火山方舟_ManagedAgents_docs.md)），再附**本 demo 怎么用 + 代码链接**。
+> 每个组件先给**官方通用定义**（依据 [火山方舟 ManagedAgents 官方文档](../../../../common/docs/MA/火山方舟_ManagedAgents_docs.md)），再附**本 demo 怎么用 + 代码链接**。
 > 说明：文中结构图 / 关系图用 Mermaid 编写，在支持 Mermaid 的渲染器（Trae/IDE 预览、GitHub）中可直接看图；粘贴到飞书文档时图不渲染，请以图下方的文字表格为准。
 
 ---
@@ -254,7 +254,7 @@ graph LR
 
 ## 附：术语与官方出处
 
-| 组件 | 官方文档小节（见 [火山方舟_ManagedAgents_docs.md](../../../../common/docs/火山方舟_ManagedAgents_docs.md)） |
+| 组件 | 官方文档小节（见 [火山方舟_ManagedAgents_docs.md](../../../../common/docs/MA/火山方舟_ManagedAgents_docs.md)） |
 | --- | --- |
 | Agent | 「创建 Agent」「Agent 定义字段」「更新 Agent 与版本」 |
 | Environment | 「配置云环境」「环境生命周期」「管理环境」「云沙箱参考」 |

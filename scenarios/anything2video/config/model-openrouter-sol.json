@@ -1,0 +1,7 @@
+{
+  "id": "openai/gpt-6.2-sol",
+  "provider": "openrouter",
+  "base_url": "https://openrouter.ai/api/v1/responses",
+  "protocol": "openai_responses",
+  "reasoning_effort": "high"
+}

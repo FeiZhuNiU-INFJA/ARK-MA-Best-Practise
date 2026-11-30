@@ -1,0 +1,54 @@
+{
+  "schema_version": "2",
+  "routing_version": 1,
+  "brief": {
+    "intent": "Schema example for a photographic shot with controlled motion and exact information.",
+    "note": "Illustrative plan only; these paths are not produced media."
+  },
+  "canvas": {"width": 720, "height": 1280},
+  "fps": 24,
+  "total_frames": 96,
+  "target_duration": 4,
+  "assets": [
+    {"id": "identity", "path": "assets/product.png", "kind": "image", "source": "user"},
+    {"id": "motion", "path": "assets/motion.mp4", "kind": "video", "usage": "reference_only", "status": "planned"},
+    {"id": "photographic", "path": "assets/generated.mp4", "kind": "video", "source": "generated", "status": "planned"}
+  ],
+  "reference_jobs": [
+    {
+      "id": "motion-blockout",
+      "producer": "blender",
+      "output_asset_id": "motion",
+      "consumer_shot_ids": ["demonstration"],
+      "fps": 24,
+      "total_frames": 96,
+      "preserve": ["camera path", "contact before reaction", "subject screen direction"],
+      "replace": ["neutral geometry with the supplied product", "clay materials with photographic surfaces"],
+      "events": [
+        {"frame": 0, "action": "approach begins", "tolerance_frames": 2},
+        {"frame": 36, "action": "subject contacts the surface", "tolerance_frames": 3},
+        {"frame": 48, "action": "reaction begins after contact", "tolerance_frames": 3}
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "demonstration",
+      "start_frame": 0,
+      "end_frame": 96,
+      "purpose": "Show a readable action in a photographic setting.",
+      "action": "Approach, contact, then response.",
+      "base": {"route": "seedance", "asset_id": "photographic"},
+      "routing": {"blender": "reference", "code": "overlay", "seedance": "motion_guided"},
+      "route_reason": "Motion and camera need explicit staging; the final subject must remain photographic. Information is an independent overlay.",
+      "dependencies": ["motion-blockout"],
+      "reference_inputs": [
+        {"asset_id": "identity", "purpose": "identity"},
+        {"asset_id": "motion", "purpose": "motion"}
+      ],
+      "overlays": [
+        {"id": "information", "route": "code", "start_frame": 48, "end_frame": 96, "purpose": "Explain the observed response", "z_order": 1}
+      ]
+    }
+  ]
+}

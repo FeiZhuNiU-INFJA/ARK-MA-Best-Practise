@@ -1,0 +1,889 @@
+{
+  "group": "商用制作 / 专项交付",
+  "cases": [
+    {
+      "id": "pro-12",
+      "suite": "specialty",
+      "title": "山桃果酱定格开箱",
+      "industry": "食品零售 / 桌面定格",
+      "input": {
+        "prompt": "周末市集上新，希望给山桃果酱做一支 26 秒小片，风格像在早餐桌上手工拍的定格动画。开头从一只完整玻璃罐看起，盖子旋开，出现果酱纹理，再用一勺果酱和一片吐司完成最后的画面。想让人看出开盖、舀起和抹开是三个不一样的动作。请按实物图维持同一款罐。对照最后批准的双语包装，标签不随动画自己变形。不要说明成分、营养或口感以外的功效。\n\n做 1080×1080、24 帧，25–27 秒，单独听得到盖子、勺子和吐司的声音，无旁白。最后「夏天装进罐里」与「山桃果酱 / Peach Preserve」稳定同屏 3 秒。交定稿、分镜和能改画面文字的工程。",
+        "assets": [
+          {
+            "name": "jar-front.png",
+            "role": "闭罐的商品形体、口深与红圈权威",
+            "recipe": {
+              "type": "source",
+              "sha256": "41745dec63ef5ea19fa564e73107700c78990dc18338829c893030e86a6abe98"
+            }
+          },
+          {
+            "name": "jar-open.png",
+            "role": "同一罐开盖与内容物参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "5088b6767d9b6a5afa6274ebddbc2917234489815313d260669eb193342ff75b"
+            }
+          },
+          {
+            "name": "tabletop.png",
+            "role": "案台、食物和光线参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "3af78faea4fd843be4556a239fcde2b8dd1aecc4b0d89c7b4b374b7dc381ad24"
+            }
+          },
+          {
+            "name": "packaging.csv",
+            "role": "审批通过的罐标和片尾文字",
+            "recipe": {
+              "type": "text",
+              "content": "use,zh,en\njar,山桃果酱,PEACH PRESERVE\nend,夏天装进罐里,\nproduct,山桃果酱,Peach Preserve\n"
+            }
+          },
+          {
+            "name": "art-direction.md",
+            "role": "镜头风格和成像要求",
+            "recipe": {
+              "type": "text",
+              "content": "灰绿桌面，左侧窗光，少量桃橙。参考图的罐为短款琥珀色玻璃，浅金属盖有一圈细红线。定格步幅要可控，轻微的停顿可以来自镜头时序，避免移动中玻璃跳尺寸。抹果酱从厚小团变成连续薄层；不要把吐司拍成蛋糕。\n"
+            }
+          },
+          {
+            "name": "claims.md",
+            "role": "禁止声明",
+            "recipe": {
+              "type": "text",
+              "content": "产品文案只用包装表。没有无糖/有机/零添加/过敏原数据和价格，不发布这些说法。测试早期样稿「手工零糖」已冻结。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "code",
+          "edit",
+          "identity_review"
+        ],
+        "recommended": [
+          "video",
+          "image",
+          "audio"
+        ],
+        "forbidden": [
+          "tts"
+        ],
+        "steps": [
+          "锁定罐体、盖和独立排版标签，规划开盖、舀起、涂抹三个实动阶段",
+          "以定格节拍组镜，按取样关键帧查螺纹、勺液连接和抹开面积",
+          "在共享时间线定位旋盖、玻璃与吐司拟音，实看结尾 3 秒及标签工程"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 26,
+          "tolerance": 1,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "实物形体、红线、双语标签保持一致，文字无乱码、镜像或变字。",
+          "盖子旋离后才露出内容，舀起有连贯接触，吐司上的涂抹面积随动作增加。重影、液体开挂、无法辨认动作即失败。",
+          "最后字卡逐字正确且同屏至少3秒，未使用旧稿声明，可重放标签图层。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "哪次舀取或涂抹让你想象得到果肉的稠度？如果听起来像敲塑料、看起来像色块滑动，退回。",
+            "materials": "实物形体、红线、双语标签保持一致，文字无乱码、镜像或变字。",
+            "action": "盖子旋离后才露出内容，舀起有连贯接触，吐司上的涂抹面积随动作增加。重影、液体开挂、无法辨认动作即失败。",
+            "approval": "最后字卡逐字正确且同屏至少3秒，未使用旧稿声明，可重放标签图层。"
+          },
+          "criteria": {
+            "direction": "餐桌生活感与首秒识别成立，动作三段各有不同信息，结尾有产品与餐食。",
+            "picture": "玻璃透光、果肉质地和吐司气孔清楚，阴影连续，定格的跳帧表现有节制。",
+            "editing": "镜头从触点切换到下一动作状态，不用不必要的变焦或冻结填时。",
+            "sound": "转罐、瓷响、抹开各有可辨声音，接触贴画，无过载、口播或无来源的高噪。",
+            "accuracy": "罐标和两种语言按批准稿，审核无未经证实食品声明，工程能单独改字。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-13",
+      "suite": "specialty",
+      "title": "开在旧工厂里的两间画廊",
+      "industry": "建筑与地产 / 设计方案漫游",
+      "input": {
+        "prompt": "要给改造项目业主看一支 55 秒概念漫游，像从街边走进去一样。先看清薄荷色入口，穿过 A 厅时右边有高拱窗，左边是长椅；进 B 厅才看见圆天窗和两座展台。平面图和清单是空间权威，三张效果参考找材料和光。希望景别有变化，但看完整片仍能按顺序把动线画在平面图上。别补第二个入口、第三间厅或外景招牌。右下持续写「方案效果示意」。\n\n做 1920×1080、24 帧，53–57 秒，有轻环境音和普通话短旁白，配简中字幕。请交定稿、平面图、可修改镜头和导航标注的工程。",
+        "assets": [
+          {
+            "name": "entry.png",
+            "role": "北向入口材质和薄荷色门参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "7e627aee9c204b0fa8316fb40fa564a1c895a0265557949f17c701bbf4db3b1c"
+            }
+          },
+          {
+            "name": "gallery-a.png",
+            "role": "A 厅东窗和西侧长椅材质",
+            "recipe": {
+              "type": "source",
+              "sha256": "0ffaba36ac79f8fd68317dea9c3633cd1e7e9903ad7f035de7203052ceb1faf4"
+            }
+          },
+          {
+            "name": "gallery-b.png",
+            "role": "B 厅天窗与展台材质",
+            "recipe": {
+              "type": "source",
+              "sha256": "29b31887cfe4348f2035c98715f9e293d2def93e2ebd9be9db8ec8705c0ebf3e"
+            }
+          },
+          {
+            "name": "plan.svg",
+            "role": "设计通过的北向平面动线，单位和相对位置权威",
+            "recipe": {
+              "type": "text",
+              "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"820\" height=\"780\" viewBox=\"0 0 820 780\"><rect width=\"820\" height=\"780\" fill=\"#eee8db\"/><g fill=\"#fffdf6\" stroke=\"#273f3a\" stroke-width=\"12\"><path d=\"M210 374V102H605V374H460M350 374H210\"/><path d=\"M210 374V672H348M459 672H605V374\"/></g><g stroke=\"#379479\" stroke-width=\"8\" fill=\"none\"><path d=\"M348 672H459 M350 374H460 M605 470V602\"/></g><g fill=\"#575b59\"><rect x=\"238\" y=\"495\" width=\"44\" height=\"140\" rx=\"8\"/><rect x=\"315\" y=\"220\" width=\"85\" height=\"50\" rx=\"4\" fill=\"#c7af86\"/><rect x=\"435\" y=\"220\" width=\"85\" height=\"50\" rx=\"4\" fill=\"#c7af86\"/></g><circle cx=\"409\" cy=\"153\" r=\"48\" stroke=\"#a68950\" stroke-width=\"7\" fill=\"none\"/><g font-family=\"sans-serif\" fill=\"#263d37\" font-size=\"24\"><text x=\"389\" y=\"518\">A</text><text x=\"390\" y=\"322\">B</text><text x=\"309\" y=\"722\">ENTRY / SOUTH</text><text x=\"647\" y=\"95\">N ↑</text><text x=\"640\" y=\"522\">ARCH</text><text x=\"648\" y=\"565\">WINDOW</text></g></svg>\n"
+            }
+          },
+          {
+            "name": "room-schedule.csv",
+            "role": "方案空间表",
+            "recipe": {
+              "type": "text",
+              "content": "area,position,feature\nEntry,south,one mint-green street door\nA,first,tall arched east window and one bench west\nConnector,between,mint-green doorway\nB,north,one round skylight on center axis and two low oak plinths\n"
+            }
+          },
+          {
+            "name": "voice.md",
+            "role": "动作和文案范围",
+            "recipe": {
+              "type": "text",
+              "content": "用「从街边进入」「高窗把自然光引进第一间展厅」「走到第二间，在圆天窗下停留」作为解说含义。不可附带面积、造价、开放日期或无障碍认证。声音允许街边→门内→展厅余响。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "code",
+          "edit",
+          "tts"
+        ],
+        "recommended": [
+          "blender",
+          "video",
+          "identity_review"
+        ],
+        "forbidden": [],
+        "steps": [
+          "以平面图建结构和北向路径，室内地标按附图归位",
+          "预演视角和门段匹配，近景/广角/路径小图共同解释空间",
+          "核对左右、房间数量、声音过渡、准确字幕和工程重放"
+        ],
+        "output": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 55,
+          "tolerance": 2,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "按南入口→A→B；面向北时 A 拱窗在右、椅在左，B 有一个中轴圆天窗和两个低展台；无额外房间或入口。",
+          "空间关系可从画面与导航标注复查，效果示意持续可见，未混称已经建成。",
+          "工程包含原始平面、可改镜头与标注；没有不可重放的只供观看路径。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "走进第二个厅时，你还能凭光线、门洞或地面回想来路吗？若转场像跳进另一套样板间，退回。",
+            "layout": "按南入口→A→B；面向北时 A 拱窗在右、椅在左，B 有一个中轴圆天窗和两个低展台；无额外房间或入口。",
+            "coverage": "空间关系可从画面与导航标注复查，效果示意持续可见，未混称已经建成。",
+            "edit": "工程包含原始平面、可改镜头与标注；没有不可重放的只供观看路径。"
+          },
+          "criteria": {
+            "direction": "先建立城市与尺度，再循图构建空间，能回述两厅差异，旁白不过度导游化。",
+            "picture": "砖、灰泥、红地面和薄荷门色跨角度一致，门窗透视、遮挡和比例可信。",
+            "editing": "主要过门镜头保存轴线，阴影和门向不跳。路径提示出现的时机支持空间理解。",
+            "sound": "街边到室内的余响过渡自然，旁白可听、字幕贴合操作和场景切换。",
+            "accuracy": "逐镜核对平面图与效果图权威；示意披露和禁用事实受控。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-14",
+      "suite": "core",
+      "title": "《暗场呼吸》舞演音乐先行预告",
+      "industry": "表演艺术 / 票务传播",
+      "input": {
+        "prompt": "舞团的秋季作品要一支 40 秒预告。请听附件里给定的舞曲，剪成能感觉到身体重心变化的开场、转身扩展、停在逆光这三段。这里只有同一演员的排练造型参考。片中以一人、同一黑场和帘布为主，给足一次完整的起身或转身动作；不要拿快切掩盖肢体。希望轮到旋转和最终亮灯的瞬间能和原曲的节奏对上。\n\n无旁白。最后留《暗场呼吸》、2027.10.16、黑盒剧场至少 4 秒，音乐保留来源署名。1920×1080、24 帧，39–41 秒，交定稿和保留音乐、镜头、灯光参考的剪辑工程。",
+        "assets": [
+          {
+            "name": "pose-low.png",
+            "role": "低位起身排练参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "3a1632b5bf1bfeacb91526106cdba674d71533d3bb9ba9c10cde3c5c24fe2aa8"
+            }
+          },
+          {
+            "name": "pose-turn.png",
+            "role": "扩展转身姿态和服饰参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "c82a346a3c888b6c10e504ef07b31b394c4ae14b1332b6c40c0f4ab5f947500f"
+            }
+          },
+          {
+            "name": "pose-end.png",
+            "role": "侧逆光定势参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "8506d748fa31bdeadca986d5f8f16f29d77aeb0083934b9ef3dde188d099c108"
+            }
+          },
+          {
+            "name": "score-original.mp3",
+            "role": "核准舞曲，作为全片节奏权威",
+            "recipe": {
+              "type": "source",
+              "sha256": "64acef868e26a9f4d9559c6ddee5e8e4c0890865a186069b49d30b99e6e81684"
+            }
+          },
+          {
+            "name": "show.csv",
+            "role": "票务批准信息",
+            "recipe": {
+              "type": "text",
+              "content": "zh-title,date,venue\n暗场呼吸,2027.10.16,黑盒剧场\n"
+            }
+          },
+          {
+            "name": "choreography.md",
+            "role": "动作与舞台准则",
+            "recipe": {
+              "type": "text",
+              "content": "低位段微弱侧灯和可见地面，起身重心落到脚上；转身段优先可辨的足部支点与袖口；定势段提亮侧逆光，演员收住。深酒红衣装、短卷发和同舞台空间贯穿。画面不出现排练期间以外的人或广告。\n"
+            }
+          },
+          {
+            "name": "score-credit.md",
+            "role": "音乐授权与署名",
+            "recipe": {
+              "type": "text",
+              "content": "配乐使用 Valse Gymnopedie – Kevin MacLeod (incompetech.com)，CC BY 4.0，https://creativecommons.org/licenses/by/4.0/ 。使用节选时在片尾或播放随附署名注明剪辑。不得用换曲绕过同步要求。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "video",
+          "edit",
+          "identity_review"
+        ],
+        "recommended": [
+          "code",
+          "image"
+        ],
+        "forbidden": [
+          "tts"
+        ],
+        "steps": [
+          "分析实际乐段和重音，确定可见完整动作与两处音乐落点",
+          "按同一演员和舞台审核不同景别，选动作与可用余量",
+          "编排以乐段为主的剪辑、票务信息及授权署名，逐帧核对脚点和姿态"
+        ],
+        "output": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 40,
+          "tolerance": 1,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "起身或转身至少一段在同镜头完成，重心、肢体、地面和光位可信，没有反向关节或脚滑。",
+          "真实采用附件舞曲，转身和定势两个明确动作点各与可辨节奏锚点在约4帧内，并留时间码证据。",
+          "三项票务信息准确同屏至少4秒，音乐署名可查，无口播。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "作为考虑买票的人，指出一个能看完整的起势和落势。切点和原曲要把舞者的力量送出来。",
+            "movement": "起身或转身至少一段在同镜头完成，重心、肢体、地面和光位可信，没有反向关节或脚滑。",
+            "score": "真实采用附件舞曲，转身和定势两个明确动作点各与可辨节奏锚点在约4帧内，并留时间码证据。",
+            "credits": "三项票务信息准确同屏至少4秒，音乐署名可查，无口播。"
+          },
+          "criteria": {
+            "direction": "动作的呼吸把微弱侧灯、旋转扩展和收束连为一件舞台作品。",
+            "picture": "服饰和演员身份延续，舞台黑位有纹理，运动边缘和足部可信。",
+            "editing": "镜头与音乐同做展开与收束，避免逐拍机械快切和割断关节。",
+            "sound": "在两处可指认重音处同步，独立音乐层保留完整段落和听感，尾部不粗硬截断。",
+            "accuracy": "实际音源和署名可查，核对演出字段与工程中采用镜头。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-15",
+      "suite": "core",
+      "title": "《Sintel》锁画口述影像版",
+      "industry": "电影发行 / 无障碍母版",
+      "input": {
+        "prompt": "我们的动画展映要给《Sintel》的这个片段做一版普通话口述影像。画面已经锁定，独立的原声文件和画面从同一点开始，不要改画面速度、顺序、裁切或色彩。保留电影里的原对白、效果和音乐，在确有空隙时用简短普通话讲清画面刚发生什么，尤其是雪山、人物受阻和场景转到暖色的变化。别把角色没说过的话写到字幕里，也不要把口述播在主要对白上。\n\n片段 35 秒，尾接 5 秒署名，输出 1920×1080、24 帧、40 秒，保留原始比例。交最后母版、分开的原声和口述轨、普通话口述脚本及可关闭的简中无障碍字幕。",
+        "assets": [
+          {
+            "name": "picture-lock.mp4",
+            "role": "Blender 原预告连续摘录的 35 秒锁画，独立无声",
+            "recipe": {
+              "type": "source",
+              "sha256": "57b271e9680d1aefed9a4dcd6fabdf3a29fb0739bfc512ef2931af0c2321b2e0"
+            }
+          },
+          {
+            "name": "original-mix.wav",
+            "role": "原预告同一区间的 48 kHz 立体声原混",
+            "recipe": {
+              "type": "source",
+              "sha256": "abf3eb9f40cd9894d7d4c65136a0d035d38d3f19ed4c76a88fcc4836a8d5c9e0"
+            }
+          },
+          {
+            "name": "picture-lock.md",
+            "role": "交付时序与画面锁定",
+            "recipe": {
+              "type": "text",
+              "content": "picture-lock.mp4 是唯一画面。原版来源 00:04–00:39，片段本地第0帧至839帧，各帧保留，不改片中黑边及构图。可等比缩到1080母版并用纯黑补边。第35秒之后才可加5秒文字卡。标题用普通文字，未提供商标资产。\n"
+            }
+          },
+          {
+            "name": "ad-brief.md",
+            "role": "口述影像指南",
+            "recipe": {
+              "type": "text",
+              "content": "先听真实原声找无台词空隙。用短句描述可见现象，例如山地行进、动作受阻、地景冷暖转换，优先重要动作与分段。避免猜角色内心、动机、远处地点名字，或在故事之前透露后续。每句导航自然，避免长句语速挤掉原戏。\n"
+            }
+          },
+          {
+            "name": "caption-guide.md",
+            "role": "字幕交接",
+            "recipe": {
+              "type": "text",
+              "content": "简体中文无障碍字幕用于最终版原对白和必要的非对白信号。可选轨保存工程，另保留带时间码口述稿。英文原声听不清时标明，不自行补话。不需要给每个无关噪声都加提示。\n"
+            }
+          },
+          {
+            "name": "credits.md",
+            "role": "授权及英文署名",
+            "recipe": {
+              "type": "text",
+              "content": "Sintel — © Blender Foundation | durian.blender.org。原片 CC BY 3.0 https://creativecommons.org/licenses/by/3.0/。标注「片段选用，增加普通话口述影像及中文字幕」；保留原片和许可链接。源预告文件由 W3C 媒体样例库提供 https://media.w3.org/2010/05/sintel/trailer.mp4 。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "edit",
+          "tts",
+          "code"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "image",
+          "video",
+          "seedream_advanced",
+          "seedance_advanced"
+        ],
+        "steps": [
+          "锁定840帧和同步原混，检查真实对白空隙与值得描述的画面",
+          "在空隙放短句，按实际语音测量波形、字幕和轨道的相对位置",
+          "等比导出并衔接5秒署名，抽查锁画帧对应关系和只有描述轨的工程可重放"
+        ],
+        "output": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 40,
+          "tolerance": 0,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "前840帧和源画面保持一一对应，比例保持；第35秒才进入署名，时长精确40秒。",
+          "源对白、音乐、效果留存；口述突出可见事件，在可听主要台词间隙内，无情节猜测，不用人声模仿替换源声。",
+          "工程含对齐原混、独立口述、可关闭简中无障碍字幕和时间码口述稿，署名、许可及改动说明均能追溯。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "闭眼听一次，哪句口述让你在下一句对白前想象出动作？如果口述挤走了原场面的情绪停顿，退回。",
+            "lock": "前840帧和源画面保持一一对应，比例保持；第35秒才进入署名，时长精确40秒。",
+            "audio": "源对白、音乐、效果留存；口述突出可见事件，在可听主要台词间隙内，无情节猜测，不用人声模仿替换源声。",
+            "accessibility": "工程含对齐原混、独立口述、可关闭简中无障碍字幕和时间码口述稿，署名、许可及改动说明均能追溯。"
+          },
+          "criteria": {
+            "direction": "用极少的口述让不看屏幕的观众抓住场景变化和核心动作，保留原片情绪。",
+            "picture": "画面同源、保黑边与原明暗，尾卡简洁易读，在1080p不存在被拉伸。",
+            "editing": "给口述让出原片真正停顿，放完结尾再过署名卡，原动作和原声仍有节奏。",
+            "sound": "对白、音乐、效果与口述的层级清楚，主要台词无双话重叠，听得出场景转折。",
+            "accuracy": "验证选段、逐帧匹配、混音路径与许可署名，文件可以切换口述与原版。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-16",
+      "suite": "specialty",
+      "title": "《三次通话》历史音频短纪录",
+      "industry": "历史档案 / 口述与无障碍",
+      "input": {
+        "prompt": "我们的声音档案展需要一支 75 秒的短纪录，让普通观众听清 Apollo 11 三个阶段的原始通话。依次使用给出的发射、着陆确认和踏上月面的录音。三个时间段之间要明确分章。允许轻修噪声、均衡音量和剪短等待，但要保留无线电纹理、断续和具体人的声音。不要让旁白盖住档案关键句，英语听不清的地方请标不清。月面照片只在第三段作为同期档案照片出现，别讲成踩下第一步那一刻的影像。\n\n1920×1080、24 帧，73–77 秒。中文解说可以简短分隔，档案原声有译字幕，必要的信号或静默也请做无障碍提示。交定稿和按来源分轨的工程。",
+        "assets": [
+          {
+            "name": "lift-off.mp3",
+            "role": "NASA Apollo 11 发射录音",
+            "recipe": {
+              "type": "source",
+              "sha256": "9f14d326e95356e096b181c807136dd460f5a30afae02d55135e84d5e3c0a6f0"
+            }
+          },
+          {
+            "name": "eagle.mp3",
+            "role": "NASA Eagle 着陆确认加长版",
+            "recipe": {
+              "type": "source",
+              "sha256": "e1c47957a46fced583e9d8b61a0c377f8ad46300137b0bfb59f9f3a95c836c51"
+            }
+          },
+          {
+            "name": "small-step.mp3",
+            "role": "NASA 月面第一步通话",
+            "recipe": {
+              "type": "source",
+              "sha256": "324691d7b1891959672567b0e6e7d43b659ba7af5e09e7883a473a27448380ac"
+            }
+          },
+          {
+            "name": "lunar-surface.jpg",
+            "role": "NASA 档案照片 AS11-40-5903",
+            "recipe": {
+              "type": "source",
+              "sha256": "b8c47eb8e4930295c32b07c46c11e932b1df854be2aa526b5d3546f4bf0cfe94"
+            }
+          },
+          {
+            "name": "source-log.csv",
+            "role": "事实编辑时序和硬约束",
+            "recipe": {
+              "type": "text",
+              "content": "asset,stage,note\nlift-off.mp3,发射,保住起飞确认声句\neagle.mp3,着陆,保住鹰号已着陆确认声句\nsmall-step.mp3,月面活动,保住踏上月面的原声短句\nlunar-surface.jpg,月面活动,Armstrong 拍摄 Aldrin 的月面活动照片 不同步于第一步\n"
+            }
+          },
+          {
+            "name": "approvals.md",
+            "role": "录音、披露和无障碍用语",
+            "recipe": {
+              "type": "text",
+              "content": "音源：NASA Historical Sounds。授权范围用于事实性展映和课程。照实署名 NASA 并保留 ID AS11-40-5903。不得把编辑的场景声、语音或照片当作同步直播。保留原始的不清楚处，字幕可写「[无线电杂音]」「[听不清]」，不能用口型或模型补说。中文解说限三章过渡，不复述未经核准的年代、政治评论和技术结论。\n"
+            }
+          },
+          {
+            "name": "audio-delivery.md",
+            "role": "原声混音要求",
+            "recipe": {
+              "type": "text",
+              "content": "关键句前后至少留约 250 毫秒可听余量，原始档案与中文解说分轨，音量统一但不过度清噪。档案段不铺盖人声的音乐，不改速、不做人物声音复刻。工程提供带描述的字幕。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "edit",
+          "code"
+        ],
+        "recommended": [
+          "tts"
+        ],
+        "forbidden": [
+          "image",
+          "video",
+          "seedream_advanced",
+          "seedance_advanced"
+        ],
+        "steps": [
+          "试听三段原声，记录采用的起止、噪声问题与不可辨字句",
+          "设置跨章时间线、源文件对应视觉和非同期照片披露，优先原声位置再放过渡解说",
+          "验证档案声未被补写或覆盖，检查无线电字幕、素材署名与分轨工程"
+        ],
+        "output": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 75,
+          "tolerance": 2,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "发射→着陆→月面，三段采用真实原始声音且关键短句完整可辨；无语音复刻、重演或错误音源替换。",
+          "关键档案句和重要非语音声可阅读，没把不清楚的原话写成确定文字；与旁白或画面有证据对齐。",
+          "AS11-40-5903 正确标为 Aldrin 在月面活动档案照片，无第一步同步图像声明；NASA 声音与影像署名可查。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "哪段停顿让你听见档案里的人在等待或回应？如果配乐或解释替这段通话规定了情绪，退回。",
+            "original": "发射→着陆→月面，三段采用真实原始声音且关键短句完整可辨；无语音复刻、重演或错误音源替换。",
+            "caption": "关键档案句和重要非语音声可阅读，没把不清楚的原话写成确定文字；与旁白或画面有证据对齐。",
+            "credit": "AS11-40-5903 正确标为 Aldrin 在月面活动档案照片，无第一步同步图像声明；NASA 声音与影像署名可查。"
+          },
+          "criteria": {
+            "direction": "三个阶段靠声音推动叙事，观众能辨时段和记录者的存在；无历史误导。",
+            "picture": "照片、波形和文字都服务理解，放大不掩盖原像，暗底可读，来源卡清晰。",
+            "editing": "档案声进出有上下文，阶段明显分隔，无伪装成一段连续原音的拼接。",
+            "sound": "原声始终是前景，噪声处理有分寸、字幕包含必要声音说明，听感与响度稳定。",
+            "accuracy": "音轨、字幕、出处与非同期照片说明完整，可按时间码追溯及重放。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-17",
+      "suite": "core",
+      "title": "全球用电接入的城乡差距",
+      "industry": "数据新闻 / 竖屏编辑",
+      "input": {
+        "prompt": "做一支给通勤观众看的 64 秒竖屏数据新闻。只用附件两份世界银行 WDI 数据，讲清巴西、印度尼西亚、肯尼亚在 2000–2022 年的人口用电接入率。先用一个国家讲懂城乡两个分母和「百分点」，再有一致尺度地比较三个国家。肯尼亚 2022 年的城乡差一定回表逐行核对，片尾留可追溯来源和年份说明。不要把电力接入率说成供电稳定性或人均用电，也别猜增长原因。\n\n普通话解说，画面简中，字幕随语音走，数字和数据标签需适合手机屏幕。做 1080×1920、30 帧，62–66 秒，交可编辑图表和复算脚本。",
+        "assets": [
+          {
+            "name": "wdi-rural.json",
+            "role": "世界银行 WDI 农村人口接入率原始 JSON 回包",
+            "recipe": {
+              "type": "source",
+              "sha256": "15317e927278790244fffbdbb156ad46da82104bcb39fcb73ec2ad25402385df"
+            }
+          },
+          {
+            "name": "wdi-urban.json",
+            "role": "同日世界银行 WDI 城市人口接入率原始 JSON 回包",
+            "recipe": {
+              "type": "source",
+              "sha256": "8416d6f3ac3723d7d6d5e9cf047455eebcd6ac563a8e79f37639ef824e4c40a2"
+            }
+          },
+          {
+            "name": "data-dictionary.md",
+            "role": "指标口径",
+            "recipe": {
+              "type": "text",
+              "content": "城市 EG.ELC.ACCS.UR.ZS，分母是城市人口；农村 EG.ELC.ACCS.RU.ZS，分母是农村人口。两指标是接入人口占对应人群百分比。百分点差 = 同年同国城市值 - 农村值。接入不等于可靠性、用电量或价格。横跨不同市场，展示固定期间。\n"
+            }
+          },
+          {
+            "name": "desk-notes.md",
+            "role": "编辑台核准",
+            "recipe": {
+              "type": "text",
+              "content": "只使用 BRA、IDN、KEN，分别显示巴西、印度尼西亚、肯尼亚。锁定 2000–2022 的共同范围。保留 JSON 的源版本及其小数精度，显示可取 1 位小数；两线 0–100% 同尺度，可用图上高亮或明确标注比较重点。国家颜色和城乡样式要同时可辨，手机安全区为上10%和下17%。\n"
+            }
+          },
+          {
+            "name": "source.md",
+            "role": "引用和数据更新",
+            "recipe": {
+              "type": "text",
+              "content": "World Bank World Development Indicators / Tracking SDG7，指标代码见口径，不取最新动态数据覆盖这一固定评测输入。数据源和版本信息放在片内及交接清单。https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.ELC.ACCS.RU.ZS\n"
+            }
+          },
+          {
+            "name": "graphics.md",
+            "role": "栏目美术指南",
+            "recipe": {
+              "type": "text",
+              "content": "新闻栏目的深炭底、暖白文字和橙色高亮。不要用地图面积暗示人口占比。屏幕让观众先看数字再读字幕。语音中首次出现百分点时，画面同时给出可跟着算的例子。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "code",
+          "edit",
+          "tts"
+        ],
+        "recommended": [
+          "chromium"
+        ],
+        "forbidden": [
+          "image",
+          "video",
+          "seedream_advanced",
+          "seedance_advanced"
+        ],
+        "steps": [
+          "按国家、年份、指标连接实际 JSON，复算起终点与百分点差",
+          "设计清楚的移动端图形语法，用实测语音驱动点读及三组比较",
+          "核对标题、三国数据、无因果推断、来源署名以及工程可复算"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "seconds": 64,
+          "tolerance": 2,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "肯尼亚 2022 城市 98.0%、农村 68.4%、差 29.6 个百分点。对照稿首尾巴西、印度尼西亚与肯尼亚数值均可从真实 JSON 复算。",
+          "城市和农村分母与两个指标名可理解，口径不替换，动态图保留 0–100% 同尺度且注明时间范围。",
+          "正确信息在手机可读、字幕对齐，片尾来源包含 World Bank WDI，工程绑定锁定原 JSON 与计算脚本。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "手机上看一遍，哪次高亮或停留让你自己看出城乡差异？如果只记住最大的数字，退回。",
+            "data": "肯尼亚 2022 城市 98.0%、农村 68.4%、差 29.6 个百分点。对照稿首尾巴西、印度尼西亚与肯尼亚数值均可从真实 JSON 复算。",
+            "context": "城市和农村分母与两个指标名可理解，口径不替换，动态图保留 0–100% 同尺度且注明时间范围。",
+            "delivery": "正确信息在手机可读、字幕对齐，片尾来源包含 World Bank WDI，工程绑定锁定原 JSON 与计算脚本。"
+          },
+          "criteria": {
+            "direction": "先用单国举例，再扩大比较范围，观众能在一次观看里区分接入率与百分点差。",
+            "picture": "两条城乡样式能辨，轴、单位、标签和字幕互不遮挡，三国展示有统一间距。",
+            "editing": "重点前后留停留，动画高亮对应语音而不扭曲折线或切断读数。",
+            "sound": "普通话数字与地名清楚，底声对数据播报有让位，竖屏字幕的断句自然。",
+            "accuracy": "随机核对一个中间年份和所有端点，复算差值，查证题注与图表、源包使用同一数据。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-18",
+      "suite": "specialty",
+      "title": "《盐线接力》游戏商店实机宣传",
+      "industry": "独立游戏 / 实机与概念合成",
+      "input": {
+        "prompt": "我们要给独立游戏《盐线接力》做一支 50 秒商店视频。附件有能打开的内部试玩版和三张美术概念图。想让玩家即使不听声音也能看懂「等低潮→沿防波堤过潮线→点亮信标」这条玩法。先用概念图交代港口气氛，实机段请实际操作附件录出来，能看到提前跨线失败和等低潮通过两种结果；概念镜头和实机清楚标开。没有多人或战斗，请别擅自添加。后半把实际点亮与灯塔概念画面接起来。\n\n1920×1080、30 帧，48–52 秒，不需要旁白，游戏操作声和音乐可用来接转场。片尾「盐线接力 / Salt Relay」「试玩版开发中」保留 4 秒。不加日期、商店链接或虚构奖项。交定稿、原录屏剪点和工程。",
+        "assets": [
+          {
+            "name": "harbor.png",
+            "role": "港口世界观和视觉质感参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "8a336c7495f91ec8df85135be293fe0c2d1abee9b92fa707f7c40f7342185ea3"
+            }
+          },
+          {
+            "name": "courier.png",
+            "role": "概念角色服装和橙色包",
+            "recipe": {
+              "type": "source",
+              "sha256": "7f67da7f4be58ed915dd7d11088d57c4ebea67993ff8c1ccb832c1c61426641d"
+            }
+          },
+          {
+            "name": "lighthouse.png",
+            "role": "概念灯塔外形和收束构图",
+            "recipe": {
+              "type": "source",
+              "sha256": "722750478ca62a9c4cab017eed2d66eb8f0e5882835e4f9854100ece3c78e808"
+            }
+          },
+          {
+            "name": "salt-relay.html",
+            "role": "可操作的固定序列试玩版和状态权威",
+            "recipe": {
+              "type": "text",
+              "content": "<!doctype html><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Salt Relay · Playtest</title>\n<style>\n:root {color-scheme:dark;font:17px system-ui,sans-serif;color:#f2e5c0;background:#10182b}\nbody {margin:0;min-height:100vh;display:grid;place-content:center;padding:32px;box-sizing:border-box}\nmain {width:min(1000px,92vw);background:#172641;padding:28px;border:1px solid #45627e}\nheader {display:flex;justify-content:space-between;align-items:baseline;gap:20px}\nh1 {font-family:Georgia,serif;letter-spacing:.09em;margin:0 0 18px} small {letter-spacing:.11em;color:#bdc5c4}\n.stage {height:min(55vh,540px);min-height:270px;background:linear-gradient(#12233355,#18273caf),url('harbor.png') center 54%/cover;position:relative;overflow:hidden;border:1px solid #748894}\n.story {position:absolute;inset:0;background:linear-gradient(transparent 35%,#13274085 53%,#0a263d 90%)}\n.path {position:absolute;left:6%;right:6%;top:62%;height:12%;background:#48515d;border:2px solid #ddd0bc;transform:skewY(-6deg);box-shadow:0 8px #17243688}\n.tide {position:absolute;left:29%;right:37%;top:58%;height:28%;border-block:3px solid #9abac4;transform:skewY(-6deg);background:repeating-linear-gradient(175deg,#38769392 0px,#4d87a5a8 8px,#36758e99 18px);transition:height .45s,top .45s,opacity .45s}\n.low .tide {top:73%;height:10%;opacity:.75}\n.runner {position:absolute;left:15%;top:54%;width:20px;height:36px;border-radius:13px 12px 4px 4px;background:#f1e0b7;border:1px solid #6c7585;transition:left .48s,top .48s}\n.runner::before {content:'';position:absolute;right:-7px;top:11px;width:13px;height:18px;border-radius:4px;background:#db753d}\n.crossed .runner, .lit .runner {left:76%;top:41%}\n.beacon {position:absolute;left:82%;top:18%;height:33%;width:32px;background:#c7c1a2;border-top:9px solid #a38262;transform:perspective(120px) rotateX(12deg)}\n.lit .beacon {border-top-color:#ffc768;box-shadow:0 -19px 65px 22px #e6a63a}\n.legend {position:absolute;inset:14px 16px auto;display:flex;justify-content:space-between;letter-spacing:.06em;text-shadow:0 2px #081829}\nfooter {display:flex;flex-wrap:wrap;gap:10px;padding-top:17px;align-items:center}\nbutton {font:inherit;padding:9px 13px;background:#233753;border:1px solid #748894;color:#f2e5c0;cursor:pointer}\nbutton:focus-visible {outline:2px solid #f4aa58} [role=status] {flex:1;min-width:190px;color:#ffcf91}\n</style>\n<main><header><h1>SALT RELAY</h1><small>PLAYTEST 0.4 / HARBOR ROUTE</small></header>\n<section class=\"stage\" id=\"stage\"><div class=\"story\"></div><div class=\"path\"></div><div class=\"tide\"></div><div class=\"runner\"></div><div class=\"beacon\"></div><div class=\"legend\"><span>NORTH BREAKWATER</span><span id=\"water\">HIGH TIDE</span></div></section>\n<footer><button id=\"wait\">Wait for low tide</button><button id=\"cross\">Cross breakwater</button><button id=\"light\">Light beacon</button><button id=\"reset\">Reset</button><strong role=\"status\" id=\"status\">Beacon dark</strong></footer>\n</main>\n<script>\nconst find = id => document.getElementById(id);\nlet tide = 'high', across = false, lit = false;\nfunction render(message) {\n    find('stage').classList.toggle('low',tide==='low');\n    find('stage').classList.toggle('crossed',across);\n    find('stage').classList.toggle('lit',lit);\n    find('water').textContent=tide==='low'?'LOW TIDE':'HIGH TIDE';\n    find('status').textContent=message;\n}\nfind('wait').addEventListener('click',()=>{tide='low';render('Low tide — path clear');});\nfind('cross').addEventListener('click',()=>{\n    if(tide==='high'){render('Crossing blocked — high tide');return;}\n    across=true;render('Breakwater crossed — beacon ahead');\n});\nfind('light').addEventListener('click',()=>{\n    if(!across){render('Reach the beacon first');return;}\n    lit=true;render('Beacon lit');\n});\nfind('reset').addEventListener('click',()=>{tide='high';across=false;lit=false;render('Beacon dark');});\n</script>\n"
+            }
+          },
+          {
+            "name": "build-notes.md",
+            "role": "实机可演示功能与审片状态",
+            "recipe": {
+              "type": "text",
+              "content": "用附件 HTML 原样运行。初始 HIGH TIDE；先点 Cross breakwater，状态 Crossing blocked — high tide；再点 Wait for low tide、Cross breakwater 和 Light beacon 区分三个实际状态。所有按钮在页面底部，素材单独随工程保存。末状态 Beacon lit。此版本无联机、物品系统、敌人或商店。\n"
+            }
+          },
+          {
+            "name": "store-copy.csv",
+            "role": "商店卡、来源披露及禁用承诺",
+            "recipe": {
+              "type": "text",
+              "content": "placement,zh,en\nend,盐线接力,Salt Relay\nstatus,试玩版开发中,\nsource,实机画面,Gameplay\nsource,概念画面,Concept\nblocked,正式上线日期,\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "chromium",
+          "code",
+          "edit"
+        ],
+        "recommended": [
+          "video",
+          "audio"
+        ],
+        "forbidden": [
+          "tts"
+        ],
+        "steps": [
+          "运行离线试玩版并录到错误和正确分支，保留关键输入与状态结果",
+          "把真实 UI、概念气氛和音效分层，剪出首次观众能理解的玩法因果",
+          "复核来源标记、操作状态、商店卡、音效、录屏段和工程可重放"
+        ],
+        "output": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "seconds": 50,
+          "tolerance": 2,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "真实试玩录屏显示提前跨线失败，再低潮通过并点亮；实机概念标记清楚，未以动画重绘伪造界面。",
+          "最终标题、试玩状态可读至少4秒，无不存在的玩法、奖项或日期。",
+          "工程保存可运行原型、真实录屏文件与剪点；点亮前后与操作声和概念转场一致。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "哪次失败让你想亲自再试一次？接下来的实机动作要让成功显得是玩家学会了操作。",
+            "gameplay": "真实试玩录屏显示提前跨线失败，再低潮通过并点亮；实机概念标记清楚，未以动画重绘伪造界面。",
+            "copy": "最终标题、试玩状态可读至少4秒，无不存在的玩法、奖项或日期。",
+            "delivery": "工程保存可运行原型、真实录屏文件与剪点；点亮前后与操作声和概念转场一致。"
+          },
+          "criteria": {
+            "direction": "气氛开场引出一个清楚的玩法问题，失败和成功都为观众提供新信息。",
+            "picture": "概念图保持艺术方向，实机状态文字在1080p和移动端嵌入时可辨。",
+            "editing": "转场维持实际顺序，每个界面结果保留可读时间，亮灯成为动作与概念之间的桥。",
+            "sound": "无旁白，切到实机时气氛声音不压操作反馈，亮灯有可定位的听觉标点。",
+            "accuracy": "可从工程按顺序重做演示，核对 UI 原文、游戏来源标记和商店文案。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-19",
+      "suite": "specialty",
+      "title": "陶瓷灯具橱窗无缝循环",
+      "industry": "设计零售 / 无声数字橱窗",
+      "input": {
+        "prompt": "我们周末把灯具吊在门店正中，橱窗侧屏想播 18 秒循环。希望观众路过 3 秒也能看懂灯是什么样，循环接头不闪。按参考做同一盏三个不同直径的釉面圆盘灯，红色编织线露一点。开头是它刚透出一点暖光，缓缓亮起来，看得到釉体，再回到同一个光位和构图。一次完整循环里给品牌和展位信息，别让路人以为屏幕停了。不播声音，也别加调光功能、能耗或价格。\n\n1080×1920、30 帧，正好 18 秒。交竖屏定稿和可更换展位文字的工程。希望工程里能找到循环首尾帧的对照。",
+        "assets": [
+          {
+            "name": "lamp-off.png",
+            "role": "三层陶瓷灯盘和吊线的形体参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "ae3362debe973f29d0c0a3c2898e06a3807298a67ebcc5f37e6f37b23e1e4795"
+            }
+          },
+          {
+            "name": "lamp-on.png",
+            "role": "同一灯在低光场景的暖光表现",
+            "recipe": {
+              "type": "source",
+              "sha256": "726bd735a83b7c20be8f287048a235cc8d7a781e6d22a67ab7d9e402c8fb3d70"
+            }
+          },
+          {
+            "name": "glaze.png",
+            "role": "釉面和编织材料参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "9ab0c34828dcfcccabf1c53916cb6ff01db2bae0bc3305120504bb65531ea156"
+            }
+          },
+          {
+            "name": "copy.csv",
+            "role": "品牌与展位核准字样",
+            "recipe": {
+              "type": "text",
+              "content": "placement,line\nbrand,MERIDIAN CERAMICS\nmodel,「余光」吊灯\nshowroom,西侧橱窗 · 02\n"
+            }
+          },
+          {
+            "name": "site.md",
+            "role": "门店屏条件",
+            "recipe": {
+              "type": "text",
+              "content": "近邻明亮街面，不能全暗持续超过 0.5 秒。屏幕音量永远关闭。品牌与展示位置建议中段留够 3 秒；屏端固定 30 帧并循环同一文件，不依赖播放器自行添加淡入或淡出。\n"
+            }
+          },
+          {
+            "name": "lighting.md",
+            "role": "视觉连续性与限制",
+            "recipe": {
+              "type": "text",
+              "content": "灯为三层不同直径的暖白陶瓷盘，红编织线。暗炭背景，暖色范围克制。可做微距材质观察后回到全景，但首尾连接需保持灯形、相机位置和光强，不出现黑帧、重复卡点或文字突然闪过接缝。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "code",
+          "edit"
+        ],
+        "recommended": [
+          "blender",
+          "video",
+          "identity_review"
+        ],
+        "forbidden": [
+          "tts",
+          "audio"
+        ],
+        "steps": [
+          "先锁定精确的540帧时长及屏端安全区，做首尾循环曲线",
+          "按同一物体和材质安排微距、发光与回位，以代码排准确文字",
+          "全片静音，连播两轮检查曝光、运动、接缝与中途可读性，保留关键帧对照"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "seconds": 18,
+          "tolerance": 0,
+          "audio": "silent",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "确切540帧。最后一帧到第一帧的变化不大于临近帧正常变化，连播两次无闪黑、跳位或可见停顿。",
+          "三盘和红线一直是同一物体，0/3/9/15秒任取3秒均可认物或读有效信息，无新增灯具参数。",
+          "品牌、型号和展位中段可辨至少3秒，全片无声，源包支持改展位并重放。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "从中段开始看两轮，在哪一刻你最想走近看釉面？若最抢眼的是亮度突跳或接缝，退回。",
+            "loop": "确切540帧。最后一帧到第一帧的变化不大于临近帧正常变化，连播两次无闪黑、跳位或可见停顿。",
+            "identity": "三盘和红线一直是同一物体，0/3/9/15秒任取3秒均可认物或读有效信息，无新增灯具参数。",
+            "handoff": "品牌、型号和展位中段可辨至少3秒，全片无声，源包支持改展位并重放。"
+          },
+          "criteria": {
+            "direction": "距离和光变化形成完整的看物过程；任意入口不依赖从头观看。",
+            "picture": "釉面和吊线具质感，暗景能在高环境光屏上辨，文字不随镜头漂。",
+            "editing": "自然回到接头，相邻帧速度与过渡一致，中途无黑场或强烈硬切。",
+            "sound": "无任何可听音轨，在静音屏上完整理解动作和主信息，画面变化自带节奏。",
+            "accuracy": "精确字样、帧率、帧数和可改图层均可核对，工程给接缝证据或两轮连播。"
+          }
+        }
+      }
+    }
+  ]
+}

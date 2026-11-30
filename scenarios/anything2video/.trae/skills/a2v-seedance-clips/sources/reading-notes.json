@@ -1,0 +1,49 @@
+{
+  "old_source": {
+    "path": ".trae/skills/a2v-seedance-clips/SKILL.md",
+    "keep": ["计划与实际请求分开", "图N顺序", "原生人物对白", "后台任务不重复", "技术与内容证据分开"],
+    "change": ["去固定时长与引用上限", "不强取最长请求", "不固定七层填表", "非静音不等于逐字句正确", "ffprobe不等于完整解码"]
+  },
+  "sources": [
+    {
+      "url": "https://github.com/zhanghaonan777/Seedance2-skill",
+      "commit": "4ecc0046eee2c56d517fa9e4fbe802527d39ddb3",
+      "license": "MIT",
+      "files": [
+        {"path": "SKILL.md", "sha256": "2375f5906cf43a534b7492b840eaa8122e1567f777c88f95553cc09157439ced"},
+        {"path": "scripts/seedance.py", "read_scope": "cmd_create实际序列化与任务处理定位", "sha256": "45cb1c6d4f3dd38ee0326120e6726e59be198147bbc75dd8a321825fde31c5c4"}
+      ],
+      "adopt": ["参考与编辑区别", "主体A至B变化", "角色和引号台词", "专用边界与普通参考在代码中实际区别"],
+      "reject": ["固定15秒/2K/参考上限", "禁止真人脸的项目假设", "Ark API绑定", "自动换模型", "强制反转或词库"],
+      "reuse": "原创方法和教材，没有搬用其客户端代码"
+    },
+    {
+      "url": "https://github.com/machina-exm/film-studio-skills",
+      "commit": "314517381b1be72c1404c068a9e37a064ec4215c",
+      "license": "license_not_provided",
+      "files": [
+        {"path": "skills/shot-prompt/SKILL.md", "sha256": "af33f9da34bd2c78b7c31ac7e69e1d9ad1ad1e368495da156d6ef902e7b4b445"},
+        {"path": "skills/asset-passport/SKILL.md", "sha256": "ec7697e345228c89dcced4abef6bb4f10dd04426450bd517a30f88c36841940c"},
+        {"path": "skills/reference-board/SKILL.md", "sha256": "889f224acfa8ea20fc33648e2cf62b61d1271d4b5c9c4a819e32b6e9d185cd31"}
+      ],
+      "adopt": ["物理相机位置、路径与停点", "道具和状态持续后果", "同一资产具体版本", "逐字人物句"],
+      "reject": ["固定15block", "10–15秒单动作", "0.3–0.8秒所有动作", "全资产locked", "大量强制参考", "逐字段提问与视觉验收"],
+      "reuse": "只原创概括方法，不复制原文/代码"
+    },
+    {
+      "url": "https://github.com/liyue-aigc/seedance-2-5-video-director",
+      "commit": "ad0e68ba6ce24fb9ae9c67c9276061cef37663f1",
+      "license": "MIT",
+      "files": [
+        {"path": "references/realistic-direction-patterns.md", "sha256": "1eaf09cb1781bab994151cd49750f76d3d54ef8d8a0720dcd6079ef708237165"},
+        {"path": "references/multimodal-patterns.md", "sha256": "3c2056201b4c6948b1f8006b0db23c298376bf8a8511dbe228a3da4a3022c8f9"},
+        {"path": "references/prompt-blueprints.md", "sha256": "5e16c592c488385f0fa262e6403c21333bb9ae6946d8ae91e6d959aa29d7af6b"}
+      ],
+      "adopt": ["控制深度随需求", "全局设定与按顺序阶段", "参考职责先声明", "刺激到理解与反应", "听者承接", "自然对白字符率仅作粗估", "接触后反馈", "多模态迁移维度明确", "一镜时间标题不是切镜", "改结局同步动作/机位/声音/连续性"],
+      "reject": ["模型名和固定时长当平台能力", "@Image语法硬搬到任意接口", "重建不可见结构为事实", "未测严格延长/边界", "跨技能引用与固定问审批"],
+      "reuse": "重新精读prompt-blueprints、realistic-direction-patterns、multimodal-patterns后原创中文PE方法与六类完整提示词，没有复制执行客户端"
+    }
+  ],
+  "local_review": "独立PE正文、提示词工程/表演摄影/多模态/六类范例/生产合同全文人工回读；完整取液结果JSON和MD对照；示例未生成",
+  "runtime_validation": "not_run"
+}

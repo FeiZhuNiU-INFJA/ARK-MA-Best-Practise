@@ -1,0 +1,6 @@
+imageio-ffmpeg==0.8.1
+Pillow==12.2.0
+PyYAML==6.0.3
+# 仅用于继续旧版微软 TTS 会话，豆包语音使用标准库 HTTP。
+edge-tts==7.3.1
+playwright==1.65.2

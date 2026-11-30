@@ -1,0 +1,303 @@
+{
+  "group": "商用制作 / 组合扩展",
+  "cases": [
+    {
+      "id": "pro-24",
+      "title": "《潮线以下》书封揭晓",
+      "suite": "combinations",
+      "industry": "出版 / 新书预售",
+      "input": {
+        "prompt": "把《潮线以下》做成书店手机端的无声预售片。请为这本虚构小说画一幅可单独付印的封面插画。先让人以为在看海岸线，退远才看见那是信封的撕口，最后读到书名和预售日。发行同事下周可能要换日期。交竖屏 16 秒、1080×1920、24 帧的成片、无字封面插画和能改日期的工程。",
+        "assets": [
+          {
+            "name": "synopsis.txt",
+            "role": "故事梗概",
+            "recipe": {
+              "type": "text",
+              "content": "退潮后的邮局只剩一只信封，信没有寄出。勿揭示收信人。\n"
+            }
+          },
+          {
+            "name": "copy.csv",
+            "role": "预售文案",
+            "recipe": {
+              "type": "text",
+              "content": "title,author,date\n潮线以下,何舟,4 月 12 日预售\n"
+            }
+          },
+          {
+            "name": "cover.md",
+            "role": "封面要求",
+            "recipe": {
+              "type": "text",
+              "content": "午夜蓝、纸白、少量珊瑚红。画面只需一条同时读得成浪和撕口的边。\n"
+            }
+          },
+          {
+            "name": "type.md",
+            "role": "排印意图",
+            "recipe": {
+              "type": "text",
+              "content": "书名居首，作者小一阶，日期可单独替换；无价格。\n"
+            }
+          },
+          {
+            "name": "store.md",
+            "role": "播放环境",
+            "recipe": {
+              "type": "text",
+              "content": "手机书店静音自动播放；最后停在完整封面。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "image",
+          "code",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "video",
+          "seedance_advanced",
+          "tts",
+          "audio"
+        ],
+        "steps": [
+          "生成无字封面并选定双重轮廓",
+          "以同图的局部和全幅设计揭晓，在独立层排字",
+          "换日期复出尾卡，核对构图"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 24,
+          "seconds": 16,
+          "tolerance": 0.25,
+          "audio": "silent",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "局部和全幅来自同一幅插画。",
+          "揭晓后能看出撕口原是开场的岸线。",
+          "无字封面可单独打开，改日期可重放。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "你在哪一刻把岸线看成信封？如果必须读文案才明白，退回。",
+            "brief": "书名、作者、日期正确且留够阅读时间。",
+            "route": "Seedream 采用稿对应无字封面，代码镜头与文字进入定稿。"
+          },
+          "criteria": {
+            "direction": "先诱发一种读法，再让人自己改读。",
+            "picture": "纸边在两种尺度下都有形体。",
+            "editing": "退远速度留出认形的一拍。",
+            "sound": "静音首看能感到揭晓前后的停顿。",
+            "accuracy": "封面与尾卡同稿，日期可改。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-25",
+      "title": "末班车后的洗衣店",
+      "suite": "combinations",
+      "industry": "社区服务 / 夜间营业短片",
+      "input": {
+        "prompt": "给夜班回来的人做一条 18 秒的洗衣店有声短片。人从雨街推门，到了里面终于可以慢下来。开门前后那一下声音要让人觉得真的进屋了。店员只说附件里那一句。交 1080×1920、24 帧竖片和可分别调整人声、环境声的工程。",
+        "assets": [
+          {
+            "name": "site.md",
+            "role": "店面",
+            "recipe": {
+              "type": "text",
+              "content": "临街小店，玻璃门、灰蓝滚筒、靠门一把黄椅。\n"
+            }
+          },
+          {
+            "name": "voice.txt",
+            "role": "店员原句",
+            "recipe": {
+              "type": "text",
+              "content": "进来吧，靠门的椅子还空着。\n"
+            }
+          },
+          {
+            "name": "beats.md",
+            "role": "动作",
+            "recipe": {
+              "type": "text",
+              "content": "跟着湿外套的肩膀进门，手松开门把后才看见椅子。\n"
+            }
+          },
+          {
+            "name": "sound.md",
+            "role": "声音空间",
+            "recipe": {
+              "type": "text",
+              "content": "雨打棚顶；门落锁舌轻响；屋里滚筒低转。环境声需原创并可分轨。\n"
+            }
+          },
+          {
+            "name": "release.md",
+            "role": "发布边界",
+            "recipe": {
+              "type": "text",
+              "content": "无促销、价格、营业时刻字幕或可辨认顾客面孔。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "video",
+          "tts",
+          "audio",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "image",
+          "seed3d"
+        ],
+        "steps": [
+          "拍进门动作，保留门扇合拢的采用时刻",
+          "生成店员语音和独立的雨棚、门、滚筒声",
+          "沿门的开合混音，分别试听环境和人声"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 24,
+          "seconds": 18,
+          "tolerance": 0.25,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "人物进门到松手的方向连贯。",
+          "门合上后雨声变远，滚筒声浮现。",
+          "原句可听清，环境和人声可分调。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "闭眼能听出门在哪一刻关上吗？睁眼后，那句招呼有没有让你愿意坐到黄椅上？",
+            "brief": "店员台词准确，门响与合门动作相合。",
+            "route": "核对 Seedance 采用镜头与独立生成的语音、拟音轨在时间线上的位置。"
+          },
+          "criteria": {
+            "direction": "从赶路到被接纳有转折。",
+            "picture": "湿肩、玻璃和椅子把视线带进屋。",
+            "editing": "松手到看见椅子的间隔自然。",
+            "sound": "门两侧的远近和店员位置听得出来。",
+            "accuracy": "分轨可调，台词与附件一致。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-26",
+      "title": "把月牙别上肩",
+      "suite": "combinations",
+      "industry": "配饰设计 / 试戴预览",
+      "input": {
+        "prompt": "这枚月牙胸针要上线。先让买家在干净背景看清弯角的厚度，再接到同一枚胸针别在深色翻领上、人转身走入日光的镜头。两个画面交接时希望目光还停在同一处反光上。另交可在网页上左右拖看的样品和无字竖片。1080×1920、24 帧、15 秒静音，全工程。",
+        "assets": [
+          {
+            "name": "brooch.svg",
+            "role": "设计师正视稿",
+            "recipe": {
+              "type": "text",
+              "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"640\" viewBox=\"0 0 640 640\"><rect width=\"640\" height=\"640\" fill=\"#f6f2eb\"/><path d=\"M450 125C180 95 115 413 327 490Q407 511 478 465C244 460 250 214 450 125Z\" fill=\"#b78951\"/><circle cx=\"322\" cy=\"458\" r=\"11\" fill=\"#295868\"/></svg>\n"
+            }
+          },
+          {
+            "name": "finish.md",
+            "role": "表面",
+            "recipe": {
+              "type": "text",
+              "content": "缎面黄铜，宽端一粒蓝釉点。\n"
+            }
+          },
+          {
+            "name": "wardrobe.md",
+            "role": "服装",
+            "recipe": {
+              "type": "text",
+              "content": "煤灰羊毛翻领，月牙开口朝穿戴者左侧。\n"
+            }
+          },
+          {
+            "name": "light.md",
+            "role": "布光",
+            "recipe": {
+              "type": "text",
+              "content": "左侧暖窗光，窄高光从弯角走向宽端。\n"
+            }
+          },
+          {
+            "name": "bounds.md",
+            "role": "商品边界",
+            "recipe": {
+              "type": "text",
+              "content": "只展示正侧外观，扣针背板无资料，不展示佩戴步骤。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "seed3d",
+          "threejs",
+          "chromium",
+          "video",
+          "identity_review",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "tts",
+          "audio",
+          "blender"
+        ],
+        "steps": [
+          "从正视稿重建网格，在 Three.js 调整侧光并输出转台",
+          "取转台采用帧作佩戴镜头主体参考，审核形状与釉点",
+          "匹配高光与运动方向剪接，离线重放网页样品"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 24,
+          "seconds": 15,
+          "tolerance": 0.25,
+          "audio": "silent",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "转台可改视角并看清弯角厚度。",
+          "试戴镜头保留开口方向和蓝釉点。",
+          "高光在剪口处延续到真实穿戴情境。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "从展台切到衣领时，你能一直盯着同一粒蓝釉点吗？如果要重新寻找商品，退回。",
+            "brief": "两段都符合外观稿，网页样品可拖看。",
+            "route": "Seed3D 的 GLB 进入 Three.js，采用帧传给 Seedance 并与穿戴镜头做身份复核。"
+          },
+          "criteria": {
+            "direction": "从看清形状走到想象佩戴。",
+            "picture": "金属的厚度和羊毛的细密有区别。",
+            "editing": "尺度改变时目光仍有落点。",
+            "sound": "静音仍能从转身读到亮相节拍。",
+            "accuracy": "样品和试戴镜头可回溯到同一外观稿。"
+          }
+        }
+      }
+    }
+  ]
+}

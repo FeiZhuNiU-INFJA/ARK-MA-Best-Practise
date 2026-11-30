@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anything2Video 视频制作"
+  short_description: "导演、制作、审查和交付完整视频"
+  default_prompt: "使用 $film-production，根据我的主题、要求和素材选择制作方法，并交付完整视频。"

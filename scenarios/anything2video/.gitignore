@@ -1,0 +1,15 @@
+.env*
+!.env.shared.example
+!.trae/
+!.trae/**
+config/deployment.json
+config/deployment-v20261123.json
+config/bindings.json
+private-state/
+.legacy-agent/
+build/
+outputs/
+__pycache__/
+.venv/
+.gateway/
+.pytest_cache/

@@ -1,0 +1,122 @@
+{
+  "verified_at": "2026-11-20T02:48:35.466303+00:00",
+  "status": "deployed_and_smoke_passed",
+  "agent_id": "agent-20261120024453-ex8uzgi4po",
+  "agent_version": 1,
+  "environment_id": "env-20261120024453-uz4tr0ht1u",
+  "environment_spec": "8x",
+  "skill_count": 11,
+  "checks": {
+    "agent_matches_local": true,
+    "environment_matches_local": true,
+    "all_11_skills_attached": true,
+    "skill_files_match_deployed_fingerprints": true,
+    "skill_load_succeeded": true,
+    "bash_exit_code_0": true,
+    "stdout_marker_confirmed": true,
+    "session_end_turn": true
+  },
+  "smoke_session_id": "sesn-20261120024609-2mn1ss5ecz",
+  "smoke_tool_use_ids": {
+    "Skill": "call_69c4ea19b8434d83a7be0436953dc2c0",
+    "Bash": "call_ca58dd545298408fb658215af9c47b5c"
+  },
+  "smoke_marker": "A2V_DEPLOY_OK",
+  "main_model": {
+    "id": "gpt-6.2-sol",
+    "provider": "openrouter",
+    "reasoning_effort": "high",
+    "base_url": "https://www.tokenlinks.ai/v1/responses",
+    "protocol": "openai_responses"
+  },
+  "media_model_bindings": {
+    "image_generate": "doubao-seedream-5-5-261028",
+    "video_generate": "doubao-seedance-2-5-260628"
+  },
+  "measured_runtime": {
+    "python": {
+      "PIL": "12.3.0",
+      "numpy": "2.5.3",
+      "cv2": "4.13.0"
+    },
+    "tools": {
+      "blender": "Color management: using fallback mode for management",
+      "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+      "ffprobe": "ffprobe version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2007-2021 the FFmpeg developers"
+    },
+    "config": {
+      "A2V_WORK_DIR": "exists,writable",
+      "A2V_OUTPUT_DIR": "exists,writable",
+      "A2V_IMAGE_MODEL": "doubao-seedream-5-5-261028",
+      "A2V_VIDEO_MODEL": "doubao-seedance-2-5-260628"
+    },
+    "noto_cjk": "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "ok": true
+  },
+  "scope": "Deployment configuration, Skill loading and sandbox dependencies only; media generation and complete-film acceptance were not performed.",
+  "warnings": [
+    "Blender --version exited successfully; its first output line was a color-management notice, so no Blender version is asserted."
+  ],
+  "skills": {
+    "anything2video-audio": {
+      "id": "skill-20261120024414-3upagu9eyc",
+      "version": "1",
+      "sha256": "48c281dc63dc1bad21479baa073c0c15e693c03c3485a40351f0a71b2d4b5b02"
+    },
+    "anything2video-blender": {
+      "id": "skill-20261120024414-nh2zt4xj1v",
+      "version": "1",
+      "sha256": "f77658f2ec6cc8f8b2a8e93585691ad9859ee54f772ad3ab8d1fe909ee0b099b"
+    },
+    "anything2video-code-motion": {
+      "id": "skill-20261120024414-3upagu9eyd",
+      "version": "1",
+      "sha256": "2baa3fd9de997e0440b224827347a822063736dd3560bac0ca175243f35f0f88"
+    },
+    "anything2video-delivery": {
+      "id": "skill-20261120024415-tsck0smgsf",
+      "version": "1",
+      "sha256": "57ce5b5e2270a1ea3d9b0feeb6fff847532b4d2c5aa90ea74732858f18da96c2"
+    },
+    "anything2video-director": {
+      "id": "skill-20261120024415-1pr96aiai9",
+      "version": "1",
+      "sha256": "d43fda55c2745e44d9d6bcba99ea6d1e2da0b3724d623177af2f4c24b4e432c3"
+    },
+    "anything2video-editing": {
+      "id": "skill-20261120024415-et97ofvxm6",
+      "version": "1",
+      "sha256": "31b5d872b19e883e4e9ee4d0c76adaa020c1f83d52740cd2e501f905c086a272"
+    },
+    "anything2video-footage-fx": {
+      "id": "skill-20261120024415-faddv22erm",
+      "version": "1",
+      "sha256": "1ce4471cf1e87e99fc8366418cd1d8efdd13e7e9a2b1e7bfb702857f3e0c624e"
+    },
+    "anything2video-intake": {
+      "id": "skill-20261120024415-nnhc0nw5l9",
+      "version": "1",
+      "sha256": "238ad53f71dcef36f790bbf60d160afda0aa61b73a2276b5b31e414254df8370"
+    },
+    "anything2video-quality": {
+      "id": "skill-20261120024415-nnhc0nw5la",
+      "version": "1",
+      "sha256": "c2915eb5243f60e94b57cee16e1a23eb5ca325d805931199fe61789edd529ce3"
+    },
+    "anything2video-reference-analysis": {
+      "id": "skill-20261120024415-0pib5w78xa",
+      "version": "1",
+      "sha256": "2c1693eb313556ca8953c58be11c4ea9459336c69fdfbd672cc585daf27ae914"
+    },
+    "anything2video-seed-media": {
+      "id": "skill-20261120024415-x87gfqw8m2",
+      "version": "1",
+      "sha256": "a90d4fc7d91a4d27884b6b59aed874eef568324ae84bd3757127494a1457eb2c"
+    }
+  },
+  "source_fingerprints": {
+    "prompts/system.md": "9e021c47408b540f1858216754da0b9279ceb492146790363c2e7ec5654b2145",
+    "config/agent.json": "13dda0de5df3ae307a7bee6c4befd2bd97c7c33d3eda28ddf75846fe44723c1d",
+    "config/environment.json": "52601fa672da9de449ce8869b35a92a50fd0551010657ba93aa0bbeb5ff6cb85"
+  }
+}

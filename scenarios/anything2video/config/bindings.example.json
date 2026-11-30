@@ -1,0 +1,69 @@
+{
+  "skills": {
+    "a2v-code-clips": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-composition": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-direction-plan": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-material-analysis": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-motion-overlays": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-neural-narration": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-reference-images": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-seed3d-assets": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-seedance-clips": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-shot-style": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-story-script": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-text-review": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-visual-review": {
+      "id": "",
+      "version": "1"
+    },
+    "a2v-acceptance-gates": {
+      "id": "",
+      "version": "1"
+    }
+  },
+  "agent": {
+    "id": "",
+    "version": null
+  },
+  "environment_id": "",
+  "vault_ids": [],
+  "resources": [],
+  "workspace": {"tos_bucket": "", "tos_key": ""},
+  "title": "Anything2Video 首次制作"
+}

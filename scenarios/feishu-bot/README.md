@@ -160,7 +160,7 @@ python -m mock_mcp   # 本地起示例 mock MCP（不带 token 则不校验，�
 
 ## 参考资料
 
-- MA 官方文档合集：[../../common/docs/火山方舟_ManagedAgents_docs.md](../../common/docs/火山方舟_ManagedAgents_docs.md)（维护脚本见 [../../common/skills/volc-docs-sync/](../../common/skills/volc-docs-sync/)）
+- MA 官方文档合集：[../../common/docs/MA/火山方舟_ManagedAgents_docs.md](../../common/docs/MA/火山方舟_ManagedAgents_docs.md)（维护脚本见 [../../common/skills/volc-docs-sync/](../../common/skills/volc-docs-sync/)）
 - [火山方舟：Managed Agents API](https://docs.volcengine.com/docs/82379/2555910?lang=zh)
 - [飞书：一键创建飞书智能体应用](https://open.feishu.cn/document/mcp_open_tools/integrating-agents-with-feishu/overview)
 - [飞书：使用长连接接收事件](https://open.feishu.cn/document/server-docs/event-subscription-guide/event-subscription-configure-/request-url-configuration-case)

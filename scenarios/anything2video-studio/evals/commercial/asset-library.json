@@ -1,0 +1,216 @@
+{
+  "group": "商用制作 / 免费素材库",
+  "cases": [
+    {
+      "id": "pro-27",
+      "title": "旧球展柜 · 摄影棚布光",
+      "industry": "体育展陈 / 写实三维",
+      "suite": "assets",
+      "input": {
+        "prompt": "给旧球收藏展做 8 秒静音橱窗片：先让人看见旧足球的缝线，再退到能看清球和木台接触的位置。用免费素材库挑真实的球模型、木面材质和摄影棚环境光，按附件做成可编辑的 Three.js 工程。我们之后会换灯光重出一版，请交可离线重放的完整工程、所用原件和来源。1280×720，24 帧。",
+        "assets": [
+          {
+            "name": "copy.txt",
+            "role": "核准展签",
+            "recipe": {
+              "type": "text",
+              "content": "旧球收藏展\n"
+            }
+          },
+          {
+            "name": "camera.md",
+            "role": "拍摄要求",
+            "recipe": {
+              "type": "text",
+              "content": "前两秒从斜侧面近看缝线，随后平稳退远。\n"
+            }
+          },
+          {
+            "name": "surface.md",
+            "role": "展台用材",
+            "recipe": {
+              "type": "text",
+              "content": "温暖木纹延伸到球后。木纹的尺寸和球的尺度应协调。\n"
+            }
+          },
+          {
+            "name": "light.md",
+            "role": "布光要求",
+            "recipe": {
+              "type": "text",
+              "content": "用宽柔的环境光勾出球面磨损；暗侧仍看得见接缝。\n"
+            }
+          },
+          {
+            "name": "layout.md",
+            "role": "收尾构图",
+            "recipe": {
+              "type": "text",
+              "content": "球和球底接触点完整入画，展签在右下，留足边距。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "search_assets",
+          "fetch_asset",
+          "threejs",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "seed3d",
+          "image",
+          "video",
+          "seedance_advanced",
+          "seedream_advanced"
+        ],
+        "asset_kinds": [
+          "model",
+          "material",
+          "hdri"
+        ],
+        "steps": [
+          "检索三个类别，比较候选预览与可用规格，下载采用件。",
+          "将 glTF 依赖、PBR 贴图和 HDR 放入工程，固定机位试渲染。",
+          "核查退远结尾与展签，保存实际场景和重放命令。"
+        ],
+        "output": {
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "seconds": 8,
+          "tolerance": 0,
+          "audio": "silent",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "0–2 秒能辨认缝线与磨损，退远后木纹与球底接触清楚。",
+          "同机位分别关闭 HDR、替换木纹，比较代表帧并记录对应区域的变化。",
+          "离线重放能解析球模型、BIN 和外部贴图，渲染结果对应定稿。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "第一次看时，缝线特写能否让人产生看整件展品的兴趣？标注这次视线转移的时间。",
+            "route": "提供检索、取材成功轨迹，三个类别各自的收据与真实文件哈希吻合；逐项追踪到镜头 source_asset_ids 和采用时间线。",
+            "render": "断网重放一个采用帧并做灯光与木纹替换对照；记录机位、帧号和可见变化。"
+          },
+          "criteria": {
+            "direction": "揭示展品的顺序清晰。",
+            "picture": "高光有层次、接触可信、纹理比例合理。",
+            "editing": "后退流畅，终点留足阅读时间。",
+            "sound": "静音播放时能靠运动和停顿读懂揭示。",
+            "accuracy": "免费来源清楚，展签与交付规格准确。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-28",
+      "title": "一步到站 · 动作与落脚反馈",
+      "industry": "运动交互 / 三维演示",
+      "suite": "assets",
+      "input": {
+        "prompt": "为体感装置做 8 秒静音屏幕演示：一个全身人形从等候区走向终点，落脚时地面亮出一小簇粒子，最后站稳。请从免费素材库选现成的骨骼动作和透明粒子贴图，用 Three.js 做。交可离线重放的完整工程、所用动作和贴图的来源，方便我们换动作。1280×720，24 帧。",
+        "assets": [
+          {
+            "name": "floor.md",
+            "role": "平面位置",
+            "recipe": {
+              "type": "text",
+              "content": "等候区在左，终点标记在右，两者在同一水平地面。\n"
+            }
+          },
+          {
+            "name": "timing.csv",
+            "role": "动作节拍",
+            "recipe": {
+              "type": "text",
+              "content": "seconds,beat\n0-2,准备\n2-6,走向终点\n6-8,站稳\n"
+            }
+          },
+          {
+            "name": "camera.md",
+            "role": "机位约束",
+            "recipe": {
+              "type": "text",
+              "content": "固定侧前方机位，全程可见双脚及地面。\n"
+            }
+          },
+          {
+            "name": "feedback.md",
+            "role": "反馈样式",
+            "recipe": {
+              "type": "text",
+              "content": "仅抵达终点时触发一次。粒子由脚边向上散开，渐隐后仍看清终点。\n"
+            }
+          },
+          {
+            "name": "copy.txt",
+            "role": "屏幕文字",
+            "recipe": {
+              "type": "text",
+              "content": "静音演示，无字幕、无展签。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "search_assets",
+          "fetch_asset",
+          "threejs",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "seed3d",
+          "image",
+          "video",
+          "seedance_advanced",
+          "seedream_advanced"
+        ],
+        "asset_kinds": [
+          "animation",
+          "particle"
+        ],
+        "steps": [
+          "检索匹配的动作 clip 和透明精灵，预览动作与透明边缘。",
+          "按实际 clip 名播放骨骼动画，评估脚滑并以落脚帧触发一次粒子发射。",
+          "对照终点接触前后帧，记录采用帧并离线重放。"
+        ],
+        "output": {
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "seconds": 8,
+          "tolerance": 0,
+          "audio": "silent",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "走动中手脚关节有连续变化，主体从左侧到达右侧；固定机位能判断脚滑。",
+          "记录首次接触帧与粒子首帧，两者相差不超过两帧；粒子只发射一次。",
+          "同机位停播动作或隐藏贴图粒子，分别核对动作峰值和落脚后的代表帧。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "静音首看能否从人物站稳和脚边反馈看出装置已响应？记录首次看懂的时间。",
+            "route": "检索和取材成功；用收据、真实哈希、source_asset_ids 和采用时间线定位实际 clip 名、GLB 与粒子 PNG。",
+            "render": "离线重放接触前后帧并核对动作与粒子替换对照。仅把文件放进源码包视为缺少采用证据。"
+          },
+          "criteria": {
+            "direction": "一眼可辨起点、终点和到达反馈。",
+            "picture": "人体重心可信，粒子边缘干净且不遮脚。",
+            "editing": "到站、发射和消散节拍清楚。",
+            "sound": "静音也能感知动作节拍与单次响应。",
+            "accuracy": "使用免费动作与精灵，工程可追溯并更换两者。"
+          }
+        }
+      }
+    }
+  ]
+}

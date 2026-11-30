@@ -1,0 +1,6 @@
+{
+  "id": "deepseek-v4-1-flash-261017",
+  "service_tier": "default",
+  "thinking": "enabled",
+  "reasoning_effort": "high"
+}

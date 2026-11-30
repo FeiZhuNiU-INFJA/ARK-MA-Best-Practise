@@ -25,7 +25,7 @@ _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _COMMON_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", ".."))
 _REPO_ROOT = os.path.abspath(os.path.join(_COMMON_ROOT, ".."))
 
-DEFAULT_DOC = os.path.join(_COMMON_ROOT, "docs", "feishu_bot_permissions.md")
+DEFAULT_DOC = os.path.join(_COMMON_ROOT, "docs", "MA", "feishu_bot_permissions.md")
 DEFAULT_REGISTER = os.path.join(
     _REPO_ROOT, "scenarios", "feishu-bot", "node-helper", "register_app.mjs"
 )

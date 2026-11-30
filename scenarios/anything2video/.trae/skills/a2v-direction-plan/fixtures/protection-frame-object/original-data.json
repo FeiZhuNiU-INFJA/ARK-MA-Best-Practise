@@ -1,0 +1,2359 @@
+{
+  "origin": {
+    "session_id": "sesn-20261124012244-fy1ab07jy4",
+    "failure_event_id": "sevt-20261124013328-e1csfkexkc",
+    "scope": "acknowledged_MA_Write_Edit_chain_reconstruction_not_source_filesystem_export",
+    "remote_path": "/workspace/anything2video/tasks/headphone-commute/source/projects/plan/director-draft.v001.json",
+    "operations": [
+      {
+        "tool_name": "Write",
+        "tool_use_event_id": "call_00_ms1deuo4fxicc2zvmteztosh",
+        "tool_result_event_id": "sevt-20261124013119-dnny4rhedt",
+        "reconstructed_text_sha256": "85f434716d62b35aa5acb1c913624d1630f797542c9521527eb807e5de9fc09b"
+      },
+      {
+        "tool_name": "Edit",
+        "tool_use_event_id": "call_00_ahycs3j2bl2fugytj4zdph1e",
+        "tool_result_event_id": "sevt-20261124013142-4hj3rgh6ej",
+        "reconstructed_text_sha256": "633be0868a98b7b507d1b5265b79a1db6ce465dce4086823631c48ab7704a5f9"
+      },
+      {
+        "tool_name": "Edit",
+        "tool_use_event_id": "call_00_3zu78newm3rgdlcm80co8tia",
+        "tool_result_event_id": "sevt-20261124013254-i3zvctdfd0",
+        "reconstructed_text_sha256": "e5308bd4f8cf50477dc9473a5611d9c6c31be10072e2a4e8607d58cc15d89d36"
+      },
+      {
+        "tool_name": "Edit",
+        "tool_use_event_id": "call_00_3zeeowpmnfdd4i7qgiboe5b0",
+        "tool_result_event_id": "sevt-20261124013302-7qsw8t2nm4",
+        "reconstructed_text_sha256": "caff1111cc8ed79ef2e3844d8ac19b36669eb87865841f1fa8f94d96c3c289a0"
+      },
+      {
+        "tool_name": "Edit",
+        "tool_use_event_id": "call_00_8r0xfdtz4qr89hr896pghdo1",
+        "tool_result_event_id": "sevt-20261124013305-tl2w7kgp38",
+        "reconstructed_text_sha256": "b843e5e32de76379ff6886021d19a2deb0ff5a264d46edc60d78f868147b1b90"
+      },
+      {
+        "tool_name": "Edit",
+        "tool_use_event_id": "call_00_5gaw0l5tnr2aig938ovptgkb",
+        "tool_result_event_id": "sevt-20261124013308-cxkn5x55mr",
+        "reconstructed_text_sha256": "195456ab250b41bd463e749adb9468b68d553fc44ffd7b786d2e5b181ca8a596"
+      },
+      {
+        "tool_name": "Edit",
+        "tool_use_event_id": "call_00_0m5xumcycth5m2o43fa7zcl5",
+        "tool_result_event_id": "sevt-20261124013310-pg03fyc68h",
+        "reconstructed_text_sha256": "b1f20cfb7a7c8ce28f3bd3254947e9e1734de153d0e1c293e1c1160c0e1dd831"
+      },
+      {
+        "tool_name": "Edit",
+        "tool_use_event_id": "call_00_jdc7stgpi6qgaraossmknklh",
+        "tool_result_event_id": "sevt-20261124013313-mtudi9nken",
+        "reconstructed_text_sha256": "0075a8827372e0d95bbc9ffc6caf569b57b5cf236710b26bfc922116a3bcbbf5"
+      },
+      {
+        "tool_name": "Edit",
+        "tool_use_event_id": "call_00_3s3pio7c1jsz8ayp4dzwakkr",
+        "tool_result_event_id": "sevt-20261124013314-9qlboi4oe3",
+        "reconstructed_text_sha256": "22f903e29824ae5d050d8ce24be7247ee22aabfa32e50ba6a7b0c5ea1751df99"
+      }
+    ],
+    "source_text_sha256": "22f903e29824ae5d050d8ce24be7247ee22aabfa32e50ba6a7b0c5ea1751df99",
+    "script_download_sha256": "d9bca3529f507c7285818f035d7bdd7ae1180a77d407b72a0bfdffd9eaffecc8"
+  },
+  "original_text": "{\n  \"contract_version\": \"a2v.director-draft/2\",\n  \"task_id\": \"headphone-commute\",\n  \"plan_version\": \"v001\",\n  \"task_type\": \"advertisement\",\n  \"deliverables\": [\"final.mp4\", \"script.md\", \"director-breakdown.md\", \"delivery.md\", \"source.zip\", \"source-frames.zip\", \"source/index.json\"],\n  \"script_source\": null,\n  \"script_map\": [\n    {\"source_locator\": \"场一 戴上耳机与画外电话\", \"shot_ids\": [\"s01\", \"s02\"], \"line_ids\": [\"l1\", \"l4\"], \"text_ids\": []},\n    {\"source_locator\": \"场一 主观联想\", \"shot_ids\": [\"s03\"], \"line_ids\": [\"l2\"], \"text_ids\": []},\n    {\"source_locator\": \"场二 门口让路搬箱\", \"shot_ids\": [\"s04\"], \"line_ids\": [\"l5\", \"l6\"], \"text_ids\": []},\n    {\"source_locator\": \"场三 站台归位与走进人流\", \"shot_ids\": [\"s05\", \"s06\", \"s07\"], \"line_ids\": [\"l3\"], \"text_ids\": [\"title\"]}\n  ],\n  \"video_spec\": {\n    \"width\": 1920,\n    \"height\": 1080,\n    \"fps\": \"60/1\",\n    \"total_frames\": 2400,\n    \"duration_s\": 40,\n    \"duration_reason\": \"40秒内完成戴上、第一段反馈、主观空间图形、让路搬箱、站台归位与走进晨光；每段都由新的动作或结果推进，不用静止尾屏凑时长\"\n  },\n  \"creative_brief\": {\n    \"audience\": \"每天挤早高峰通勤、需要一点自己节奏的上班族；原创场景假设\",\n    \"objective\": \"用一次真实的戴上与让路动作，让头戴耳机进入通勤处境，兑现“这一段路先留给自己”\",\n    \"core_message\": \"戴上耳机，把通勤里的这一小段空间先还给自己；这份空间不挡住别人\",\n    \"hook\": {\n      \"visual_trigger\": \"他已被挤在门边，左手正把颈上的深蓝耳机提到耳边\",\n      \"spoken_trigger\": \"人挤人的这一路，先给自己留一点空间。\",\n      \"why_continue\": \"观众认出拥挤车厢里的具体处境，想看他戴上之后这两分钟会变成什么样\",\n      \"payoff\": \"他在站台重新扣好右耳罩，按自己的步速穿过人流走进晨光；同副耳机与同一动作回扣开场\",\n      \"proof_shot_ids\": [\"s01\", \"s02\", \"s05\", \"s06\", \"s07\"],\n      \"established_by_frame\": 60\n    },\n    \"constraints\": [\n      \"1920×1080、60fps、40秒\",\n      \"真人段保真实摄影质感，源fps如实登记后重采样到60fps\",\n      \"代码主画面原生60fps\",\n      \"人物句用视频原生声音，独立旁白用豆包语音2.0\",\n      \"不编降噪、续航、价格、认证参数\",\n      \"前五秒出现主体与第一次戴上反馈\",\n      \"有用途、看得清的叠层（片尾准确中文标题）\",\n      \"无音乐；保留现场声\"\n    ],\n    \"facts\": [\n      {\"fact_id\": \"f_use\", \"text\": \"头戴耳机用于通勤听音、让自己安静下来\", \"basis_kind\": \"category_common\", \"source_ref\": \"品类常见使用情境；不指具体SKU性能\"},\n      {\"fact_id\": \"f_story\", \"text\": \"林舟、女士、乘客与搬箱情节为原创虚构\", \"basis_kind\": \"fictional\", \"source_ref\": \"剧本写作注释\"}\n    ]\n  },\n  \"subjects\": [\n    {\n      \"subject_id\": \"linzhou\",\n      \"kind\": \"character\",\n      \"description\": \"原创中国男性林舟，29岁，短黑发略乱、额前碎发，浅胡茬，窄长脸；炭灰色羊毛长大衣、深灰罗纹针织衫、深色长裤；身高约178，肩背挺直\",\n      \"basis_kind\": \"fictional\",\n      \"identity_constraints\": [\"同一张脸、发型、胡茬与炭灰大衣跨五个真人段固定\", \"同一副深蓝双铜环头戴耳机全程不换\"]\n    },\n    {\n      \"subject_id\": \"headphone\",\n      \"kind\": \"product\",\n      \"description\": \"原创头戴式耳机：哑光深海军蓝椭圆耳罩，每只耳罩外两道拉丝铜色细环，深灰针织布头梁，黑色细纹皮革耳垫，深灰金属滑轨与短叉臂；无品牌标识\",\n      \"basis_kind\": \"fictional\",\n      \"identity_constraints\": [\"深蓝哑光、双铜环、针织头梁与短叉臂结构固定\", \"不新增降噪、折叠、按键或灯效结构\"]\n    },\n    {\n      \"subject_id\": \"woman\",\n      \"kind\": \"character\",\n      \"description\": \"原创五十岁上下女性乘客，齐耳卷发，锈红大衣，深色围巾，右手拖一只深蓝硬壳行李箱\",\n      \"basis_kind\": \"fictional\",\n      \"identity_constraints\": [\"仅在s04出现，服装与箱子在同一段内一致\"]\n    },\n    {\n      \"subject_id\": \"crowd\",\n      \"kind\": \"character\",\n      \"description\": \"早高峰车厢与站台的背景乘客约十人，深色冬装，背对或侧对镜头，无清晰正脸、无文字标识\",\n      \"basis_kind\": \"fictional\",\n      \"identity_constraints\": [\"只作拥挤度与运动背景，不与主角发生对白\"]\n    },\n    {\n      \"subject_id\": \"code_field\",\n      \"kind\": \"graphic\",\n      \"description\": \"深蓝底二维空间图形：铜色头梁线、两只深蓝耳罩与双铜环、外圈暖白光环、四周快速掠过的通勤人流线条\",\n      \"basis_kind\": \"fictional\",\n      \"identity_constraints\": [\"耳机轮廓与配色必须与headphone一致\", \"光环只表达个人空间，不表达噪声被消除\"]\n    }\n  ],\n  \"visual_design\": {\n    \"color_space\": \"sRGB\",\n    \"looks\": [\n      {\n        \"look_id\": \"look_train\",\n        \"name\": \"早高峰车厢冷光与铜色\",\n        \"palette\": [\n          {\"name\": \"深海军蓝\", \"hex\": \"#1B2430\", \"role\": \"车厢阴影、耳机主体与代码底\", \"weight\": 0.42},\n          {\"name\": \"冷灰白\", \"hex\": \"#C9CFD2\", \"role\": \"车壁、立杆与灯带明部\", \"weight\": 0.22},\n          {\"name\": \"暖白\", \"hex\": \"#F2EDE4\", \"role\": \"窗光、肤色高光与片尾标题\", \"weight\": 0.16},\n          {\"name\": \"铜色\", \"hex\": \"#B87333\", \"role\": \"耳罩铜环与暖反射\", \"weight\": 0.12},\n          {\"name\": \"锈红\", \"hex\": \"#8C3B2E\", \"role\": \"女士大衣点缀\", \"weight\": 0.08}\n        ],\n        \"lighting\": \"车顶暖白灯带为主光，深色车窗的冷反光作侧光与轮廓；车厢内没有硬质聚光，隧道灯短促掠过\",\n        \"contrast\": \"中低反差；深蓝耳罩靠双铜环与窗光从人群里分离，暗部保留衣料细节\",\n        \"skin_treatment\": \"自然肤色与真实毛孔、胡茬；冷光下不压成灰绿，暖处不过饱和，不做磨皮\",\n        \"palette_asset_id\": null,\n        \"consumer_job_ids\": []\n      },\n      {\n        \"look_id\": \"look_platform\",\n        \"name\": \"站台晨光\",\n        \"palette\": [\n          {\"name\": \"晨光米白\", \"hex\": \"#EFE6D6\", \"role\": \"楼梯口晨光与站台亮部\", \"weight\": 0.4},\n          {\"name\": \"瓷砖灰\", \"hex\": \"#A8A49C\", \"role\": \"柱面、地面与中间调\", \"weight\": 0.24},\n          {\"name\": \"深海军蓝\", \"hex\": \"#1B2430\", \"role\": \"耳机主体与暗部\", \"weight\": 0.18},\n          {\"name\": \"铜色\", \"hex\": \"#C08050\", \"role\": \"铜环高光与暖边\", \"weight\": 0.12},\n          {\"name\": \"站台黄\", \"hex\": \"#D9A62E\", \"role\": \"安全线点缀\", \"weight\": 0.06}\n        ],\n        \"lighting\": \"楼梯口斜射的真实晨光为主动力，站台冷白灯补暗部；人物与耳罩有方向明确的亮边\",\n        \"contrast\": \"中反差；晨光高光不过曝，暗部保留大衣纹理，铜环出现一条窄高光\",\n        \"skin_treatment\": \"晨光下肤色偏暖但保持真实起伏与细纹，不磨皮、不加塑料高光\",\n        \"palette_asset_id\": null,\n        \"consumer_job_ids\": []\n      }\n    ]\n  },\n  \"overlay_design\": [\n    {\"decision_id\": \"od_none_main\", \"frames\": {\"start\": 0, \"end\": 2100}, \"decision\": \"none\", \"reason\": \"戴耳机、主观空间图形、搬箱与站台归位都由底片或代码主画面独立完成，屏幕层会与人物动作争夺注意\", \"layer_ids\": []},\n    {\"decision_id\": \"od_title\", \"frames\": {\"start\": 2100, \"end\": 2400}, \"decision\": \"layers\", \"reason\": \"片尾需要准确、可读的中文标题，说明这一段路属于谁；标题在左上安全区，不遮人脸与字幕\", \"layer_ids\": [\"title\"]}\n  ],\n  \"assets\": [\n    {\"asset_id\": \"char_ref\", \"kind\": \"image\", \"source\": \"existing\", \"path\": \"/workspace/anything2video/tasks/headphone-commute/references/character-linzhou.png\", \"planned_path\": null, \"producer_job_id\": null, \"known_duration_s\": null},\n    {\"asset_id\": \"prod_ref\", \"kind\": \"image\", \"source\": \"existing\", \"path\": \"/workspace/anything2video/tasks/headphone-commute/references/headphone-product.png\", \"planned_path\": null, \"producer_job_id\": null, \"known_duration_s\": null},\n    {\"asset_id\": \"car_ref\", \"kind\": \"image\", \"source\": \"existing\", \"path\": \"/workspace/anything2video/tasks/headphone-commute/references/metro-carriage.png\", \"planned_path\": null, \"producer_job_id\": null, \"known_duration_s\": null},\n    {\"asset_id\": \"plat_ref\", \"kind\": \"image\", \"source\": \"existing\", \"path\": \"/workspace/anything2video/tasks/headphone-commute/references/metro-platform.png\", \"planned_path\": null, \"producer_job_id\": null, \"known_duration_s\": null},\n    {\"asset_id\": \"car_clip\", \"kind\": \"video\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/clips/carriage.mp4\", \"producer_job_id\": \"video_carriage\", \"known_duration_s\": null},\n    {\"asset_id\": \"code_clip\", \"kind\": \"video\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/clips/code-space.mp4\", \"producer_job_id\": \"code_space\", \"known_duration_s\": null},\n    {\"asset_id\": \"door_clip\", \"kind\": \"video\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/clips/door.mp4\", \"producer_job_id\": \"video_door\", \"known_duration_s\": null},\n    {\"asset_id\": \"plat_clip\", \"kind\": \"video\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/clips/platform.mp4\", \"producer_job_id\": \"video_platform\", \"known_duration_s\": null},\n    {\"asset_id\": \"macro_clip\", \"kind\": \"video\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/clips/macro.mp4\", \"producer_job_id\": \"video_macro\", \"known_duration_s\": null},\n    {\"asset_id\": \"walk_clip\", \"kind\": \"video\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/clips/walk.mp4\", \"producer_job_id\": \"video_walk\", \"known_duration_s\": null},\n    {\"asset_id\": \"voice\", \"kind\": \"audio\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/narration/voice/voice.wav\", \"producer_job_id\": \"voice\", \"known_duration_s\": null},\n    {\"asset_id\": \"title_alpha\", \"kind\": \"alpha_sequence\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/layers/title\", \"producer_job_id\": \"title\", \"known_duration_s\": null},\n    {\"asset_id\": \"final\", \"kind\": \"video\", \"source\": \"planned\", \"path\": null, \"planned_path\": \"/workspace/anything2video/tasks/headphone-commute/final.mp4\", \"producer_job_id\": \"compose\", \"known_duration_s\": null}\n  ],\n  \"shots\": [\n    {\n      \"shot_id\": \"s01\",\n      \"look_id\": \"look_train\",\n      \"frames\": {\"start\": 0, \"end\": 300},\n      \"viewer_takeaway\": \"他已经在拥挤里完成戴上，身体从被人群推着晃变成自己站定\",\n      \"visual\": {\n        \"scene\": \"早高峰地铁车厢中部，车门刚合上，人群密度高，立杆与吊环在画面上部\",\n        \"subject_ids\": [\"linzhou\", \"headphone\", \"crowd\"],\n        \"action\": \"他右手扶立杆，左手把颈上的耳机提到右耳扣上，换手扣左耳并沿头梁按实；画外电话声响起时摸出手机点一下塞回口袋，视线落到车窗；隧道灯掠过铜环\",\n        \"state_in\": \"耳机挂在颈上，右手扶杆，肩被包带压歪，人群贴着他\",\n        \"state_out\": \"双耳罩戴好，手机在口袋，脚站定，视线在车窗，肩与牙关松开\"\n      },\n      \"camera\": {\n        \"size\": \"中近景，胸上到腰\",\n        \"view\": \"左前方略低机位，越过两名背对乘客的肩看他的侧脸与手\",\n        \"movement\": \"前2.5秒短推近耳部与手，戴上后停住；人群轻微晃动，机位稳定\",\n        \"light\": \"车顶暖白灯带为主，车窗冷反光勾右脸与铜环\",\n        \"color\": \"深蓝、冷灰白为主，铜色与锈红点缀\"\n      },\n      \"primary_job_id\": \"video_carriage\",\n      \"line_ids\": [\"l1\", \"l4\"],\n      \"text_ids\": [],\n      \"fact_ids\": [\"f_use\", \"f_story\"]\n    },\n    {\n      \"shot_id\": \"s02\",\n      \"look_id\": \"look_train\",\n      \"frames\": {\"start\": 300, \"end\": 600},\n      \"viewer_takeaway\": \"戴上之后他没有跟着车厢的喧闹走，这一小段注意力归他自己\",\n      \"visual\": {\n        \"scene\": \"同一车厢，同一位置，车窗占据画面右侧\",\n        \"subject_ids\": [\"linzhou\", \"headphone\", \"crowd\"],\n        \"action\": \"他站定，手指沿头梁再压一下；车晃，人群晃，他不动；眼神从玻璃上的倒影移到窗外灯线；嘴角松一点，呼出一口气\",\n        \"state_in\": \"双耳罩已戴好，手机在口袋，视线落在车窗\",\n        \"state_out\": \"肩完全落下，呼吸放慢，窗外灯线拉长，为下一段主观图形留接点\"\n      },\n      \"camera\": {\n        \"size\": \"近景，头肩\",\n        \"view\": \"右侧四分之三，车窗倒影与侧脸同框\",\n        \"movement\": \"固定，轻微手持呼吸；最后1秒随灯线微微前移\",\n        \"light\": \"暖白灯带与冷窗反光交替掠过脸和耳罩\",\n        \"color\": \"深蓝与冷灰白为主，铜色窄高光\"\n      },\n      \"primary_job_id\": \"video_carriage\",\n      \"line_ids\": [\"l4\"],\n      \"text_ids\": [],\n      \"fact_ids\": [\"f_use\", \"f_story\"]\n    },\n    {\n      \"shot_id\": \"s03\",\n      \"look_id\": \"look_train\",\n      \"frames\": {\"start\": 600, \"end\": 960},\n      \"viewer_takeaway\": \"拥挤被推到他身体之外，只有耳机和一圈静止的空间留在中央\",\n      \"visual\": {\n        \"scene\": \"深海军蓝二维空间，四周是快速掠过的通勤人流线条，中央是耳机与一圈暖白光环\",\n        \"subject_ids\": [\"headphone\", \"code_field\", \"crowd\"],\n        \"action\": \"铜色头梁线自上而下起形，两只深蓝耳罩滑出落位，双铜环亮起；暖白光环扫成整圈，圈内静止，窗光在耳罩表面扫过一次；最后光环扩张成满幅暖白\",\n        \"state_in\": \"深蓝底上人流线条快速穿过，中央空白\",\n        \"state_out\": \"耳机在中央完整可辨，光环胀满画面成暖白，接站台晨光\"\n      },\n      \"camera\": {\n        \"size\": \"全幅二维产品图形\",\n        \"view\": \"正面略俯的展示构图，耳机居中偏上\",\n        \"movement\": \"固定画布，整体缓慢推近1.06倍；运动来自对象与光环\",\n        \"light\": \"二维受控：暖白光环与铜色窄高光，无真人肤色\",\n        \"color\": \"深蓝#1B2430、铜#B87333、暖白#F2EDE4、冷灰白#C9CFD2\"\n      },\n      \"primary_job_id\": \"code_space\",\n      \"line_ids\": [\"l2\"],\n      \"text_ids\": [],\n      \"fact_ids\": [\"f_use\", \"f_story\"]\n    },\n    {\n      \"shot_id\": \"s04\",\n      \"look_id\": \"look_train\",\n      \"frames\": {\"start\": 960, \"end\": 1500},\n      \"viewer_takeaway\": \"他随时能从自己的空间里腾出一步，把别人的麻烦接过来\",\n      \"visual\": {\n        \"scene\": \"车厢门口，门已打开，站台冷白灯与晨光从门缝涌入\",\n        \"subject_ids\": [\"linzhou\", \"headphone\", \"woman\", \"crowd\"],\n        \"action\": \"车门开，人流涌出；女士的深蓝行李箱轮子卡在门槛，她后仰；林舟右手摘下右耳罩托在掌心，上前一步左手抓箱提手，把箱子抬过缝隙放到站台；轮子落稳；他点头，跨出车门\",\n        \"state_in\": \"双耳罩戴好，他站在门内侧；门外人群与女士的箱子堵在门槛\",\n        \"state_out\": \"右耳罩挂在颈侧，箱子在站台立稳，他站在站台，女士扶着箱杆\"\n      },\n      \"camera\": {\n        \"size\": \"中景转中近景\",\n        \"view\": \"从车厢内侧朝门口，门框在画面右侧，站台在门外\",\n        \"movement\": \"随他上前一步短推，箱子落地时停；不做环绕\",\n        \"light\": \"车门开启后站台冷白灯成为主光，车厢暖灯作背光\",\n        \"color\": \"深蓝、冷灰白与锈红；铜环在背光里发亮\"\n      },\n      \"primary_job_id\": \"video_door\",\n      \"line_ids\": [\"l5\", \"l6\"],\n      \"text_ids\": [],\n      \"fact_ids\": [\"f_story\"]\n    },\n    {\n      \"shot_id\": \"s05\",\n      \"look_id\": \"look_platform\",\n      \"frames\": {\"start\": 1500, \"end\": 1800},\n      \"viewer_takeaway\": \"空间回来了，他把耳罩扣回去，也把步速收回自己手里\",\n      \"visual\": {\n        \"scene\": \"站台中部，身后是散开的人流，行李箱在背景滚远，左侧有柱子\",\n        \"subject_ids\": [\"linzhou\", \"headphone\", \"woman\", \"crowd\"],\n        \"action\": \"他站定，右手把耳罩扣回右耳，拇指沿耳垫压一圈，头梁归位；眨眼、呼气；迈开步子向左前方走，穿过人流\",\n        \"state_in\": \"右耳罩在颈侧，箱子已交给女士，站台上人还多\",\n        \"state_out\": \"双耳罩归位，他按自己的步速走进站台人流\"\n      },\n      \"camera\": {\n        \"size\": \"中近景\",\n        \"view\": \"右侧四分之三，站台柱与远处楼梯口晨光在背景\",\n        \"movement\": \"前半段固定，迈步后轻微后退跟移\",\n        \"light\": \"楼梯口晨光为主动力，耳罩右缘出现亮边\",\n        \"color\": \"晨光米白与瓷砖灰为主，深蓝耳机与铜环形成主体\"\n      },\n      \"primary_job_id\": \"video_platform\",\n      \"line_ids\": [],\n      \"text_ids\": [],\n      \"fact_ids\": [\"f_use\", \"f_story\"]\n    },\n    {\n      \"shot_id\": \"s06\",\n      \"look_id\": \"look_platform\",\n      \"frames\": {\"start\": 1800, \"end\": 2040},\n      \"viewer_takeaway\": \"近看能确认耳垫压合、铜环高光与针织头梁的真实材质\",\n      \"visual\": {\n        \"scene\": \"站台晨光下的产品微距，背景是虚化的人流与柱面\",\n        \"subject_ids\": [\"linzhou\", \"headphone\"],\n        \"action\": \"拇指压紧耳垫，黑色皮革出现短促压缩；一道窄晨光滑过铜环；焦点从铜环移到针织头梁与几根头发；手指松开；他眼睛半闭后睁开\",\n        \"state_in\": \"耳罩已归位，拇指贴在耳垫边缘\",\n        \"state_out\": \"耳垫贴合，手指离开，眼神清醒，耳边有晨光边缘\"\n      },\n      \"camera\": {\n        \"size\": \"微距特写\",\n        \"view\": \"右后侧贴近耳部，耳罩占画面三分之二\",\n        \"movement\": \"极短横移加一次轻微焦点转移\",\n        \"light\": \"楼梯口晨光的窄条高光，冷白灯补暗部\",\n        \"color\": \"深蓝哑光与铜色为主，针织深灰与肤色过渡\"\n      },\n      \"primary_job_id\": \"video_macro\",\n      \"line_ids\": [],\n      \"text_ids\": [],\n      \"fact_ids\": [\"f_use\"]\n    },\n    {\n      \"shot_id\": \"s07\",\n      \"look_id\": \"look_platform\",\n      \"frames\": {\"start\": 2040, \"end\": 2400},\n      \"viewer_takeaway\": \"他带着自己的节奏走完这一段路，标题把这份空间交给观众\",\n      \"visual\": {\n        \"scene\": \"站台通向楼梯口的长通道，晨光从尽头斜射，散开的人流仍在\",\n        \"subject_ids\": [\"linzhou\", \"headphone\", \"crowd\"],\n        \"action\": \"他双手插兜走着，速度比周围慢半拍；前景乘客快速掠过；经过柱子时一道光扫过脸和铜环；他走向楼梯口的亮处，仍在迈步\",\n        \"state_in\": \"双耳罩戴好，他站在通道起点\",\n        \"state_out\": \"他走进晨光，仍在行进；片尾标题在左上安全区出现\"\n      },\n      \"camera\": {\n        \"size\": \"全景转中景\",\n        \"view\": \"侧后方跟拍，楼梯口在画面深处\",\n        \"movement\": \"平稳后退跟移，不环绕；前景遮挡制造人流速度\",\n        \"light\": \"尽头晨光逆光，站台灯补脸；铜环有窄亮边\",\n        \"color\": \"晨光米白、瓷砖灰、深蓝与铜色\"\n      },\n      \"primary_job_id\": \"video_walk\",\n      \"line_ids\": [\"l3\"],\n      \"text_ids\": [\"title\"],\n      \"fact_ids\": [\"f_story\"]\n    }\n  ],\n  \"jobs\": [\n    {\n      \"job_id\": \"video_carriage\",\n      \"kind\": \"primary\",\n      \"method\": \"video_generation\",\n      \"implementation\": \"seedance_genvideo\",\n      \"reason\": \"真人拥挤表演、戴耳机的双手动作与原生画外电话声需要连续生成\",\n      \"unit_reason\": \"同车厢、同人物、同服装连续两镜，一次10秒请求覆盖戴上与第一段反应\",\n      \"inputs\": [\"char_ref\", \"prod_ref\", \"car_ref\"],\n      \"outputs\": [\"car_clip\"],\n      \"depends_on\": [],\n      \"timeline_frames\": {\"start\": 0, \"end\": 600},\n      \"segments\": [{\"shot_id\": \"s01\"}, {\"shot_id\": \"s02\"}],\n      \"request_duration_s\": 10,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": \"/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json\", \"scope\": \"当前 GenVideo 定义：ratio 16:9、duration 10 合法，ref_images 最多30；源分辨率与fps待实测\"},\n      \"references\": [\n        {\"requirement_id\": \"r_identity\", \"asset_id\": \"char_ref\", \"role\": \"identity\", \"required\": true},\n        {\"requirement_id\": \"r_product\", \"asset_id\": \"prod_ref\", \"role\": \"product\", \"required\": true},\n        {\"requirement_id\": \"r_carriage_space\", \"asset_id\": \"car_ref\", \"role\": \"scene_space\", \"required\": true}\n      ],\n      \"spec\": {\n        \"look_id\": \"look_train\",\n        \"aspect\": \"16:9 横屏，1920×1080意图；接口只收ratio\",\n        \"ref_order\": [\"char_ref：图1 人物脸型与大衣\", \"prod_ref：图2 耳机外形与双铜环\", \"car_ref：图3 车厢结构与门位\"],\n        \"style\": \"真实摄影，早高峰车厢，皮肤与衣料自然，浅景深不遮手部接触\",\n        \"audio\": \"保现场声与原生画外女声；不配音乐、不加旁白\",\n        \"protected\": [\"同一副耳机与双铜环\", \"同人物发型与炭灰大衣\", \"戴上顺序右耳后左耳\", \"画外声音来自画面外，不对口型\"],\n        \"tempo\": {\n          \"intent\": \"从已经抬到耳边开始，2.4秒内完成戴上并给出姿态反馈；不慢慢走近、不空等\",\n          \"events\": [\n            {\"at_s\": 0.0, \"action\": \"他被挤在门边，右手扶杆，左手把颈上的耳机提到右耳\", \"feedback\": \"观众首幅就看到产品与拥挤处境\"},\n            {\"at_s\": 0.8, \"action\": \"扣上右耳罩，换手扣上左耳，头梁压过头发\", \"feedback\": \"耳垫压实，出现短促摩擦声\"},\n            {\"at_s\": 2.4, \"action\": \"两根手指沿头梁按实，肩落下，牙关松开\", \"feedback\": \"身体不再被挤得缩着\"},\n            {\"at_s\": 4.0, \"action\": \"画外电话声响起，他摸出手机点一下塞回口袋，视线落到车窗\", \"feedback\": \"他没有回头，隧道灯掠过铜环\"},\n            {\"at_s\": 6.4, \"action\": \"车晃，人群晃，他站定\", \"feedback\": \"人群在动，他的脚不动\"},\n            {\"at_s\": 8.4, \"action\": \"他看向车窗，隧道灯连成亮线\", \"feedback\": \"为下一段空间图形留出接点\"}\n          ]\n        },\n        \"dialogue\": [\n          {\"line_id\": \"l4\", \"speaker\": \"女士（画外）\", \"text\": \"你先别签，等我到公司。\", \"local_window_s\": [6.2, 8.6], \"delivery\": \"手机外放，隔两三个人，音量偏大、语气急，不对镜头\"}\n        ],\n        \"prompt_core\": \"原创中国男性林舟（图1）在早高峰地铁车厢（图3）里，戴深蓝双铜环头戴耳机（图2）。开场已被挤在门边，右手抓立杆，左手把耳机从颈上提到右耳，0.8秒扣上右耳罩，换手扣左耳，头梁压过头发；2.4秒两根手指沿头梁按实，肩落下，牙关松开。4秒画外响起很响的手机外放女声，他不回头，摸出手机点一下塞回大衣口袋，视线落到车窗；车晃人群晃，他站定。8.4秒他看向车窗，隧道灯连成一条亮线。中近景左前略低机位，越过两名背对乘客的肩看侧脸与手，前2.5秒短推近耳部后停住；暖白灯带为主光，冷窗反光勾右脸与铜环；真实皮肤、胡茬与羊毛质感；保留现场声，原生画外女声，不加音乐和旁白。\"\n      }\n    },\n    {\n      \"job_id\": \"code_space\",\n      \"kind\": \"primary\",\n      \"method\": \"code_render\",\n      \"implementation\": \"browser_canvas\",\n      \"reason\": \"主观“空间”关系需要准确的二维构图、环形光与原生60fps运动，视频生成无法保证几何与帧率\",\n      \"unit_reason\": \"6秒360帧的独立图形段，整段进入成片\",\n      \"inputs\": [],\n      \"outputs\": [\"code_clip\"],\n      \"depends_on\": [],\n      \"timeline_frames\": {\"start\": 600, \"end\": 960},\n      \"segments\": [{\"shot_id\": \"s03\"}],\n      \"request_duration_s\": null,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": null, \"scope\": \"MA 自带 capture_canvas.py 与 Chromium；实际帧数、fps与解码待本次捕获回执\"},\n      \"references\": [],\n      \"spec\": {\n        \"canvas_px\": [1920, 1080],\n        \"local_frames\": 360,\n        \"fps\": \"60/1\",\n        \"background\": \"#10171F\",\n        \"look_id\": \"look_train\",\n        \"objects\": [\n          {\"id\": \"headband\", \"shape\": \"铜色弧线头梁，半径330px，圆心(960,470)，线宽18px\", \"color\": \"#B87333\"},\n          {\"id\": \"cup_left\", \"center_px\": [712, 618], \"size_px\": [250, 340], \"rotation_deg\": -12, \"color\": \"#1B2430\"},\n          {\"id\": \"cup_right\", \"center_px\": [1208, 618], \"size_px\": [250, 340], \"rotation_deg\": 12, \"color\": \"#1B2430\"},\n          {\"id\": \"ring_left\", \"shape\": \"耳罩外两道铜环，环宽6px与3px，间距14px\", \"color\": \"#B87333\"},\n          {\"id\": \"ring_right\", \"shape\": \"耳罩外两道铜环，环宽6px与3px，间距14px\", \"color\": \"#B87333\"},\n          {\"id\": \"quiet_ring\", \"shape\": \"暖白圆环，圆心(960,560)，半径470px，线宽3px\", \"color\": \"#F2EDE4\"},\n          {\"id\": \"crowd_lines\", \"shape\": \"48条自边缘向中心的快速短线条，带模糊\", \"color\": \"#C9CFD2\"}\n        ],\n        \"motion\": [\n          {\"local_frames\": [0, 48], \"event\": \"人流线条从四周高速掠过，中央留空\"},\n          {\"local_frames\": [48, 120], \"event\": \"铜色头梁自左向右画出，两只耳罩从梁端滑出落位\"},\n          {\"local_frames\": [120, 150], \"event\": \"双铜环依次点亮，耳垫阴影加深\"},\n          {\"local_frames\": [150, 270], \"event\": \"暖白光环扫成整圈，圈内线条停止，整体推近到1.06倍\"},\n          {\"local_frames\": [200, 240], \"event\": \"一道窄高光扫过右耳罩表面\"},\n          {\"local_frames\": [270, 330], \"event\": \"光环缓慢呼吸，圈内浮尘轻移，产品保持静止\"},\n          {\"local_frames\": [330, 360], \"event\": \"光环扩张到1400px并提亮成满幅暖白，耳机淡到0.35，接站台晨光\"}\n        ],\n        \"text\": \"无文字；准确中文标题另由title层制作\",\n        \"audio\": \"无原生声音，旁白由TTS负责\",\n        \"purpose\": \"真正的代码主画面，360帧原生60fps整段进入final，承担主观空间与产品识别\",\n        \"comparison\": \"耳机轮廓、双铜环与配色对齐prod_ref与look_train，不使用产品照片贴图\"\n      }\n    },\n    {\n      \"job_id\": \"video_door\",\n      \"kind\": \"primary\",\n      \"method\": \"video_generation\",\n      \"implementation\": \"seedance_genvideo\",\n      \"reason\": \"门口让路、摘耳罩、抬箱的连续因果与两句原生对白需要一次真人表演\",\n      \"unit_reason\": \"车厢门口一个连续空间与动作，9秒内完成卡箱、接过、落地与道谢\",\n      \"inputs\": [\"char_ref\", \"prod_ref\", \"car_ref\"],\n      \"outputs\": [\"door_clip\"],\n      \"depends_on\": [],\n      \"timeline_frames\": {\"start\": 960, \"end\": 1500},\n      \"segments\": [{\"shot_id\": \"s04\"}],\n      \"request_duration_s\": 9,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": \"/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json\", \"scope\": \"当前 GenVideo 定义：ratio 16:9、duration 9 合法\"},\n      \"references\": [\n        {\"requirement_id\": \"r_identity\", \"asset_id\": \"char_ref\", \"role\": \"identity\", \"required\": true},\n        {\"requirement_id\": \"r_product\", \"asset_id\": \"prod_ref\", \"role\": \"product\", \"required\": true},\n        {\"requirement_id\": \"r_carriage_space\", \"asset_id\": \"car_ref\", \"role\": \"scene_space\", \"required\": true}\n      ],\n      \"spec\": {\n        \"look_id\": \"look_train\",\n        \"aspect\": \"16:9\",\n        \"ref_order\": [\"char_ref：图1 人物\", \"prod_ref：图2 耳机\", \"car_ref：图3 车厢与门位\"],\n        \"style\": \"真实摄影，门口逆光，人群自然，手部接触可读\",\n        \"audio\": \"保现场声与原生对白；无音乐\",\n        \"protected\": [\"右手摘右耳罩、左耳罩仍戴\", \"箱子轮子卡在门槛后再抬过缝隙\", \"女士为五十岁上下锈红大衣，不与画外电话女声混为同一人\"],\n        \"tempo\": {\n          \"intent\": \"开门即冲突，1.9秒内接手并说“我来”，4.3秒箱子落地，5.2秒道谢，6.6秒跨出车门\",\n          \"events\": [\n            {\"at_s\": 0.0, \"action\": \"车门打开，人流向外涌\", \"feedback\": \"站台冷光涌入，空间突然变亮\"},\n            {\"at_s\": 1.5, \"action\": \"锈红大衣女士的深蓝行李箱轮子卡在门槛，她后仰\", \"feedback\": \"箱子一顿，轮子空转\"},\n            {\"at_s\": 1.9, \"action\": \"林舟右手摘下右耳罩托在掌心，上前一步，左手抓住提手\", \"feedback\": \"一句“我来。”\"},\n            {\"at_s\": 3.0, \"action\": \"他把箱子抬过缝隙\", \"feedback\": \"箱体离开地面，轮子离地\"},\n            {\"at_s\": 4.3, \"action\": \"箱子落到站台，轮子落稳\", \"feedback\": \"一声落地与轮子轻响\"},\n            {\"at_s\": 5.2, \"action\": \"女士扶住箱杆，缓过气\", \"feedback\": \"一句“谢谢。”\"},\n            {\"at_s\": 6.6, \"action\": \"他点头，跨出车门\", \"feedback\": \"站台光落在他脸上\"}\n          ]\n        },\n        \"dialogue\": [\n          {\"line_id\": \"l5\", \"speaker\": \"林舟\", \"text\": \"我来。\", \"local_window_s\": [1.9, 2.5], \"delivery\": \"短、稳，边伸手边说，不看镜头\"},\n          {\"line_id\": \"l6\", \"speaker\": \"女士\", \"text\": \"谢谢。\", \"local_window_s\": [5.2, 5.9], \"delivery\": \"喘匀后真诚道谢，声音不大\"}\n        ],\n        \"prompt_core\": \"同一原创男性林舟（图1）戴深蓝双铜环头戴耳机（图2），在早高峰车厢门口（图3）门开后让路。0秒车门打开，人流涌出；1.5秒一位五十岁上下、齐耳卷发、锈红大衣的女士拖着深蓝硬壳行李箱，轮子卡在门槛，她后仰。1.9秒林舟右手把右耳罩摘下托在掌心（左耳罩仍戴），上前一步，左手抓箱提手，说“我来。”；3秒把箱子抬过缝隙，4.3秒放到站台，轮子落稳。5.2秒女士扶住箱杆说“谢谢。”；6.6秒他点头跨出车门。从车厢内侧朝门口拍，门框在右，站台在门外，随他上前短推，箱子落地时停；开门后站台冷白灯为主光，车厢暖灯作背光；真实皮肤与衣料，保留现场声和两句原生对白，无音乐。\"\n      }\n    },\n    {\n      \"job_id\": \"video_platform\",\n      \"kind\": \"primary\",\n      \"method\": \"video_generation\",\n      \"implementation\": \"seedance_genvideo\",\n      \"reason\": \"站台归位耳罩与重新起步是故事落点，需要真人的手部与呼吸细节\",\n      \"unit_reason\": \"站台同一位置5秒，完成归位与起步，不拆镜\",\n      \"inputs\": [\"char_ref\", \"prod_ref\", \"plat_ref\"],\n      \"outputs\": [\"plat_clip\"],\n      \"depends_on\": [],\n      \"timeline_frames\": {\"start\": 1500, \"end\": 1800},\n      \"segments\": [{\"shot_id\": \"s05\"}],\n      \"request_duration_s\": 5,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": \"/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json\", \"scope\": \"当前 GenVideo 定义：ratio 16:9、duration 5 合法\"},\n      \"references\": [\n        {\"requirement_id\": \"r_identity\", \"asset_id\": \"char_ref\", \"role\": \"identity\", \"required\": true},\n        {\"requirement_id\": \"r_product\", \"asset_id\": \"prod_ref\", \"role\": \"product\", \"required\": true},\n        {\"requirement_id\": \"r_platform_space\", \"asset_id\": \"plat_ref\", \"role\": \"scene_space\", \"required\": true}\n      ],\n      \"spec\": {\n        \"look_id\": \"look_platform\",\n        \"aspect\": \"16:9\",\n        \"ref_order\": [\"char_ref：图1 人物\", \"prod_ref：图2 耳机\", \"plat_ref：图3 站台与楼梯口光向\"],\n        \"style\": \"真实摄影，晨光侧逆光，皮肤和针织纹理可读\",\n        \"audio\": \"保站台环境声与耳垫压实声；无对白、无音乐\",\n        \"protected\": [\"右耳罩从颈侧回到右耳的动作方向\", \"双铜环与针织头梁不变形\", \"行李箱只在背景滚远，不再交到主角手里\"],\n        \"tempo\": {\n          \"intent\": \"归位在2.4秒内完成，2.6秒起步，5秒时仍在走\",\n          \"events\": [\n            {\"at_s\": 0.0, \"action\": \"站台上人还没散，深蓝行李箱在背景被滚远\", \"feedback\": \"女士已接走箱子，主角空出手\"},\n            {\"at_s\": 0.6, \"action\": \"右手把耳罩扣回右耳\", \"feedback\": \"耳垫压合的短声\"},\n            {\"at_s\": 1.4, \"action\": \"拇指沿耳垫压一圈，头梁归位\", \"feedback\": \"铜环边缘亮起一条细光\"},\n            {\"at_s\": 2.2, \"action\": \"他眨眼、呼气\", \"feedback\": \"肩与下颌放松\"},\n            {\"at_s\": 2.6, \"action\": \"迈步向左前方走进人流\", \"feedback\": \"步速比周围慢半拍\"},\n            {\"at_s\": 4.2, \"action\": \"穿过两名乘客之间，继续走\", \"feedback\": \"人群让出缝隙\"}\n          ]\n        },\n        \"prompt_core\": \"同一林舟（图1）戴深蓝双铜环头戴耳机（图2），站在早晨地铁站台（图3），身后人流还没散，深蓝行李箱被女士在背景滚远。0.6秒右手把右耳罩扣回右耳（左耳罩已在耳上），1.4秒拇指沿耳垫压一圈，头梁归位，铜环亮起一条细光；2.2秒眨眼呼气，2.6秒迈步向左前方穿过人流，步速比周围慢半拍。中近景右侧四分之三，楼梯口晨光为主动力，耳罩右缘有亮边；真实皮肤、胡茬与针织纹理；保留站台环境声，无对白无音乐。\"\n      }\n    },\n    {\n      \"job_id\": \"video_macro\",\n      \"kind\": \"primary\",\n      \"method\": \"video_generation\",\n      \"implementation\": \"seedance_genvideo\",\n      \"reason\": \"产品近景的材质、压合与铜环反光必须真实可读，用户明确要求近景精美\",\n      \"unit_reason\": \"4秒微距，只观察耳垫、铜环与针织头梁，不掺新事件\",\n      \"inputs\": [\"char_ref\", \"prod_ref\", \"plat_ref\"],\n      \"outputs\": [\"macro_clip\"],\n      \"depends_on\": [],\n      \"timeline_frames\": {\"start\": 1800, \"end\": 2040},\n      \"segments\": [{\"shot_id\": \"s06\"}],\n      \"request_duration_s\": 4,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": \"/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json\", \"scope\": \"当前 GenVideo 定义：ratio 16:9、duration 4 合法\"},\n      \"references\": [\n        {\"requirement_id\": \"r_identity\", \"asset_id\": \"char_ref\", \"role\": \"identity\", \"required\": true},\n        {\"requirement_id\": \"r_product\", \"asset_id\": \"prod_ref\", \"role\": \"product\", \"required\": true},\n        {\"requirement_id\": \"r_platform_space\", \"asset_id\": \"plat_ref\", \"role\": \"scene_space\", \"required\": true}\n      ],\n      \"spec\": {\n        \"look_id\": \"look_platform\",\n        \"aspect\": \"16:9\",\n        \"ref_order\": [\"char_ref：图1 人物耳部与发际\", \"prod_ref：图2 耳罩与铜环细节\", \"plat_ref：图3 站台晨光方向\"],\n        \"style\": \"真实微距摄影，浅景深但耳垫与铜环清楚，皮肤细纹与针织纹理保留\",\n        \"audio\": \"保耳垫压合与呼吸的近距离现场声；无对白无音乐\",\n        \"protected\": [\"双铜环数量与间距\", \"黑色皮革耳垫的细纹\", \"针织头梁的织纹方向\"],\n        \"tempo\": {\n          \"intent\": \"4秒内三个可辨变化：压合、光扫、焦点转移，不做无目的慢移\",\n          \"events\": [\n            {\"at_s\": 0.0, \"action\": \"拇指压紧耳垫边缘，皮革短促压缩\", \"feedback\": \"压合声，耳罩贴住耳廓\"},\n            {\"at_s\": 0.9, \"action\": \"一道窄晨光滑过铜环\", \"feedback\": \"铜色高光沿环移动\"},\n            {\"at_s\": 1.8, \"action\": \"焦点从铜环移到针织头梁与几根头发\", \"feedback\": \"织纹与发丝清楚\"},\n            {\"at_s\": 2.8, \"action\": \"手指松开，离开画面\", \"feedback\": \"耳垫回弹一点\"},\n            {\"at_s\": 3.2, \"action\": \"他眼睛半闭再睁开\", \"feedback\": \"呼吸声，眼神清醒\"}\n          ]\n        },\n        \"prompt_core\": \"原创男性林舟（图1）耳部的真实微距，深蓝双铜环头戴耳机（图2）已戴在右耳。0秒拇指压紧黑色皮革耳垫边缘，皮革短促压缩、耳罩贴住耳廓；0.9秒一道窄晨光滑过铜环；1.8秒焦点从铜环移到深灰针织头梁与几根头发；2.8秒手指松开离开画面，耳垫回弹一点；3.2秒画框边缘可见他的眼睛半闭后睁开。机位贴近右后侧，耳罩占画面三分之二，极短横移加一次轻微焦点转移；晨光窄高光，冷白灯补暗部；真实皮肤细纹、针织与皮革纹理，保留近距离压合声与呼吸，无对白无音乐。\"\n      }\n    },\n    {\n      \"job_id\": \"video_walk\",\n      \"kind\": \"primary\",\n      \"method\": \"video_generation\",\n      \"implementation\": \"seedance_genvideo\",\n      \"reason\": \"结尾需要人物走进晨光、人流从前景掠过，保留真人质感与真实步速\",\n      \"unit_reason\": \"站台长通道6秒跟拍，接片尾标题\",\n      \"inputs\": [\"char_ref\", \"prod_ref\", \"plat_ref\"],\n      \"outputs\": [\"walk_clip\"],\n      \"depends_on\": [],\n      \"timeline_frames\": {\"start\": 2040, \"end\": 2400},\n      \"segments\": [{\"shot_id\": \"s07\"}],\n      \"request_duration_s\": 6,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": \"/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json\", \"scope\": \"当前 GenVideo 定义：ratio 16:9、duration 6 合法\"},\n      \"references\": [\n        {\"requirement_id\": \"r_identity\", \"asset_id\": \"char_ref\", \"role\": \"identity\", \"required\": true},\n        {\"requirement_id\": \"r_product\", \"asset_id\": \"prod_ref\", \"role\": \"product\", \"required\": true},\n        {\"requirement_id\": \"r_platform_space\", \"asset_id\": \"plat_ref\", \"role\": \"scene_space\", \"required\": true}\n      ],\n      \"spec\": {\n        \"look_id\": \"look_platform\",\n        \"aspect\": \"16:9\",\n        \"ref_order\": [\"char_ref：图1 人物\", \"prod_ref：图2 耳机\", \"plat_ref：图3 通道与楼梯口\"],\n        \"style\": \"真实摄影，晨光逆光，前景人流有运动模糊但不遮主角\",\n        \"audio\": \"保站台环境与脚步；无对白无音乐\",\n        \"protected\": [\"主角始终在画面内且耳机可见\", \"步速比周围慢半拍\", \"标题区在左上，主角在中右\"],\n        \"tempo\": {\n          \"intent\": \"6秒持续行进，0.8秒起步，3秒光扫，4.6秒接近亮处，结尾仍在迈步\",\n          \"events\": [\n            {\"at_s\": 0.0, \"action\": \"散开的人流走向楼梯口\", \"feedback\": \"通道深处的晨光形成方向\"},\n            {\"at_s\": 0.8, \"action\": \"他双手插兜，按自己的步速走\", \"feedback\": \"比周围人慢半拍，肩不耸\"},\n            {\"at_s\": 1.8, \"action\": \"两名乘客快速从前景掠过\", \"feedback\": \"速度差清楚，主角不被遮住\"},\n            {\"at_s\": 3.0, \"action\": \"经过柱子，一道光扫过脸与铜环\", \"feedback\": \"铜环亮边一闪\"},\n            {\"at_s\": 4.6, \"action\": \"他走向楼梯口的亮处\", \"feedback\": \"轮廓被晨光包住\"},\n            {\"at_s\": 5.5, \"action\": \"仍在迈步，背影进入光里\", \"feedback\": \"动作没有停住，片尾标题进\"}\n          ]\n        },\n        \"prompt_core\": \"同一林舟（图1）戴着深蓝双铜环头戴耳机（图2），在早晨地铁站台（图3）通向楼梯口的长通道里走。0秒散开的人流走向楼梯口，尽头有斜射晨光；0.8秒他双手插兜，按自己的步速走，比周围人慢半拍，肩不耸；1.8秒两名乘客快速从前景掠过，他被前景短暂遮住又露出；3.0秒经过柱子，一道光扫过脸与铜环；4.6秒他走向楼梯口亮处，5.5秒仍在迈步，背影进入光里，不停止。侧后方跟拍，平稳后退跟移，不环绕；尽头晨光逆光，站台灯补脸；真实皮肤与衣料，前景运动模糊；保留站台环境与脚步，无对白无音乐。画面左上留出标题安全区。\"\n      }\n    },\n    {\n      \"job_id\": \"voice\",\n      \"kind\": \"audio\",\n      \"method\": \"tts\",\n      \"implementation\": \"doubao_tts2_http\",\n      \"reason\": \"独立旁白需要真实中文声音与句级锚点，承担开头钩子、空间解释与片尾收束\",\n      \"unit_reason\": \"三句分布在不同镜头，各自独立合成单元，同一声线与基础语气\",\n      \"inputs\": [],\n      \"outputs\": [\"voice\"],\n      \"depends_on\": [],\n      \"timeline_frames\": {\"start\": 0, \"end\": 2400},\n      \"segments\": [],\n      \"request_duration_s\": null,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": \"/mnt/skills/a2v-neural-narration/references/doubao-tts2.md\", \"scope\": \"doubao_tts2_http、seed-tts-2.0、zh_female_xiaohe_uranus_bigtts；本次受理与声音待实测\"},\n      \"references\": [],\n      \"spec\": {\n        \"line_ids\": [\"l1\", \"l2\", \"l3\"],\n        \"mode\": \"sentence_units\",\n        \"voice\": {\n          \"voice_id\": \"zh_female_xiaohe_uranus_bigtts\",\n          \"source_ref\": \"[SIGNED_URL]\",\n          \"language\": \"zh-CN\",\n          \"relationship\": \"像同一节车厢里的同伴，贴近耳边说话\",\n          \"base_delivery\": \"自然口语，问题句轻、动作句紧、结尾放松落下；不播音、不喊卖\"\n        },\n        \"provider\": {\"resource_id\": \"seed-tts-2.0\", \"format\": \"pcm\", \"sample_rate\": 24000, \"speech_rate\": 0},\n        \"units\": [\n          {\"unit_id\": \"u1\", \"line_ids\": [\"l1\"], \"target_frames\": {\"start\": 0, \"end\": 300}, \"placement\": \"start\", \"delivery\": \"人群拥挤处压低声线，先给处境再给邀请，“一点空间”轻落\"},\n          {\"unit_id\": \"u2\", \"line_ids\": [\"l2\"], \"target_frames\": {\"start\": 600, \"end\": 960}, \"placement\": \"start\", \"delivery\": \"“外面的声音还在”平说，“节奏可以是你自己的”稍慢、收在“自己的”\"},\n          {\"unit_id\": \"u3\", \"line_ids\": [\"l3\"], \"target_frames\": {\"start\": 2100, \"end\": 2400}, \"placement\": \"start\", \"delivery\": \"整句放低放慢，“留给自己”清楚落下，不拖长\"}\n        ],\n        \"timing\": \"目标窗是预算，实际音长按解码样本测，超窗回报不截尾\"\n      }\n    },\n    {\n      \"job_id\": \"title\",\n      \"kind\": \"overlay\",\n      \"method\": \"code_render\",\n      \"implementation\": \"browser_canvas\",\n      \"reason\": \"片尾中文标题必须逐字准确、位置可控，不让视频模型生成字形\",\n      \"unit_reason\": \"300帧局部透明层，覆盖片尾跟拍段\",\n      \"inputs\": [],\n      \"outputs\": [\"title_alpha\"],\n      \"depends_on\": [],\n      \"timeline_frames\": {\"start\": 2100, \"end\": 2400},\n      \"segments\": [{\"shot_id\": \"s07\"}],\n      \"request_duration_s\": null,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": null, \"scope\": \"MA capture_browser.py RGBA 序列与 Chromium 字体加载；实际清单与alpha待本次捕获\"},\n      \"references\": [],\n      \"spec\": {\n        \"canvas_px\": [1920, 1080],\n        \"local_frames\": 300,\n        \"fps\": \"60/1\",\n        \"background\": \"transparent\",\n        \"text_id\": \"title\",\n        \"content\": \"这一段路，先留给自己\",\n        \"font\": {\"family\": \"Noto Sans CJK SC\", \"weight\": \"Bold\", \"file\": \"/workspace/anything2video/tasks/headphone-commute/source/projects/fonts/NotoSansCJKsc-Bold.otf\"},\n        \"layout\": {\"origin_px\": [150, 232], \"font_size_px\": 88, \"letter_spacing_px\": 6, \"color\": \"#F2EDE4\", \"underline\": {\"x0\": 152, \"x1\": 672, \"y\": 318, \"color\": \"#B87333\", \"width\": 3}},\n        \"scrim\": \"标题区域左上到中部加暖白到透明的柔和暗角，保证亮背景下可读\",\n        \"motion\": [\n          {\"local_frames\": [0, 30], \"event\": \"整字组在0.5秒内淡入，同时上移12px归位\"},\n          {\"local_frames\": [18, 60], \"event\": \"铜色细线自左向右长出到520px\"},\n          {\"local_frames\": [60, 300], \"event\": \"标题保持，不闪烁；底片继续行进\"}\n        ],\n        \"protected_regions\": [{\"rect_px\": [240, 900, 1680, 1070], \"frames\": [2100, 2400]}],\n        \"audio\": \"none\"\n      }\n    },\n    {\n      \"job_id\": \"compose\",\n      \"kind\": \"composite\",\n      \"method\": \"composition\",\n      \"implementation\": \"ffmpeg\",\n      \"reason\": \"真实片段、代码段、原生声音、TTS旁白、标题层与字幕按全局60fps时钟合成\",\n      \"unit_reason\": \"等全部实际媒体与映射后一次合成，不新增故事\",\n      \"inputs\": [\"car_clip\", \"code_clip\", \"door_clip\", \"plat_clip\", \"macro_clip\", \"walk_clip\", \"voice\", \"title_alpha\"],\n      \"outputs\": [\"final\"],\n      \"depends_on\": [\"video_carriage\", \"code_space\", \"video_door\", \"video_platform\", \"video_macro\", \"video_walk\", \"voice\", \"title\"],\n      \"timeline_frames\": {\"start\": 0, \"end\": 2400},\n      \"segments\": [],\n      \"request_duration_s\": null,\n      \"capability\": {\"level\": \"schema_declared\", \"runtime_ref\": null, \"evidence_ref\": null, \"scope\": \"MA FFmpeg、verify_final 与 encode_final 正常入口；实际音轨与帧数待验证\"},\n      \"references\": [],\n      \"spec\": {\n        \"operation\": \"按assembly与真实回执把六段视觉统一到1920×1080/60fps并保留各自原生声音；贴title层；混入TTS旁白；烧录旁白与原生字幕；输出2400帧40秒\",\n        \"color\": \"SDR BT.709；代码sRGB层按正常通路转换\",\n        \"audio_policy\": \"原生现场声保留并降低约7dB，旁白为主声；无音乐；音频主轨48kHz铺满40秒\",\n        \"verification\": \"verify_final核完整解码、帧数、音轨覆盖、非静音与必说旁白\"\n      }\n    }\n  ],\n  \"reference_requirements\": [\n    {\n      \"requirement_id\": \"r_identity\",\n      \"role\": \"identity\",\n      \"subject_ids\": [\"linzhou\"],\n      \"shot_ids\": [\"s01\", \"s02\", \"s04\", \"s05\", \"s06\", \"s07\"],\n      \"provides\": [\"同一脸型、短黑发、胡茬与炭灰大衣\", \"跨五个真人段服装一致\"],\n      \"does_not_provide\": [\"动作与表情\", \"背景与光线\", \"逐帧身份保证\"],\n      \"resolution\": \"reference\",\n      \"asset_ids\": [\"char_ref\"],\n      \"consumer_job_ids\": [\"video_carriage\", \"video_door\", \"video_platform\", \"video_macro\", \"video_walk\"],\n      \"reason\": \"真人跨五个生成请求，身份是真实控制缺口，用一张中性胸像\"\n    },\n    {\n      \"requirement_id\": \"r_product\",\n      \"role\": \"product\",\n      \"subject_ids\": [\"headphone\"],\n      \"shot_ids\": [\"s01\", \"s02\", \"s04\", \"s05\", \"s06\", \"s07\"],\n      \"provides\": [\"哑光深蓝耳罩、每只耳罩双铜环、针织头梁与短叉臂\", \"产品颜色与轮廓关系\"],\n      \"does_not_provide\": [\"降噪等任何性能\", \"未见的背面与内部结构\", \"严格造型一致保证\"],\n      \"resolution\": \"reference\",\n      \"asset_ids\": [\"prod_ref\"],\n      \"consumer_job_ids\": [\"video_carriage\", \"video_door\", \"video_platform\", \"video_macro\", \"video_walk\"],\n      \"reason\": \"同一副耳机跨段出现，产品外形与铜环是实际控制缺口；代码段另用确定性规格\"\n    },\n    {\n      \"requirement_id\": \"r_carriage_space\",\n      \"role\": \"scene_space\",\n      \"subject_ids\": [\"crowd\"],\n      \"shot_ids\": [\"s01\", \"s02\", \"s04\"],\n      \"provides\": [\"立杆、横杆、座椅、灯带与车门方位\", \"车厢结构与配色\"],\n      \"does_not_provide\": [\"人群密度与具体乘客\", \"精确尺寸\"],\n      \"resolution\": \"reference\",\n      \"asset_ids\": [\"car_ref\"],\n      \"consumer_job_ids\": [\"video_carriage\", \"video_door\"],\n      \"reason\": \"两个视频job共用同一车厢，门位与灯带不能漂移\"\n    },\n    {\n      \"requirement_id\": \"r_platform_space\",\n      \"role\": \"scene_space\",\n      \"subject_ids\": [],\n      \"shot_ids\": [\"s05\", \"s06\", \"s07\"],\n      \"provides\": [\"米灰柱、黄色安全线、顶灯与楼梯口晨光方向\", \"站台空间深度与地面反光\"],\n      \"does_not_provide\": [\"人物与行李\", \"班次或线路信息\"],\n      \"resolution\": \"reference\",\n      \"asset_ids\": [\"plat_ref\"],\n      \"consumer_job_ids\": [\"video_platform\", \"video_macro\", \"video_walk\"],\n      \"reason\": \"三个站台job需要同一组柱位与同一束晨光方向\"\n    },\n    {\n      \"requirement_id\": \"r_code_product\",\n      \"role\": \"product\",\n      \"subject_ids\": [\"headphone\", \"code_field\"],\n      \"shot_ids\": [\"s03\"],\n      \"provides\": [\"代码中耳机正面轮廓：头梁半径330px、耳罩250×340px、双铜环\", \"配色#1B2430/#B87333/#F2EDE4\", \"光环半径与逐帧运动窗\"],\n      \"does_not_provide\": [\"真实摄影材质与反射\", \"噪声消除效果\"],\n      \"resolution\": \"deterministic_spec\",\n      \"asset_ids\": [],\n      \"consumer_job_ids\": [\"code_space\"],\n      \"reason\": \"二维画布由坐标和帧函数直接控制，不另造产品图贴图\"\n    },\n    {\n      \"requirement_id\": \"r_title\",\n      \"role\": \"typography\",\n      \"subject_ids\": [],\n      \"shot_ids\": [\"s07\"],\n      \"provides\": [\"逐字“这一段路，先留给自己”\", \"字号88px、左上安全区、字幕避让区\"],\n      \"does_not_provide\": [\"旁白或语音字幕\", \"底片运动\"],\n      \"resolution\": \"deterministic_spec\",\n      \"asset_ids\": [],\n      \"consumer_job_ids\": [\"title\"],\n      \"reason\": \"准确中文由Canvas与真实字体逐字绘制\"\n    },\n    {\n      \"requirement_id\": \"r_style\",\n      \"role\": \"style\",\n      \"subject_ids\": [\"linzhou\", \"headphone\"],\n      \"shot_ids\": [\"s01\", \"s02\", \"s03\", \"s04\", \"s05\", \"s06\", \"s07\"],\n      \"provides\": [\"look_train与look_platform的色值、光向、对比与肤色处理\"],\n      \"does_not_provide\": [\"严格色差一致\", \"生成片自动继承\"],\n      \"resolution\": \"text_spec\",\n      \"asset_ids\": [],\n      \"consumer_job_ids\": [\"video_carriage\", \"code_space\", \"video_door\", \"video_platform\", \"video_macro\", \"video_walk\", \"title\"],\n      \"reason\": \"无需实体色卡，色值与光向写入visual_design与各job.spec，由代码与提示词直接消费\"\n    }\n  ],\n  \"audio_plan\": {\n    \"sound_required\": true,\n    \"speech_policy\": \"required\",\n    \"reason\": \"完整卖货广告，三句旁白串起处境、空间与行动，人物句由原生声音承担；不能以环境声免语音\",\n    \"lines\": [\n      {\"line_id\": \"l1\", \"kind\": \"narration\", \"speaker\": \"旁白\", \"text\": \"人挤人的这一路，先给自己留一点空间。\", \"required\": true, \"active_frames\": {\"start\": 0, \"end\": 300}, \"delivery\": \"压在拥挤处，像同伴贴耳提醒；前半句快，后半句轻落\", \"source\": {\"kind\": \"tts\", \"asset_id\": \"voice\", \"producer_job_id\": \"voice\", \"source_range\": null}},\n      {\"line_id\": \"l2\", \"kind\": \"narration\", \"speaker\": \"旁白\", \"text\": \"外面的声音还在，节奏可以是你自己的。\", \"required\": true, \"active_frames\": {\"start\": 600, \"end\": 960}, \"delivery\": \"陈述两句，第二句放慢，收在“自己的”\", \"source\": {\"kind\": \"tts\", \"asset_id\": \"voice\", \"producer_job_id\": \"voice\", \"source_range\": null}},\n      {\"line_id\": \"l3\", \"kind\": \"narration\", \"speaker\": \"旁白\", \"text\": \"这一段路，先留给自己。\", \"required\": true, \"active_frames\": {\"start\": 2100, \"end\": 2400}, \"delivery\": \"放低放慢，清楚落下，不拖尾\", \"source\": {\"kind\": \"tts\", \"asset_id\": \"voice\", \"producer_job_id\": \"voice\", \"source_range\": null}},\n      {\"line_id\": \"l4\", \"kind\": \"dialogue\", \"speaker\": \"女士（画外）\", \"text\": \"你先别签，等我到公司。\", \"required\": true, \"active_frames\": {\"start\": 372, \"end\": 516}, \"delivery\": \"手机外放，隔两三个人，急且响\", \"source\": {\"kind\": \"native_dialogue\", \"asset_id\": \"car_clip\", \"producer_job_id\": \"video_carriage\", \"source_range\": null}},\n      {\"line_id\": \"l5\", \"kind\": \"dialogue\", \"speaker\": \"林舟\", \"text\": \"我来。\", \"required\": true, \"active_frames\": {\"start\": 1074, \"end\": 1122}, \"delivery\": \"短而稳，边伸手边说\", \"source\": {\"kind\": \"native_dialogue\", \"asset_id\": \"door_clip\", \"producer_job_id\": \"video_door\", \"source_range\": null}},\n      {\"line_id\": \"l6\", \"kind\": \"dialogue\", \"speaker\": \"女士\", \"text\": \"谢谢。\", \"required\": true, \"active_frames\": {\"start\": 1266, \"end\": 1314}, \"delivery\": \"喘匀后真诚道谢，声音不大\", \"source\": {\"kind\": \"native_dialogue\", \"asset_id\": \"door_clip\", \"producer_job_id\": \"video_door\", \"source_range\": null}}\n    ],\n    \"music\": {\"mode\": \"none\", \"source\": null, \"active_frames\": null, \"notes\": \"无音乐；旁白与现场声按真实时间线组织，保留耳垫、箱子与站台反馈\"},\n    \"sfx\": [\n      {\"sfx_id\": \"cup_seat\", \"event\": \"耳罩扣合与头梁压实\", \"active_frames\": {\"start\": 48, \"end\": 180}, \"required\": false, \"source\": {\"kind\": \"native_environment\", \"asset_id\": \"car_clip\", \"producer_job_id\": \"video_carriage\", \"source_range\": null}},\n      {\"sfx_id\": \"phone_tap\", \"event\": \"手机点按后塞进口袋\", \"active_frames\": {\"start\": 300, \"end\": 372}, \"required\": false, \"source\": {\"kind\": \"native_environment\", \"asset_id\": \"car_clip\", \"producer_job_id\": \"video_carriage\", \"source_range\": null}},\n      {\"sfx_id\": \"door_open\", \"event\": \"车门开启与站台提示声\", \"active_frames\": {\"start\": 960, \"end\": 1080}, \"required\": false, \"source\": {\"kind\": \"native_environment\", \"asset_id\": \"door_clip\", \"producer_job_id\": \"video_door\", \"source_range\": null}},\n      {\"sfx_id\": \"case_gap\", \"event\": \"箱轮刮门槛与箱体落地\", \"active_frames\": {\"start\": 1128, \"end\": 1260}, \"required\": true, \"source\": {\"kind\": \"native_environment\", \"asset_id\": \"door_clip\", \"producer_job_id\": \"video_door\", \"source_range\": null}},\n      {\"sfx_id\": \"cup_reseat\", \"event\": \"站台重新扣合耳罩\", \"active_frames\": {\"start\": 1536, \"end\": 1644}, \"required\": true, \"source\": {\"kind\": \"native_environment\", \"asset_id\": \"plat_clip\", \"producer_job_id\": \"video_platform\", \"source_range\": null}},\n      {\"sfx_id\": \"steps\", \"event\": \"站台脚步与人群环境\", \"active_frames\": {\"start\": 2040, \"end\": 2400}, \"required\": false, \"source\": {\"kind\": \"native_environment\", \"asset_id\": \"walk_clip\", \"producer_job_id\": \"video_walk\", \"source_range\": null}}\n    ]\n  },\n  \"display_text\": [\n    {\n      \"text_id\": \"title\",\n      \"content\": \"这一段路，先留给自己\",\n      \"frames\": {\"start\": 2100, \"end\": 2400},\n      \"style\": {\n        \"rect_px\": [150, 150, 1400, 330],\n        \"font_source\": \"/workspace/anything2video/tasks/headphone-commute/source/projects/fonts/NotoSansCJKsc-Bold.otf\",\n        \"font_family\": \"Noto Sans CJK SC\",\n        \"font_size_px\": 88,\n        \"letter_spacing_px\": 6,\n        \"color\": \"#F2EDE4\",\n        \"align\": \"left\",\n        \"underline_color\": \"#B87333\",\n        \"subtitle_avoid_rect_px\": [240, 900, 1680, 1070]\n      },\n      \"producer_job_id\": \"title\",\n      \"source_ref\": \"文学稿显示文字\"\n    }\n  ],\n  \"assembly\": {\n    \"job_id\": \"compose\",\n    \"visual_items\": [\n      {\"shot_id\": \"s01\", \"asset_id\": \"car_clip\"},\n      {\"shot_id\": \"s02\", \"asset_id\": \"car_clip\"},\n      {\"shot_id\": \"s03\", \"asset_id\": \"code_clip\"},\n      {\"shot_id\": \"s04\", \"asset_id\": \"door_clip\"},\n      {\"shot_id\": \"s05\", \"asset_id\": \"plat_clip\"},\n      {\"shot_id\": \"s06\", \"asset_id\": \"macro_clip\"},\n      {\"shot_id\": \"s07\", \"asset_id\": \"walk_clip\"}\n    ],\n    \"layers\": [\n      {\n        \"layer_id\": \"title\",\n        \"asset_id\": \"title_alpha\",\n        \"source_local_frames\": {\"start\": 0, \"end\": 300},\n        \"target_frames\": {\"start\": 2100, \"end\": 2400},\n        \"fps\": \"60/1\",\n        \"z_order\": 10,\n        \"alpha_mode\": \"straight\",\n        \"audio_policy\": \"discard_layer_preserve_base\",\n        \"purpose\": \"片尾准确中文标题，左上安全区，避开人脸与字幕\",\n        \"coverage\": \"partial\",\n        \"attachment\": \"screen\",\n        \"blend_mode\": \"normal_over\",\n        \"source_kind\": \"rgba_sequence\",\n        \"rect_px\": [0, 0, 1920, 1080],\n        \"fit\": \"contain\",\n        \"opacity\": 1,\n        \"protected_regions\": [{\"rect_px\": [240, 900, 1680, 1070], \"frames\": [2100, 2400]}]\n      }\n    ],\n    \"transitions\": [\n      {\"transition_id\": \"t12\", \"from_shot_id\": \"s01\", \"to_shot_id\": \"s02\", \"type\": \"internal_cut\", \"cut_frame\": 300, \"target_frames\": null, \"from_handle_frames\": null, \"to_handle_frames\": null, \"match\": \"手从头梁落下、视线转向车窗，动作连续；同一请求内剪辑\", \"audio_policy\": \"现场声连续，不重新起旁白\", \"executor_job_id\": \"video_carriage\"},\n      {\"transition_id\": \"t23\", \"from_shot_id\": \"s02\", \"to_shot_id\": \"s03\", \"type\": \"cut\", \"cut_frame\": 600, \"target_frames\": null, \"from_handle_frames\": null, \"to_handle_frames\": null, \"match\": \"窗外灯线拉长接到二维人流线条；声音由车厢环境转入图形段的旁白\", \"audio_policy\": \"环境声在真实边界收束，旁白l2独立起\", \"executor_job_id\": \"compose\"},\n      {\"transition_id\": \"t34\", \"from_shot_id\": \"s03\", \"to_shot_id\": \"s04\", \"type\": \"match_cut\", \"cut_frame\": 960, \"target_frames\": null, \"from_handle_frames\": null, \"to_handle_frames\": null, \"match\": \"代码结尾满幅暖白扩张，切车门打开涌入的站台光与暖白\", \"audio_policy\": \"图形段无原生声，切点后现场声进入\", \"executor_job_id\": \"compose\"},\n      {\"transition_id\": \"t45\", \"from_shot_id\": \"s04\", \"to_shot_id\": \"s05\", \"type\": \"cut\", \"cut_frame\": 1500, \"target_frames\": null, \"from_handle_frames\": null, \"to_handle_frames\": null, \"match\": \"他跨出车门后切站台，他已在站台站定；耳罩状态从颈侧继续\", \"audio_policy\": \"车门与站台声连续，旁白不重置\", \"executor_job_id\": \"compose\"},\n      {\"transition_id\": \"t56\", \"from_shot_id\": \"s05\", \"to_shot_id\": \"s06\", \"type\": \"cut\", \"cut_frame\": 1800, \"target_frames\": null, \"from_handle_frames\": null, \"to_handle_frames\": null, \"match\": \"起步动作切到耳部微距，同一束晨光与同一副耳机\", \"audio_policy\": \"环境声压低，近距离压合声进入\", \"executor_job_id\": \"compose\"},\n      {\"transition_id\": \"t67\", \"from_shot_id\": \"s06\", \"to_shot_id\": \"s07\", \"type\": \"cut\", \"cut_frame\": 2040, \"target_frames\": null, \"from_handle_frames\": null, \"to_handle_frames\": null, \"match\": \"耳朵与铜环的亮边接到站台通道同方向的光；标题从s07起1秒后进\", \"audio_policy\": \"现场声连续，旁白l3在字幕与标题后进入\", \"executor_job_id\": \"compose\"}\n    ],\n    \"audio_policy\": \"原生现场声随底片保留并降约7dB；三句TTS旁白为主声；原生对白保留；无音乐；最终音轨48kHz覆盖2400帧40秒\",\n    \"subtitles\": {\"mode\": \"speech\", \"line_ids\": [\"l1\", \"l2\", \"l3\", \"l4\", \"l5\", \"l6\"], \"alignment_source\": \"actual_audio_pending\"}\n  },\n  \"unresolved\": [\n    {\"issue_id\": \"u_video_schema\", \"affects\": [\"video_carriage\", \"video_door\", \"video_platform\", \"video_macro\", \"video_walk\"], \"description\": \"GenVideo不声明像素/fps字段，实际源分辨率与fps须在回执后测量并按60fps重采样登记\", \"required_before\": \"production\"},\n    {\"issue_id\": \"u_native_speech\", \"affects\": [\"video_carriage\", \"video_door\"], \"description\": \"原生对白实际发音、句界与自然度待导出与核听；字幕内容状态初始pending\", \"required_before\": \"composition\"},\n    {\"issue_id\": \"u_font\", \"affects\": [\"title\", \"compose\"], \"description\": \"用部署公开字体NotoSansCJKsc-Bold.otf，实际字节、cmap与许可在标题导出时登记\", \"required_before\": \"production\"},\n    {\"issue_id\": \"u_voice\", \"affects\": [\"voice\"], \"description\": \"豆包TTS2实际受理、三句时长与句界待合成后测量；超窗不截尾\", \"required_before\": \"composition\"},\n    {\"issue_id\": \"u_sources\", \"affects\": [\"compose\"], \"description\": \"取得全部真实源测量、原生字幕导出、合并字幕与音频映射后再合成并验证\", \"required_before\": \"composition\"}\n  ]\n}\n",
+  "draft": {
+    "contract_version": "a2v.director-draft/2",
+    "task_id": "headphone-commute",
+    "plan_version": "v001",
+    "task_type": "advertisement",
+    "deliverables": [
+      "final.mp4",
+      "script.md",
+      "director-breakdown.md",
+      "delivery.md",
+      "source.zip",
+      "source-frames.zip",
+      "source/index.json"
+    ],
+    "script_source": null,
+    "script_map": [
+      {
+        "source_locator": "场一 戴上耳机与画外电话",
+        "shot_ids": [
+          "s01",
+          "s02"
+        ],
+        "line_ids": [
+          "l1",
+          "l4"
+        ],
+        "text_ids": []
+      },
+      {
+        "source_locator": "场一 主观联想",
+        "shot_ids": [
+          "s03"
+        ],
+        "line_ids": [
+          "l2"
+        ],
+        "text_ids": []
+      },
+      {
+        "source_locator": "场二 门口让路搬箱",
+        "shot_ids": [
+          "s04"
+        ],
+        "line_ids": [
+          "l5",
+          "l6"
+        ],
+        "text_ids": []
+      },
+      {
+        "source_locator": "场三 站台归位与走进人流",
+        "shot_ids": [
+          "s05",
+          "s06",
+          "s07"
+        ],
+        "line_ids": [
+          "l3"
+        ],
+        "text_ids": [
+          "title"
+        ]
+      }
+    ],
+    "video_spec": {
+      "width": 1920,
+      "height": 1080,
+      "fps": "60/1",
+      "total_frames": 2400,
+      "duration_s": 40,
+      "duration_reason": "40秒内完成戴上、第一段反馈、主观空间图形、让路搬箱、站台归位与走进晨光；每段都由新的动作或结果推进，不用静止尾屏凑时长"
+    },
+    "creative_brief": {
+      "audience": "每天挤早高峰通勤、需要一点自己节奏的上班族；原创场景假设",
+      "objective": "用一次真实的戴上与让路动作，让头戴耳机进入通勤处境，兑现“这一段路先留给自己”",
+      "core_message": "戴上耳机，把通勤里的这一小段空间先还给自己；这份空间不挡住别人",
+      "hook": {
+        "visual_trigger": "他已被挤在门边，左手正把颈上的深蓝耳机提到耳边",
+        "spoken_trigger": "人挤人的这一路，先给自己留一点空间。",
+        "why_continue": "观众认出拥挤车厢里的具体处境，想看他戴上之后这两分钟会变成什么样",
+        "payoff": "他在站台重新扣好右耳罩，按自己的步速穿过人流走进晨光；同副耳机与同一动作回扣开场",
+        "proof_shot_ids": [
+          "s01",
+          "s02",
+          "s05",
+          "s06",
+          "s07"
+        ],
+        "established_by_frame": 60
+      },
+      "constraints": [
+        "1920×1080、60fps、40秒",
+        "真人段保真实摄影质感，源fps如实登记后重采样到60fps",
+        "代码主画面原生60fps",
+        "人物句用视频原生声音，独立旁白用豆包语音2.0",
+        "不编降噪、续航、价格、认证参数",
+        "前五秒出现主体与第一次戴上反馈",
+        "有用途、看得清的叠层（片尾准确中文标题）",
+        "无音乐；保留现场声"
+      ],
+      "facts": [
+        {
+          "fact_id": "f_use",
+          "text": "头戴耳机用于通勤听音、让自己安静下来",
+          "basis_kind": "category_common",
+          "source_ref": "品类常见使用情境；不指具体SKU性能"
+        },
+        {
+          "fact_id": "f_story",
+          "text": "林舟、女士、乘客与搬箱情节为原创虚构",
+          "basis_kind": "fictional",
+          "source_ref": "剧本写作注释"
+        }
+      ]
+    },
+    "subjects": [
+      {
+        "subject_id": "linzhou",
+        "kind": "character",
+        "description": "原创中国男性林舟，29岁，短黑发略乱、额前碎发，浅胡茬，窄长脸；炭灰色羊毛长大衣、深灰罗纹针织衫、深色长裤；身高约178，肩背挺直",
+        "basis_kind": "fictional",
+        "identity_constraints": [
+          "同一张脸、发型、胡茬与炭灰大衣跨五个真人段固定",
+          "同一副深蓝双铜环头戴耳机全程不换"
+        ]
+      },
+      {
+        "subject_id": "headphone",
+        "kind": "product",
+        "description": "原创头戴式耳机：哑光深海军蓝椭圆耳罩，每只耳罩外两道拉丝铜色细环，深灰针织布头梁，黑色细纹皮革耳垫，深灰金属滑轨与短叉臂；无品牌标识",
+        "basis_kind": "fictional",
+        "identity_constraints": [
+          "深蓝哑光、双铜环、针织头梁与短叉臂结构固定",
+          "不新增降噪、折叠、按键或灯效结构"
+        ]
+      },
+      {
+        "subject_id": "woman",
+        "kind": "character",
+        "description": "原创五十岁上下女性乘客，齐耳卷发，锈红大衣，深色围巾，右手拖一只深蓝硬壳行李箱",
+        "basis_kind": "fictional",
+        "identity_constraints": [
+          "仅在s04出现，服装与箱子在同一段内一致"
+        ]
+      },
+      {
+        "subject_id": "crowd",
+        "kind": "character",
+        "description": "早高峰车厢与站台的背景乘客约十人，深色冬装，背对或侧对镜头，无清晰正脸、无文字标识",
+        "basis_kind": "fictional",
+        "identity_constraints": [
+          "只作拥挤度与运动背景，不与主角发生对白"
+        ]
+      },
+      {
+        "subject_id": "code_field",
+        "kind": "graphic",
+        "description": "深蓝底二维空间图形：铜色头梁线、两只深蓝耳罩与双铜环、外圈暖白光环、四周快速掠过的通勤人流线条",
+        "basis_kind": "fictional",
+        "identity_constraints": [
+          "耳机轮廓与配色必须与headphone一致",
+          "光环只表达个人空间，不表达噪声被消除"
+        ]
+      }
+    ],
+    "visual_design": {
+      "color_space": "sRGB",
+      "looks": [
+        {
+          "look_id": "look_train",
+          "name": "早高峰车厢冷光与铜色",
+          "palette": [
+            {
+              "name": "深海军蓝",
+              "hex": "#1B2430",
+              "role": "车厢阴影、耳机主体与代码底",
+              "weight": 0.42
+            },
+            {
+              "name": "冷灰白",
+              "hex": "#C9CFD2",
+              "role": "车壁、立杆与灯带明部",
+              "weight": 0.22
+            },
+            {
+              "name": "暖白",
+              "hex": "#F2EDE4",
+              "role": "窗光、肤色高光与片尾标题",
+              "weight": 0.16
+            },
+            {
+              "name": "铜色",
+              "hex": "#B87333",
+              "role": "耳罩铜环与暖反射",
+              "weight": 0.12
+            },
+            {
+              "name": "锈红",
+              "hex": "#8C3B2E",
+              "role": "女士大衣点缀",
+              "weight": 0.08
+            }
+          ],
+          "lighting": "车顶暖白灯带为主光，深色车窗的冷反光作侧光与轮廓；车厢内没有硬质聚光，隧道灯短促掠过",
+          "contrast": "中低反差；深蓝耳罩靠双铜环与窗光从人群里分离，暗部保留衣料细节",
+          "skin_treatment": "自然肤色与真实毛孔、胡茬；冷光下不压成灰绿，暖处不过饱和，不做磨皮",
+          "palette_asset_id": null,
+          "consumer_job_ids": []
+        },
+        {
+          "look_id": "look_platform",
+          "name": "站台晨光",
+          "palette": [
+            {
+              "name": "晨光米白",
+              "hex": "#EFE6D6",
+              "role": "楼梯口晨光与站台亮部",
+              "weight": 0.4
+            },
+            {
+              "name": "瓷砖灰",
+              "hex": "#A8A49C",
+              "role": "柱面、地面与中间调",
+              "weight": 0.24
+            },
+            {
+              "name": "深海军蓝",
+              "hex": "#1B2430",
+              "role": "耳机主体与暗部",
+              "weight": 0.18
+            },
+            {
+              "name": "铜色",
+              "hex": "#C08050",
+              "role": "铜环高光与暖边",
+              "weight": 0.12
+            },
+            {
+              "name": "站台黄",
+              "hex": "#D9A62E",
+              "role": "安全线点缀",
+              "weight": 0.06
+            }
+          ],
+          "lighting": "楼梯口斜射的真实晨光为主动力，站台冷白灯补暗部；人物与耳罩有方向明确的亮边",
+          "contrast": "中反差；晨光高光不过曝，暗部保留大衣纹理，铜环出现一条窄高光",
+          "skin_treatment": "晨光下肤色偏暖但保持真实起伏与细纹，不磨皮、不加塑料高光",
+          "palette_asset_id": null,
+          "consumer_job_ids": []
+        }
+      ]
+    },
+    "overlay_design": [
+      {
+        "decision_id": "od_none_main",
+        "frames": {
+          "start": 0,
+          "end": 2100
+        },
+        "decision": "none",
+        "reason": "戴耳机、主观空间图形、搬箱与站台归位都由底片或代码主画面独立完成，屏幕层会与人物动作争夺注意",
+        "layer_ids": []
+      },
+      {
+        "decision_id": "od_title",
+        "frames": {
+          "start": 2100,
+          "end": 2400
+        },
+        "decision": "layers",
+        "reason": "片尾需要准确、可读的中文标题，说明这一段路属于谁；标题在左上安全区，不遮人脸与字幕",
+        "layer_ids": [
+          "title"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "asset_id": "char_ref",
+        "kind": "image",
+        "source": "existing",
+        "path": "/workspace/anything2video/tasks/headphone-commute/references/character-linzhou.png",
+        "planned_path": null,
+        "producer_job_id": null,
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "prod_ref",
+        "kind": "image",
+        "source": "existing",
+        "path": "/workspace/anything2video/tasks/headphone-commute/references/headphone-product.png",
+        "planned_path": null,
+        "producer_job_id": null,
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "car_ref",
+        "kind": "image",
+        "source": "existing",
+        "path": "/workspace/anything2video/tasks/headphone-commute/references/metro-carriage.png",
+        "planned_path": null,
+        "producer_job_id": null,
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "plat_ref",
+        "kind": "image",
+        "source": "existing",
+        "path": "/workspace/anything2video/tasks/headphone-commute/references/metro-platform.png",
+        "planned_path": null,
+        "producer_job_id": null,
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "car_clip",
+        "kind": "video",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/clips/carriage.mp4",
+        "producer_job_id": "video_carriage",
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "code_clip",
+        "kind": "video",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/clips/code-space.mp4",
+        "producer_job_id": "code_space",
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "door_clip",
+        "kind": "video",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/clips/door.mp4",
+        "producer_job_id": "video_door",
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "plat_clip",
+        "kind": "video",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/clips/platform.mp4",
+        "producer_job_id": "video_platform",
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "macro_clip",
+        "kind": "video",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/clips/macro.mp4",
+        "producer_job_id": "video_macro",
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "walk_clip",
+        "kind": "video",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/clips/walk.mp4",
+        "producer_job_id": "video_walk",
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "voice",
+        "kind": "audio",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/narration/voice/voice.wav",
+        "producer_job_id": "voice",
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "title_alpha",
+        "kind": "alpha_sequence",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/layers/title",
+        "producer_job_id": "title",
+        "known_duration_s": null
+      },
+      {
+        "asset_id": "final",
+        "kind": "video",
+        "source": "planned",
+        "path": null,
+        "planned_path": "/workspace/anything2video/tasks/headphone-commute/final.mp4",
+        "producer_job_id": "compose",
+        "known_duration_s": null
+      }
+    ],
+    "shots": [
+      {
+        "shot_id": "s01",
+        "look_id": "look_train",
+        "frames": {
+          "start": 0,
+          "end": 300
+        },
+        "viewer_takeaway": "他已经在拥挤里完成戴上，身体从被人群推着晃变成自己站定",
+        "visual": {
+          "scene": "早高峰地铁车厢中部，车门刚合上，人群密度高，立杆与吊环在画面上部",
+          "subject_ids": [
+            "linzhou",
+            "headphone",
+            "crowd"
+          ],
+          "action": "他右手扶立杆，左手把颈上的耳机提到右耳扣上，换手扣左耳并沿头梁按实；画外电话声响起时摸出手机点一下塞回口袋，视线落到车窗；隧道灯掠过铜环",
+          "state_in": "耳机挂在颈上，右手扶杆，肩被包带压歪，人群贴着他",
+          "state_out": "双耳罩戴好，手机在口袋，脚站定，视线在车窗，肩与牙关松开"
+        },
+        "camera": {
+          "size": "中近景，胸上到腰",
+          "view": "左前方略低机位，越过两名背对乘客的肩看他的侧脸与手",
+          "movement": "前2.5秒短推近耳部与手，戴上后停住；人群轻微晃动，机位稳定",
+          "light": "车顶暖白灯带为主，车窗冷反光勾右脸与铜环",
+          "color": "深蓝、冷灰白为主，铜色与锈红点缀"
+        },
+        "primary_job_id": "video_carriage",
+        "line_ids": [
+          "l1",
+          "l4"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_use",
+          "f_story"
+        ]
+      },
+      {
+        "shot_id": "s02",
+        "look_id": "look_train",
+        "frames": {
+          "start": 300,
+          "end": 600
+        },
+        "viewer_takeaway": "戴上之后他没有跟着车厢的喧闹走，这一小段注意力归他自己",
+        "visual": {
+          "scene": "同一车厢，同一位置，车窗占据画面右侧",
+          "subject_ids": [
+            "linzhou",
+            "headphone",
+            "crowd"
+          ],
+          "action": "他站定，手指沿头梁再压一下；车晃，人群晃，他不动；眼神从玻璃上的倒影移到窗外灯线；嘴角松一点，呼出一口气",
+          "state_in": "双耳罩已戴好，手机在口袋，视线落在车窗",
+          "state_out": "肩完全落下，呼吸放慢，窗外灯线拉长，为下一段主观图形留接点"
+        },
+        "camera": {
+          "size": "近景，头肩",
+          "view": "右侧四分之三，车窗倒影与侧脸同框",
+          "movement": "固定，轻微手持呼吸；最后1秒随灯线微微前移",
+          "light": "暖白灯带与冷窗反光交替掠过脸和耳罩",
+          "color": "深蓝与冷灰白为主，铜色窄高光"
+        },
+        "primary_job_id": "video_carriage",
+        "line_ids": [
+          "l4"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_use",
+          "f_story"
+        ]
+      },
+      {
+        "shot_id": "s03",
+        "look_id": "look_train",
+        "frames": {
+          "start": 600,
+          "end": 960
+        },
+        "viewer_takeaway": "拥挤被推到他身体之外，只有耳机和一圈静止的空间留在中央",
+        "visual": {
+          "scene": "深海军蓝二维空间，四周是快速掠过的通勤人流线条，中央是耳机与一圈暖白光环",
+          "subject_ids": [
+            "headphone",
+            "code_field",
+            "crowd"
+          ],
+          "action": "铜色头梁线自上而下起形，两只深蓝耳罩滑出落位，双铜环亮起；暖白光环扫成整圈，圈内静止，窗光在耳罩表面扫过一次；最后光环扩张成满幅暖白",
+          "state_in": "深蓝底上人流线条快速穿过，中央空白",
+          "state_out": "耳机在中央完整可辨，光环胀满画面成暖白，接站台晨光"
+        },
+        "camera": {
+          "size": "全幅二维产品图形",
+          "view": "正面略俯的展示构图，耳机居中偏上",
+          "movement": "固定画布，整体缓慢推近1.06倍；运动来自对象与光环",
+          "light": "二维受控：暖白光环与铜色窄高光，无真人肤色",
+          "color": "深蓝#1B2430、铜#B87333、暖白#F2EDE4、冷灰白#C9CFD2"
+        },
+        "primary_job_id": "code_space",
+        "line_ids": [
+          "l2"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_use",
+          "f_story"
+        ]
+      },
+      {
+        "shot_id": "s04",
+        "look_id": "look_train",
+        "frames": {
+          "start": 960,
+          "end": 1500
+        },
+        "viewer_takeaway": "他随时能从自己的空间里腾出一步，把别人的麻烦接过来",
+        "visual": {
+          "scene": "车厢门口，门已打开，站台冷白灯与晨光从门缝涌入",
+          "subject_ids": [
+            "linzhou",
+            "headphone",
+            "woman",
+            "crowd"
+          ],
+          "action": "车门开，人流涌出；女士的深蓝行李箱轮子卡在门槛，她后仰；林舟右手摘下右耳罩托在掌心，上前一步左手抓箱提手，把箱子抬过缝隙放到站台；轮子落稳；他点头，跨出车门",
+          "state_in": "双耳罩戴好，他站在门内侧；门外人群与女士的箱子堵在门槛",
+          "state_out": "右耳罩挂在颈侧，箱子在站台立稳，他站在站台，女士扶着箱杆"
+        },
+        "camera": {
+          "size": "中景转中近景",
+          "view": "从车厢内侧朝门口，门框在画面右侧，站台在门外",
+          "movement": "随他上前一步短推，箱子落地时停；不做环绕",
+          "light": "车门开启后站台冷白灯成为主光，车厢暖灯作背光",
+          "color": "深蓝、冷灰白与锈红；铜环在背光里发亮"
+        },
+        "primary_job_id": "video_door",
+        "line_ids": [
+          "l5",
+          "l6"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_story"
+        ]
+      },
+      {
+        "shot_id": "s05",
+        "look_id": "look_platform",
+        "frames": {
+          "start": 1500,
+          "end": 1800
+        },
+        "viewer_takeaway": "空间回来了，他把耳罩扣回去，也把步速收回自己手里",
+        "visual": {
+          "scene": "站台中部，身后是散开的人流，行李箱在背景滚远，左侧有柱子",
+          "subject_ids": [
+            "linzhou",
+            "headphone",
+            "woman",
+            "crowd"
+          ],
+          "action": "他站定，右手把耳罩扣回右耳，拇指沿耳垫压一圈，头梁归位；眨眼、呼气；迈开步子向左前方走，穿过人流",
+          "state_in": "右耳罩在颈侧，箱子已交给女士，站台上人还多",
+          "state_out": "双耳罩归位，他按自己的步速走进站台人流"
+        },
+        "camera": {
+          "size": "中近景",
+          "view": "右侧四分之三，站台柱与远处楼梯口晨光在背景",
+          "movement": "前半段固定，迈步后轻微后退跟移",
+          "light": "楼梯口晨光为主动力，耳罩右缘出现亮边",
+          "color": "晨光米白与瓷砖灰为主，深蓝耳机与铜环形成主体"
+        },
+        "primary_job_id": "video_platform",
+        "line_ids": [],
+        "text_ids": [],
+        "fact_ids": [
+          "f_use",
+          "f_story"
+        ]
+      },
+      {
+        "shot_id": "s06",
+        "look_id": "look_platform",
+        "frames": {
+          "start": 1800,
+          "end": 2040
+        },
+        "viewer_takeaway": "近看能确认耳垫压合、铜环高光与针织头梁的真实材质",
+        "visual": {
+          "scene": "站台晨光下的产品微距，背景是虚化的人流与柱面",
+          "subject_ids": [
+            "linzhou",
+            "headphone"
+          ],
+          "action": "拇指压紧耳垫，黑色皮革出现短促压缩；一道窄晨光滑过铜环；焦点从铜环移到针织头梁与几根头发；手指松开；他眼睛半闭后睁开",
+          "state_in": "耳罩已归位，拇指贴在耳垫边缘",
+          "state_out": "耳垫贴合，手指离开，眼神清醒，耳边有晨光边缘"
+        },
+        "camera": {
+          "size": "微距特写",
+          "view": "右后侧贴近耳部，耳罩占画面三分之二",
+          "movement": "极短横移加一次轻微焦点转移",
+          "light": "楼梯口晨光的窄条高光，冷白灯补暗部",
+          "color": "深蓝哑光与铜色为主，针织深灰与肤色过渡"
+        },
+        "primary_job_id": "video_macro",
+        "line_ids": [],
+        "text_ids": [],
+        "fact_ids": [
+          "f_use"
+        ]
+      },
+      {
+        "shot_id": "s07",
+        "look_id": "look_platform",
+        "frames": {
+          "start": 2040,
+          "end": 2400
+        },
+        "viewer_takeaway": "他带着自己的节奏走完这一段路，标题把这份空间交给观众",
+        "visual": {
+          "scene": "站台通向楼梯口的长通道，晨光从尽头斜射，散开的人流仍在",
+          "subject_ids": [
+            "linzhou",
+            "headphone",
+            "crowd"
+          ],
+          "action": "他双手插兜走着，速度比周围慢半拍；前景乘客快速掠过；经过柱子时一道光扫过脸和铜环；他走向楼梯口的亮处，仍在迈步",
+          "state_in": "双耳罩戴好，他站在通道起点",
+          "state_out": "他走进晨光，仍在行进；片尾标题在左上安全区出现"
+        },
+        "camera": {
+          "size": "全景转中景",
+          "view": "侧后方跟拍，楼梯口在画面深处",
+          "movement": "平稳后退跟移，不环绕；前景遮挡制造人流速度",
+          "light": "尽头晨光逆光，站台灯补脸；铜环有窄亮边",
+          "color": "晨光米白、瓷砖灰、深蓝与铜色"
+        },
+        "primary_job_id": "video_walk",
+        "line_ids": [
+          "l3"
+        ],
+        "text_ids": [
+          "title"
+        ],
+        "fact_ids": [
+          "f_story"
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "job_id": "video_carriage",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "真人拥挤表演、戴耳机的双手动作与原生画外电话声需要连续生成",
+        "unit_reason": "同车厢、同人物、同服装连续两镜，一次10秒请求覆盖戴上与第一段反应",
+        "inputs": [
+          "char_ref",
+          "prod_ref",
+          "car_ref"
+        ],
+        "outputs": [
+          "car_clip"
+        ],
+        "depends_on": [],
+        "timeline_frames": {
+          "start": 0,
+          "end": 600
+        },
+        "segments": [
+          {
+            "shot_id": "s01"
+          },
+          {
+            "shot_id": "s02"
+          }
+        ],
+        "request_duration_s": 10,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": "/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json",
+          "scope": "当前 GenVideo 定义：ratio 16:9、duration 10 合法，ref_images 最多30；源分辨率与fps待实测"
+        },
+        "references": [
+          {
+            "requirement_id": "r_identity",
+            "asset_id": "char_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_product",
+            "asset_id": "prod_ref",
+            "role": "product",
+            "required": true
+          },
+          {
+            "requirement_id": "r_carriage_space",
+            "asset_id": "car_ref",
+            "role": "scene_space",
+            "required": true
+          }
+        ],
+        "spec": {
+          "look_id": "look_train",
+          "aspect": "16:9 横屏，1920×1080意图；接口只收ratio",
+          "ref_order": [
+            "char_ref：图1 人物脸型与大衣",
+            "prod_ref：图2 耳机外形与双铜环",
+            "car_ref：图3 车厢结构与门位"
+          ],
+          "style": "真实摄影，早高峰车厢，皮肤与衣料自然，浅景深不遮手部接触",
+          "audio": "保现场声与原生画外女声；不配音乐、不加旁白",
+          "protected": [
+            "同一副耳机与双铜环",
+            "同人物发型与炭灰大衣",
+            "戴上顺序右耳后左耳",
+            "画外声音来自画面外，不对口型"
+          ],
+          "tempo": {
+            "intent": "从已经抬到耳边开始，2.4秒内完成戴上并给出姿态反馈；不慢慢走近、不空等",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "他被挤在门边，右手扶杆，左手把颈上的耳机提到右耳",
+                "feedback": "观众首幅就看到产品与拥挤处境"
+              },
+              {
+                "at_s": 0.8,
+                "action": "扣上右耳罩，换手扣上左耳，头梁压过头发",
+                "feedback": "耳垫压实，出现短促摩擦声"
+              },
+              {
+                "at_s": 2.4,
+                "action": "两根手指沿头梁按实，肩落下，牙关松开",
+                "feedback": "身体不再被挤得缩着"
+              },
+              {
+                "at_s": 4.0,
+                "action": "画外电话声响起，他摸出手机点一下塞回口袋，视线落到车窗",
+                "feedback": "他没有回头，隧道灯掠过铜环"
+              },
+              {
+                "at_s": 6.4,
+                "action": "车晃，人群晃，他站定",
+                "feedback": "人群在动，他的脚不动"
+              },
+              {
+                "at_s": 8.4,
+                "action": "他看向车窗，隧道灯连成亮线",
+                "feedback": "为下一段空间图形留出接点"
+              }
+            ]
+          },
+          "dialogue": [
+            {
+              "line_id": "l4",
+              "speaker": "女士（画外）",
+              "text": "你先别签，等我到公司。",
+              "local_window_s": [
+                6.2,
+                8.6
+              ],
+              "delivery": "手机外放，隔两三个人，音量偏大、语气急，不对镜头"
+            }
+          ],
+          "prompt_core": "原创中国男性林舟（图1）在早高峰地铁车厢（图3）里，戴深蓝双铜环头戴耳机（图2）。开场已被挤在门边，右手抓立杆，左手把耳机从颈上提到右耳，0.8秒扣上右耳罩，换手扣左耳，头梁压过头发；2.4秒两根手指沿头梁按实，肩落下，牙关松开。4秒画外响起很响的手机外放女声，他不回头，摸出手机点一下塞回大衣口袋，视线落到车窗；车晃人群晃，他站定。8.4秒他看向车窗，隧道灯连成一条亮线。中近景左前略低机位，越过两名背对乘客的肩看侧脸与手，前2.5秒短推近耳部后停住；暖白灯带为主光，冷窗反光勾右脸与铜环；真实皮肤、胡茬与羊毛质感；保留现场声，原生画外女声，不加音乐和旁白。"
+        }
+      },
+      {
+        "job_id": "code_space",
+        "kind": "primary",
+        "method": "code_render",
+        "implementation": "browser_canvas",
+        "reason": "主观“空间”关系需要准确的二维构图、环形光与原生60fps运动，视频生成无法保证几何与帧率",
+        "unit_reason": "6秒360帧的独立图形段，整段进入成片",
+        "inputs": [],
+        "outputs": [
+          "code_clip"
+        ],
+        "depends_on": [],
+        "timeline_frames": {
+          "start": 600,
+          "end": 960
+        },
+        "segments": [
+          {
+            "shot_id": "s03"
+          }
+        ],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "MA 自带 capture_canvas.py 与 Chromium；实际帧数、fps与解码待本次捕获回执"
+        },
+        "references": [],
+        "spec": {
+          "canvas_px": [
+            1920,
+            1080
+          ],
+          "local_frames": 360,
+          "fps": "60/1",
+          "background": "#10171F",
+          "look_id": "look_train",
+          "objects": [
+            {
+              "id": "headband",
+              "shape": "铜色弧线头梁，半径330px，圆心(960,470)，线宽18px",
+              "color": "#B87333"
+            },
+            {
+              "id": "cup_left",
+              "center_px": [
+                712,
+                618
+              ],
+              "size_px": [
+                250,
+                340
+              ],
+              "rotation_deg": -12,
+              "color": "#1B2430"
+            },
+            {
+              "id": "cup_right",
+              "center_px": [
+                1208,
+                618
+              ],
+              "size_px": [
+                250,
+                340
+              ],
+              "rotation_deg": 12,
+              "color": "#1B2430"
+            },
+            {
+              "id": "ring_left",
+              "shape": "耳罩外两道铜环，环宽6px与3px，间距14px",
+              "color": "#B87333"
+            },
+            {
+              "id": "ring_right",
+              "shape": "耳罩外两道铜环，环宽6px与3px，间距14px",
+              "color": "#B87333"
+            },
+            {
+              "id": "quiet_ring",
+              "shape": "暖白圆环，圆心(960,560)，半径470px，线宽3px",
+              "color": "#F2EDE4"
+            },
+            {
+              "id": "crowd_lines",
+              "shape": "48条自边缘向中心的快速短线条，带模糊",
+              "color": "#C9CFD2"
+            }
+          ],
+          "motion": [
+            {
+              "local_frames": [
+                0,
+                48
+              ],
+              "event": "人流线条从四周高速掠过，中央留空"
+            },
+            {
+              "local_frames": [
+                48,
+                120
+              ],
+              "event": "铜色头梁自左向右画出，两只耳罩从梁端滑出落位"
+            },
+            {
+              "local_frames": [
+                120,
+                150
+              ],
+              "event": "双铜环依次点亮，耳垫阴影加深"
+            },
+            {
+              "local_frames": [
+                150,
+                270
+              ],
+              "event": "暖白光环扫成整圈，圈内线条停止，整体推近到1.06倍"
+            },
+            {
+              "local_frames": [
+                200,
+                240
+              ],
+              "event": "一道窄高光扫过右耳罩表面"
+            },
+            {
+              "local_frames": [
+                270,
+                330
+              ],
+              "event": "光环缓慢呼吸，圈内浮尘轻移，产品保持静止"
+            },
+            {
+              "local_frames": [
+                330,
+                360
+              ],
+              "event": "光环扩张到1400px并提亮成满幅暖白，耳机淡到0.35，接站台晨光"
+            }
+          ],
+          "text": "无文字；准确中文标题另由title层制作",
+          "audio": "无原生声音，旁白由TTS负责",
+          "purpose": "真正的代码主画面，360帧原生60fps整段进入final，承担主观空间与产品识别",
+          "comparison": "耳机轮廓、双铜环与配色对齐prod_ref与look_train，不使用产品照片贴图"
+        }
+      },
+      {
+        "job_id": "video_door",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "门口让路、摘耳罩、抬箱的连续因果与两句原生对白需要一次真人表演",
+        "unit_reason": "车厢门口一个连续空间与动作，9秒内完成卡箱、接过、落地与道谢",
+        "inputs": [
+          "char_ref",
+          "prod_ref",
+          "car_ref"
+        ],
+        "outputs": [
+          "door_clip"
+        ],
+        "depends_on": [],
+        "timeline_frames": {
+          "start": 960,
+          "end": 1500
+        },
+        "segments": [
+          {
+            "shot_id": "s04"
+          }
+        ],
+        "request_duration_s": 9,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": "/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json",
+          "scope": "当前 GenVideo 定义：ratio 16:9、duration 9 合法"
+        },
+        "references": [
+          {
+            "requirement_id": "r_identity",
+            "asset_id": "char_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_product",
+            "asset_id": "prod_ref",
+            "role": "product",
+            "required": true
+          },
+          {
+            "requirement_id": "r_carriage_space",
+            "asset_id": "car_ref",
+            "role": "scene_space",
+            "required": true
+          }
+        ],
+        "spec": {
+          "look_id": "look_train",
+          "aspect": "16:9",
+          "ref_order": [
+            "char_ref：图1 人物",
+            "prod_ref：图2 耳机",
+            "car_ref：图3 车厢与门位"
+          ],
+          "style": "真实摄影，门口逆光，人群自然，手部接触可读",
+          "audio": "保现场声与原生对白；无音乐",
+          "protected": [
+            "右手摘右耳罩、左耳罩仍戴",
+            "箱子轮子卡在门槛后再抬过缝隙",
+            "女士为五十岁上下锈红大衣，不与画外电话女声混为同一人"
+          ],
+          "tempo": {
+            "intent": "开门即冲突，1.9秒内接手并说“我来”，4.3秒箱子落地，5.2秒道谢，6.6秒跨出车门",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "车门打开，人流向外涌",
+                "feedback": "站台冷光涌入，空间突然变亮"
+              },
+              {
+                "at_s": 1.5,
+                "action": "锈红大衣女士的深蓝行李箱轮子卡在门槛，她后仰",
+                "feedback": "箱子一顿，轮子空转"
+              },
+              {
+                "at_s": 1.9,
+                "action": "林舟右手摘下右耳罩托在掌心，上前一步，左手抓住提手",
+                "feedback": "一句“我来。”"
+              },
+              {
+                "at_s": 3.0,
+                "action": "他把箱子抬过缝隙",
+                "feedback": "箱体离开地面，轮子离地"
+              },
+              {
+                "at_s": 4.3,
+                "action": "箱子落到站台，轮子落稳",
+                "feedback": "一声落地与轮子轻响"
+              },
+              {
+                "at_s": 5.2,
+                "action": "女士扶住箱杆，缓过气",
+                "feedback": "一句“谢谢。”"
+              },
+              {
+                "at_s": 6.6,
+                "action": "他点头，跨出车门",
+                "feedback": "站台光落在他脸上"
+              }
+            ]
+          },
+          "dialogue": [
+            {
+              "line_id": "l5",
+              "speaker": "林舟",
+              "text": "我来。",
+              "local_window_s": [
+                1.9,
+                2.5
+              ],
+              "delivery": "短、稳，边伸手边说，不看镜头"
+            },
+            {
+              "line_id": "l6",
+              "speaker": "女士",
+              "text": "谢谢。",
+              "local_window_s": [
+                5.2,
+                5.9
+              ],
+              "delivery": "喘匀后真诚道谢，声音不大"
+            }
+          ],
+          "prompt_core": "同一原创男性林舟（图1）戴深蓝双铜环头戴耳机（图2），在早高峰车厢门口（图3）门开后让路。0秒车门打开，人流涌出；1.5秒一位五十岁上下、齐耳卷发、锈红大衣的女士拖着深蓝硬壳行李箱，轮子卡在门槛，她后仰。1.9秒林舟右手把右耳罩摘下托在掌心（左耳罩仍戴），上前一步，左手抓箱提手，说“我来。”；3秒把箱子抬过缝隙，4.3秒放到站台，轮子落稳。5.2秒女士扶住箱杆说“谢谢。”；6.6秒他点头跨出车门。从车厢内侧朝门口拍，门框在右，站台在门外，随他上前短推，箱子落地时停；开门后站台冷白灯为主光，车厢暖灯作背光；真实皮肤与衣料，保留现场声和两句原生对白，无音乐。"
+        }
+      },
+      {
+        "job_id": "video_platform",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "站台归位耳罩与重新起步是故事落点，需要真人的手部与呼吸细节",
+        "unit_reason": "站台同一位置5秒，完成归位与起步，不拆镜",
+        "inputs": [
+          "char_ref",
+          "prod_ref",
+          "plat_ref"
+        ],
+        "outputs": [
+          "plat_clip"
+        ],
+        "depends_on": [],
+        "timeline_frames": {
+          "start": 1500,
+          "end": 1800
+        },
+        "segments": [
+          {
+            "shot_id": "s05"
+          }
+        ],
+        "request_duration_s": 5,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": "/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json",
+          "scope": "当前 GenVideo 定义：ratio 16:9、duration 5 合法"
+        },
+        "references": [
+          {
+            "requirement_id": "r_identity",
+            "asset_id": "char_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_product",
+            "asset_id": "prod_ref",
+            "role": "product",
+            "required": true
+          },
+          {
+            "requirement_id": "r_platform_space",
+            "asset_id": "plat_ref",
+            "role": "scene_space",
+            "required": true
+          }
+        ],
+        "spec": {
+          "look_id": "look_platform",
+          "aspect": "16:9",
+          "ref_order": [
+            "char_ref：图1 人物",
+            "prod_ref：图2 耳机",
+            "plat_ref：图3 站台与楼梯口光向"
+          ],
+          "style": "真实摄影，晨光侧逆光，皮肤和针织纹理可读",
+          "audio": "保站台环境声与耳垫压实声；无对白、无音乐",
+          "protected": [
+            "右耳罩从颈侧回到右耳的动作方向",
+            "双铜环与针织头梁不变形",
+            "行李箱只在背景滚远，不再交到主角手里"
+          ],
+          "tempo": {
+            "intent": "归位在2.4秒内完成，2.6秒起步，5秒时仍在走",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "站台上人还没散，深蓝行李箱在背景被滚远",
+                "feedback": "女士已接走箱子，主角空出手"
+              },
+              {
+                "at_s": 0.6,
+                "action": "右手把耳罩扣回右耳",
+                "feedback": "耳垫压合的短声"
+              },
+              {
+                "at_s": 1.4,
+                "action": "拇指沿耳垫压一圈，头梁归位",
+                "feedback": "铜环边缘亮起一条细光"
+              },
+              {
+                "at_s": 2.2,
+                "action": "他眨眼、呼气",
+                "feedback": "肩与下颌放松"
+              },
+              {
+                "at_s": 2.6,
+                "action": "迈步向左前方走进人流",
+                "feedback": "步速比周围慢半拍"
+              },
+              {
+                "at_s": 4.2,
+                "action": "穿过两名乘客之间，继续走",
+                "feedback": "人群让出缝隙"
+              }
+            ]
+          },
+          "prompt_core": "同一林舟（图1）戴深蓝双铜环头戴耳机（图2），站在早晨地铁站台（图3），身后人流还没散，深蓝行李箱被女士在背景滚远。0.6秒右手把右耳罩扣回右耳（左耳罩已在耳上），1.4秒拇指沿耳垫压一圈，头梁归位，铜环亮起一条细光；2.2秒眨眼呼气，2.6秒迈步向左前方穿过人流，步速比周围慢半拍。中近景右侧四分之三，楼梯口晨光为主动力，耳罩右缘有亮边；真实皮肤、胡茬与针织纹理；保留站台环境声，无对白无音乐。"
+        }
+      },
+      {
+        "job_id": "video_macro",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "产品近景的材质、压合与铜环反光必须真实可读，用户明确要求近景精美",
+        "unit_reason": "4秒微距，只观察耳垫、铜环与针织头梁，不掺新事件",
+        "inputs": [
+          "char_ref",
+          "prod_ref",
+          "plat_ref"
+        ],
+        "outputs": [
+          "macro_clip"
+        ],
+        "depends_on": [],
+        "timeline_frames": {
+          "start": 1800,
+          "end": 2040
+        },
+        "segments": [
+          {
+            "shot_id": "s06"
+          }
+        ],
+        "request_duration_s": 4,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": "/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json",
+          "scope": "当前 GenVideo 定义：ratio 16:9、duration 4 合法"
+        },
+        "references": [
+          {
+            "requirement_id": "r_identity",
+            "asset_id": "char_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_product",
+            "asset_id": "prod_ref",
+            "role": "product",
+            "required": true
+          },
+          {
+            "requirement_id": "r_platform_space",
+            "asset_id": "plat_ref",
+            "role": "scene_space",
+            "required": true
+          }
+        ],
+        "spec": {
+          "look_id": "look_platform",
+          "aspect": "16:9",
+          "ref_order": [
+            "char_ref：图1 人物耳部与发际",
+            "prod_ref：图2 耳罩与铜环细节",
+            "plat_ref：图3 站台晨光方向"
+          ],
+          "style": "真实微距摄影，浅景深但耳垫与铜环清楚，皮肤细纹与针织纹理保留",
+          "audio": "保耳垫压合与呼吸的近距离现场声；无对白无音乐",
+          "protected": [
+            "双铜环数量与间距",
+            "黑色皮革耳垫的细纹",
+            "针织头梁的织纹方向"
+          ],
+          "tempo": {
+            "intent": "4秒内三个可辨变化：压合、光扫、焦点转移，不做无目的慢移",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "拇指压紧耳垫边缘，皮革短促压缩",
+                "feedback": "压合声，耳罩贴住耳廓"
+              },
+              {
+                "at_s": 0.9,
+                "action": "一道窄晨光滑过铜环",
+                "feedback": "铜色高光沿环移动"
+              },
+              {
+                "at_s": 1.8,
+                "action": "焦点从铜环移到针织头梁与几根头发",
+                "feedback": "织纹与发丝清楚"
+              },
+              {
+                "at_s": 2.8,
+                "action": "手指松开，离开画面",
+                "feedback": "耳垫回弹一点"
+              },
+              {
+                "at_s": 3.2,
+                "action": "他眼睛半闭再睁开",
+                "feedback": "呼吸声，眼神清醒"
+              }
+            ]
+          },
+          "prompt_core": "原创男性林舟（图1）耳部的真实微距，深蓝双铜环头戴耳机（图2）已戴在右耳。0秒拇指压紧黑色皮革耳垫边缘，皮革短促压缩、耳罩贴住耳廓；0.9秒一道窄晨光滑过铜环；1.8秒焦点从铜环移到深灰针织头梁与几根头发；2.8秒手指松开离开画面，耳垫回弹一点；3.2秒画框边缘可见他的眼睛半闭后睁开。机位贴近右后侧，耳罩占画面三分之二，极短横移加一次轻微焦点转移；晨光窄高光，冷白灯补暗部；真实皮肤细纹、针织与皮革纹理，保留近距离压合声与呼吸，无对白无音乐。"
+        }
+      },
+      {
+        "job_id": "video_walk",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "结尾需要人物走进晨光、人流从前景掠过，保留真人质感与真实步速",
+        "unit_reason": "站台长通道6秒跟拍，接片尾标题",
+        "inputs": [
+          "char_ref",
+          "prod_ref",
+          "plat_ref"
+        ],
+        "outputs": [
+          "walk_clip"
+        ],
+        "depends_on": [],
+        "timeline_frames": {
+          "start": 2040,
+          "end": 2400
+        },
+        "segments": [
+          {
+            "shot_id": "s07"
+          }
+        ],
+        "request_duration_s": 6,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": "/workspace/anything2video/tasks/headphone-commute/source/requests/tool-schemas/GenVideo.definition.json",
+          "scope": "当前 GenVideo 定义：ratio 16:9、duration 6 合法"
+        },
+        "references": [
+          {
+            "requirement_id": "r_identity",
+            "asset_id": "char_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_product",
+            "asset_id": "prod_ref",
+            "role": "product",
+            "required": true
+          },
+          {
+            "requirement_id": "r_platform_space",
+            "asset_id": "plat_ref",
+            "role": "scene_space",
+            "required": true
+          }
+        ],
+        "spec": {
+          "look_id": "look_platform",
+          "aspect": "16:9",
+          "ref_order": [
+            "char_ref：图1 人物",
+            "prod_ref：图2 耳机",
+            "plat_ref：图3 通道与楼梯口"
+          ],
+          "style": "真实摄影，晨光逆光，前景人流有运动模糊但不遮主角",
+          "audio": "保站台环境与脚步；无对白无音乐",
+          "protected": [
+            "主角始终在画面内且耳机可见",
+            "步速比周围慢半拍",
+            "标题区在左上，主角在中右"
+          ],
+          "tempo": {
+            "intent": "6秒持续行进，0.8秒起步，3秒光扫，4.6秒接近亮处，结尾仍在迈步",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "散开的人流走向楼梯口",
+                "feedback": "通道深处的晨光形成方向"
+              },
+              {
+                "at_s": 0.8,
+                "action": "他双手插兜，按自己的步速走",
+                "feedback": "比周围人慢半拍，肩不耸"
+              },
+              {
+                "at_s": 1.8,
+                "action": "两名乘客快速从前景掠过",
+                "feedback": "速度差清楚，主角不被遮住"
+              },
+              {
+                "at_s": 3.0,
+                "action": "经过柱子，一道光扫过脸与铜环",
+                "feedback": "铜环亮边一闪"
+              },
+              {
+                "at_s": 4.6,
+                "action": "他走向楼梯口的亮处",
+                "feedback": "轮廓被晨光包住"
+              },
+              {
+                "at_s": 5.5,
+                "action": "仍在迈步，背影进入光里",
+                "feedback": "动作没有停住，片尾标题进"
+              }
+            ]
+          },
+          "prompt_core": "同一林舟（图1）戴着深蓝双铜环头戴耳机（图2），在早晨地铁站台（图3）通向楼梯口的长通道里走。0秒散开的人流走向楼梯口，尽头有斜射晨光；0.8秒他双手插兜，按自己的步速走，比周围人慢半拍，肩不耸；1.8秒两名乘客快速从前景掠过，他被前景短暂遮住又露出；3.0秒经过柱子，一道光扫过脸与铜环；4.6秒他走向楼梯口亮处，5.5秒仍在迈步，背影进入光里，不停止。侧后方跟拍，平稳后退跟移，不环绕；尽头晨光逆光，站台灯补脸；真实皮肤与衣料，前景运动模糊；保留站台环境与脚步，无对白无音乐。画面左上留出标题安全区。"
+        }
+      },
+      {
+        "job_id": "voice",
+        "kind": "audio",
+        "method": "tts",
+        "implementation": "doubao_tts2_http",
+        "reason": "独立旁白需要真实中文声音与句级锚点，承担开头钩子、空间解释与片尾收束",
+        "unit_reason": "三句分布在不同镜头，各自独立合成单元，同一声线与基础语气",
+        "inputs": [],
+        "outputs": [
+          "voice"
+        ],
+        "depends_on": [],
+        "timeline_frames": {
+          "start": 0,
+          "end": 2400
+        },
+        "segments": [],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": "/mnt/skills/a2v-neural-narration/references/doubao-tts2.md",
+          "scope": "doubao_tts2_http、seed-tts-2.0、zh_female_xiaohe_uranus_bigtts；本次受理与声音待实测"
+        },
+        "references": [],
+        "spec": {
+          "line_ids": [
+            "l1",
+            "l2",
+            "l3"
+          ],
+          "mode": "sentence_units",
+          "voice": {
+            "voice_id": "zh_female_xiaohe_uranus_bigtts",
+            "source_ref": "[SIGNED_URL]",
+            "language": "zh-CN",
+            "relationship": "像同一节车厢里的同伴，贴近耳边说话",
+            "base_delivery": "自然口语，问题句轻、动作句紧、结尾放松落下；不播音、不喊卖"
+          },
+          "provider": {
+            "resource_id": "seed-tts-2.0",
+            "format": "pcm",
+            "sample_rate": 24000,
+            "speech_rate": 0
+          },
+          "units": [
+            {
+              "unit_id": "u1",
+              "line_ids": [
+                "l1"
+              ],
+              "target_frames": {
+                "start": 0,
+                "end": 300
+              },
+              "placement": "start",
+              "delivery": "人群拥挤处压低声线，先给处境再给邀请，“一点空间”轻落"
+            },
+            {
+              "unit_id": "u2",
+              "line_ids": [
+                "l2"
+              ],
+              "target_frames": {
+                "start": 600,
+                "end": 960
+              },
+              "placement": "start",
+              "delivery": "“外面的声音还在”平说，“节奏可以是你自己的”稍慢、收在“自己的”"
+            },
+            {
+              "unit_id": "u3",
+              "line_ids": [
+                "l3"
+              ],
+              "target_frames": {
+                "start": 2100,
+                "end": 2400
+              },
+              "placement": "start",
+              "delivery": "整句放低放慢，“留给自己”清楚落下，不拖长"
+            }
+          ],
+          "timing": "目标窗是预算，实际音长按解码样本测，超窗回报不截尾"
+        }
+      },
+      {
+        "job_id": "title",
+        "kind": "overlay",
+        "method": "code_render",
+        "implementation": "browser_canvas",
+        "reason": "片尾中文标题必须逐字准确、位置可控，不让视频模型生成字形",
+        "unit_reason": "300帧局部透明层，覆盖片尾跟拍段",
+        "inputs": [],
+        "outputs": [
+          "title_alpha"
+        ],
+        "depends_on": [],
+        "timeline_frames": {
+          "start": 2100,
+          "end": 2400
+        },
+        "segments": [
+          {
+            "shot_id": "s07"
+          }
+        ],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "MA capture_browser.py RGBA 序列与 Chromium 字体加载；实际清单与alpha待本次捕获"
+        },
+        "references": [],
+        "spec": {
+          "canvas_px": [
+            1920,
+            1080
+          ],
+          "local_frames": 300,
+          "fps": "60/1",
+          "background": "transparent",
+          "text_id": "title",
+          "content": "这一段路，先留给自己",
+          "font": {
+            "family": "Noto Sans CJK SC",
+            "weight": "Bold",
+            "file": "/workspace/anything2video/tasks/headphone-commute/source/projects/fonts/NotoSansCJKsc-Bold.otf"
+          },
+          "layout": {
+            "origin_px": [
+              150,
+              232
+            ],
+            "font_size_px": 88,
+            "letter_spacing_px": 6,
+            "color": "#F2EDE4",
+            "underline": {
+              "x0": 152,
+              "x1": 672,
+              "y": 318,
+              "color": "#B87333",
+              "width": 3
+            }
+          },
+          "scrim": "标题区域左上到中部加暖白到透明的柔和暗角，保证亮背景下可读",
+          "motion": [
+            {
+              "local_frames": [
+                0,
+                30
+              ],
+              "event": "整字组在0.5秒内淡入，同时上移12px归位"
+            },
+            {
+              "local_frames": [
+                18,
+                60
+              ],
+              "event": "铜色细线自左向右长出到520px"
+            },
+            {
+              "local_frames": [
+                60,
+                300
+              ],
+              "event": "标题保持，不闪烁；底片继续行进"
+            }
+          ],
+          "protected_regions": [
+            {
+              "rect_px": [
+                240,
+                900,
+                1680,
+                1070
+              ],
+              "frames": [
+                2100,
+                2400
+              ]
+            }
+          ],
+          "audio": "none"
+        }
+      },
+      {
+        "job_id": "compose",
+        "kind": "composite",
+        "method": "composition",
+        "implementation": "ffmpeg",
+        "reason": "真实片段、代码段、原生声音、TTS旁白、标题层与字幕按全局60fps时钟合成",
+        "unit_reason": "等全部实际媒体与映射后一次合成，不新增故事",
+        "inputs": [
+          "car_clip",
+          "code_clip",
+          "door_clip",
+          "plat_clip",
+          "macro_clip",
+          "walk_clip",
+          "voice",
+          "title_alpha"
+        ],
+        "outputs": [
+          "final"
+        ],
+        "depends_on": [
+          "video_carriage",
+          "code_space",
+          "video_door",
+          "video_platform",
+          "video_macro",
+          "video_walk",
+          "voice",
+          "title"
+        ],
+        "timeline_frames": {
+          "start": 0,
+          "end": 2400
+        },
+        "segments": [],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "MA FFmpeg、verify_final 与 encode_final 正常入口；实际音轨与帧数待验证"
+        },
+        "references": [],
+        "spec": {
+          "operation": "按assembly与真实回执把六段视觉统一到1920×1080/60fps并保留各自原生声音；贴title层；混入TTS旁白；烧录旁白与原生字幕；输出2400帧40秒",
+          "color": "SDR BT.709；代码sRGB层按正常通路转换",
+          "audio_policy": "原生现场声保留并降低约7dB，旁白为主声；无音乐；音频主轨48kHz铺满40秒",
+          "verification": "verify_final核完整解码、帧数、音轨覆盖、非静音与必说旁白"
+        }
+      }
+    ],
+    "reference_requirements": [
+      {
+        "requirement_id": "r_identity",
+        "role": "identity",
+        "subject_ids": [
+          "linzhou"
+        ],
+        "shot_ids": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07"
+        ],
+        "provides": [
+          "同一脸型、短黑发、胡茬与炭灰大衣",
+          "跨五个真人段服装一致"
+        ],
+        "does_not_provide": [
+          "动作与表情",
+          "背景与光线",
+          "逐帧身份保证"
+        ],
+        "resolution": "reference",
+        "asset_ids": [
+          "char_ref"
+        ],
+        "consumer_job_ids": [
+          "video_carriage",
+          "video_door",
+          "video_platform",
+          "video_macro",
+          "video_walk"
+        ],
+        "reason": "真人跨五个生成请求，身份是真实控制缺口，用一张中性胸像"
+      },
+      {
+        "requirement_id": "r_product",
+        "role": "product",
+        "subject_ids": [
+          "headphone"
+        ],
+        "shot_ids": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06",
+          "s07"
+        ],
+        "provides": [
+          "哑光深蓝耳罩、每只耳罩双铜环、针织头梁与短叉臂",
+          "产品颜色与轮廓关系"
+        ],
+        "does_not_provide": [
+          "降噪等任何性能",
+          "未见的背面与内部结构",
+          "严格造型一致保证"
+        ],
+        "resolution": "reference",
+        "asset_ids": [
+          "prod_ref"
+        ],
+        "consumer_job_ids": [
+          "video_carriage",
+          "video_door",
+          "video_platform",
+          "video_macro",
+          "video_walk"
+        ],
+        "reason": "同一副耳机跨段出现，产品外形与铜环是实际控制缺口；代码段另用确定性规格"
+      },
+      {
+        "requirement_id": "r_carriage_space",
+        "role": "scene_space",
+        "subject_ids": [
+          "crowd"
+        ],
+        "shot_ids": [
+          "s01",
+          "s02",
+          "s04"
+        ],
+        "provides": [
+          "立杆、横杆、座椅、灯带与车门方位",
+          "车厢结构与配色"
+        ],
+        "does_not_provide": [
+          "人群密度与具体乘客",
+          "精确尺寸"
+        ],
+        "resolution": "reference",
+        "asset_ids": [
+          "car_ref"
+        ],
+        "consumer_job_ids": [
+          "video_carriage",
+          "video_door"
+        ],
+        "reason": "两个视频job共用同一车厢，门位与灯带不能漂移"
+      },
+      {
+        "requirement_id": "r_platform_space",
+        "role": "scene_space",
+        "subject_ids": [],
+        "shot_ids": [
+          "s05",
+          "s06",
+          "s07"
+        ],
+        "provides": [
+          "米灰柱、黄色安全线、顶灯与楼梯口晨光方向",
+          "站台空间深度与地面反光"
+        ],
+        "does_not_provide": [
+          "人物与行李",
+          "班次或线路信息"
+        ],
+        "resolution": "reference",
+        "asset_ids": [
+          "plat_ref"
+        ],
+        "consumer_job_ids": [
+          "video_platform",
+          "video_macro",
+          "video_walk"
+        ],
+        "reason": "三个站台job需要同一组柱位与同一束晨光方向"
+      },
+      {
+        "requirement_id": "r_code_product",
+        "role": "product",
+        "subject_ids": [
+          "headphone",
+          "code_field"
+        ],
+        "shot_ids": [
+          "s03"
+        ],
+        "provides": [
+          "代码中耳机正面轮廓：头梁半径330px、耳罩250×340px、双铜环",
+          "配色#1B2430/#B87333/#F2EDE4",
+          "光环半径与逐帧运动窗"
+        ],
+        "does_not_provide": [
+          "真实摄影材质与反射",
+          "噪声消除效果"
+        ],
+        "resolution": "deterministic_spec",
+        "asset_ids": [],
+        "consumer_job_ids": [
+          "code_space"
+        ],
+        "reason": "二维画布由坐标和帧函数直接控制，不另造产品图贴图"
+      },
+      {
+        "requirement_id": "r_title",
+        "role": "typography",
+        "subject_ids": [],
+        "shot_ids": [
+          "s07"
+        ],
+        "provides": [
+          "逐字“这一段路，先留给自己”",
+          "字号88px、左上安全区、字幕避让区"
+        ],
+        "does_not_provide": [
+          "旁白或语音字幕",
+          "底片运动"
+        ],
+        "resolution": "deterministic_spec",
+        "asset_ids": [],
+        "consumer_job_ids": [
+          "title"
+        ],
+        "reason": "准确中文由Canvas与真实字体逐字绘制"
+      },
+      {
+        "requirement_id": "r_style",
+        "role": "style",
+        "subject_ids": [
+          "linzhou",
+          "headphone"
+        ],
+        "shot_ids": [
+          "s01",
+          "s02",
+          "s03",
+          "s04",
+          "s05",
+          "s06",
+          "s07"
+        ],
+        "provides": [
+          "look_train与look_platform的色值、光向、对比与肤色处理"
+        ],
+        "does_not_provide": [
+          "严格色差一致",
+          "生成片自动继承"
+        ],
+        "resolution": "text_spec",
+        "asset_ids": [],
+        "consumer_job_ids": [
+          "video_carriage",
+          "code_space",
+          "video_door",
+          "video_platform",
+          "video_macro",
+          "video_walk",
+          "title"
+        ],
+        "reason": "无需实体色卡，色值与光向写入visual_design与各job.spec，由代码与提示词直接消费"
+      }
+    ],
+    "audio_plan": {
+      "sound_required": true,
+      "speech_policy": "required",
+      "reason": "完整卖货广告，三句旁白串起处境、空间与行动，人物句由原生声音承担；不能以环境声免语音",
+      "lines": [
+        {
+          "line_id": "l1",
+          "kind": "narration",
+          "speaker": "旁白",
+          "text": "人挤人的这一路，先给自己留一点空间。",
+          "required": true,
+          "active_frames": {
+            "start": 0,
+            "end": 300
+          },
+          "delivery": "压在拥挤处，像同伴贴耳提醒；前半句快，后半句轻落",
+          "source": {
+            "kind": "tts",
+            "asset_id": "voice",
+            "producer_job_id": "voice",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l2",
+          "kind": "narration",
+          "speaker": "旁白",
+          "text": "外面的声音还在，节奏可以是你自己的。",
+          "required": true,
+          "active_frames": {
+            "start": 600,
+            "end": 960
+          },
+          "delivery": "陈述两句，第二句放慢，收在“自己的”",
+          "source": {
+            "kind": "tts",
+            "asset_id": "voice",
+            "producer_job_id": "voice",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l3",
+          "kind": "narration",
+          "speaker": "旁白",
+          "text": "这一段路，先留给自己。",
+          "required": true,
+          "active_frames": {
+            "start": 2100,
+            "end": 2400
+          },
+          "delivery": "放低放慢，清楚落下，不拖尾",
+          "source": {
+            "kind": "tts",
+            "asset_id": "voice",
+            "producer_job_id": "voice",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l4",
+          "kind": "dialogue",
+          "speaker": "女士（画外）",
+          "text": "你先别签，等我到公司。",
+          "required": true,
+          "active_frames": {
+            "start": 372,
+            "end": 516
+          },
+          "delivery": "手机外放，隔两三个人，急且响",
+          "source": {
+            "kind": "native_dialogue",
+            "asset_id": "car_clip",
+            "producer_job_id": "video_carriage",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l5",
+          "kind": "dialogue",
+          "speaker": "林舟",
+          "text": "我来。",
+          "required": true,
+          "active_frames": {
+            "start": 1074,
+            "end": 1122
+          },
+          "delivery": "短而稳，边伸手边说",
+          "source": {
+            "kind": "native_dialogue",
+            "asset_id": "door_clip",
+            "producer_job_id": "video_door",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l6",
+          "kind": "dialogue",
+          "speaker": "女士",
+          "text": "谢谢。",
+          "required": true,
+          "active_frames": {
+            "start": 1266,
+            "end": 1314
+          },
+          "delivery": "喘匀后真诚道谢，声音不大",
+          "source": {
+            "kind": "native_dialogue",
+            "asset_id": "door_clip",
+            "producer_job_id": "video_door",
+            "source_range": null
+          }
+        }
+      ],
+      "music": {
+        "mode": "none",
+        "source": null,
+        "active_frames": null,
+        "notes": "无音乐；旁白与现场声按真实时间线组织，保留耳垫、箱子与站台反馈"
+      },
+      "sfx": [
+        {
+          "sfx_id": "cup_seat",
+          "event": "耳罩扣合与头梁压实",
+          "active_frames": {
+            "start": 48,
+            "end": 180
+          },
+          "required": false,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "car_clip",
+            "producer_job_id": "video_carriage",
+            "source_range": null
+          }
+        },
+        {
+          "sfx_id": "phone_tap",
+          "event": "手机点按后塞进口袋",
+          "active_frames": {
+            "start": 300,
+            "end": 372
+          },
+          "required": false,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "car_clip",
+            "producer_job_id": "video_carriage",
+            "source_range": null
+          }
+        },
+        {
+          "sfx_id": "door_open",
+          "event": "车门开启与站台提示声",
+          "active_frames": {
+            "start": 960,
+            "end": 1080
+          },
+          "required": false,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "door_clip",
+            "producer_job_id": "video_door",
+            "source_range": null
+          }
+        },
+        {
+          "sfx_id": "case_gap",
+          "event": "箱轮刮门槛与箱体落地",
+          "active_frames": {
+            "start": 1128,
+            "end": 1260
+          },
+          "required": true,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "door_clip",
+            "producer_job_id": "video_door",
+            "source_range": null
+          }
+        },
+        {
+          "sfx_id": "cup_reseat",
+          "event": "站台重新扣合耳罩",
+          "active_frames": {
+            "start": 1536,
+            "end": 1644
+          },
+          "required": true,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "plat_clip",
+            "producer_job_id": "video_platform",
+            "source_range": null
+          }
+        },
+        {
+          "sfx_id": "steps",
+          "event": "站台脚步与人群环境",
+          "active_frames": {
+            "start": 2040,
+            "end": 2400
+          },
+          "required": false,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "walk_clip",
+            "producer_job_id": "video_walk",
+            "source_range": null
+          }
+        }
+      ]
+    },
+    "display_text": [
+      {
+        "text_id": "title",
+        "content": "这一段路，先留给自己",
+        "frames": {
+          "start": 2100,
+          "end": 2400
+        },
+        "style": {
+          "rect_px": [
+            150,
+            150,
+            1400,
+            330
+          ],
+          "font_source": "/workspace/anything2video/tasks/headphone-commute/source/projects/fonts/NotoSansCJKsc-Bold.otf",
+          "font_family": "Noto Sans CJK SC",
+          "font_size_px": 88,
+          "letter_spacing_px": 6,
+          "color": "#F2EDE4",
+          "align": "left",
+          "underline_color": "#B87333",
+          "subtitle_avoid_rect_px": [
+            240,
+            900,
+            1680,
+            1070
+          ]
+        },
+        "producer_job_id": "title",
+        "source_ref": "文学稿显示文字"
+      }
+    ],
+    "assembly": {
+      "job_id": "compose",
+      "visual_items": [
+        {
+          "shot_id": "s01",
+          "asset_id": "car_clip"
+        },
+        {
+          "shot_id": "s02",
+          "asset_id": "car_clip"
+        },
+        {
+          "shot_id": "s03",
+          "asset_id": "code_clip"
+        },
+        {
+          "shot_id": "s04",
+          "asset_id": "door_clip"
+        },
+        {
+          "shot_id": "s05",
+          "asset_id": "plat_clip"
+        },
+        {
+          "shot_id": "s06",
+          "asset_id": "macro_clip"
+        },
+        {
+          "shot_id": "s07",
+          "asset_id": "walk_clip"
+        }
+      ],
+      "layers": [
+        {
+          "layer_id": "title",
+          "asset_id": "title_alpha",
+          "source_local_frames": {
+            "start": 0,
+            "end": 300
+          },
+          "target_frames": {
+            "start": 2100,
+            "end": 2400
+          },
+          "fps": "60/1",
+          "z_order": 10,
+          "alpha_mode": "straight",
+          "audio_policy": "discard_layer_preserve_base",
+          "purpose": "片尾准确中文标题，左上安全区，避开人脸与字幕",
+          "coverage": "partial",
+          "attachment": "screen",
+          "blend_mode": "normal_over",
+          "source_kind": "rgba_sequence",
+          "rect_px": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "fit": "contain",
+          "opacity": 1,
+          "protected_regions": [
+            {
+              "rect_px": [
+                240,
+                900,
+                1680,
+                1070
+              ],
+              "frames": [
+                2100,
+                2400
+              ]
+            }
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "transition_id": "t12",
+          "from_shot_id": "s01",
+          "to_shot_id": "s02",
+          "type": "internal_cut",
+          "cut_frame": 300,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "手从头梁落下、视线转向车窗，动作连续；同一请求内剪辑",
+          "audio_policy": "现场声连续，不重新起旁白",
+          "executor_job_id": "video_carriage"
+        },
+        {
+          "transition_id": "t23",
+          "from_shot_id": "s02",
+          "to_shot_id": "s03",
+          "type": "cut",
+          "cut_frame": 600,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "窗外灯线拉长接到二维人流线条；声音由车厢环境转入图形段的旁白",
+          "audio_policy": "环境声在真实边界收束，旁白l2独立起",
+          "executor_job_id": "compose"
+        },
+        {
+          "transition_id": "t34",
+          "from_shot_id": "s03",
+          "to_shot_id": "s04",
+          "type": "match_cut",
+          "cut_frame": 960,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "代码结尾满幅暖白扩张，切车门打开涌入的站台光与暖白",
+          "audio_policy": "图形段无原生声，切点后现场声进入",
+          "executor_job_id": "compose"
+        },
+        {
+          "transition_id": "t45",
+          "from_shot_id": "s04",
+          "to_shot_id": "s05",
+          "type": "cut",
+          "cut_frame": 1500,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "他跨出车门后切站台，他已在站台站定；耳罩状态从颈侧继续",
+          "audio_policy": "车门与站台声连续，旁白不重置",
+          "executor_job_id": "compose"
+        },
+        {
+          "transition_id": "t56",
+          "from_shot_id": "s05",
+          "to_shot_id": "s06",
+          "type": "cut",
+          "cut_frame": 1800,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "起步动作切到耳部微距，同一束晨光与同一副耳机",
+          "audio_policy": "环境声压低，近距离压合声进入",
+          "executor_job_id": "compose"
+        },
+        {
+          "transition_id": "t67",
+          "from_shot_id": "s06",
+          "to_shot_id": "s07",
+          "type": "cut",
+          "cut_frame": 2040,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "耳朵与铜环的亮边接到站台通道同方向的光；标题从s07起1秒后进",
+          "audio_policy": "现场声连续，旁白l3在字幕与标题后进入",
+          "executor_job_id": "compose"
+        }
+      ],
+      "audio_policy": "原生现场声随底片保留并降约7dB；三句TTS旁白为主声；原生对白保留；无音乐；最终音轨48kHz覆盖2400帧40秒",
+      "subtitles": {
+        "mode": "speech",
+        "line_ids": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6"
+        ],
+        "alignment_source": "actual_audio_pending"
+      }
+    },
+    "unresolved": [
+      {
+        "issue_id": "u_video_schema",
+        "affects": [
+          "video_carriage",
+          "video_door",
+          "video_platform",
+          "video_macro",
+          "video_walk"
+        ],
+        "description": "GenVideo不声明像素/fps字段，实际源分辨率与fps须在回执后测量并按60fps重采样登记",
+        "required_before": "production"
+      },
+      {
+        "issue_id": "u_native_speech",
+        "affects": [
+          "video_carriage",
+          "video_door"
+        ],
+        "description": "原生对白实际发音、句界与自然度待导出与核听；字幕内容状态初始pending",
+        "required_before": "composition"
+      },
+      {
+        "issue_id": "u_font",
+        "affects": [
+          "title",
+          "compose"
+        ],
+        "description": "用部署公开字体NotoSansCJKsc-Bold.otf，实际字节、cmap与许可在标题导出时登记",
+        "required_before": "production"
+      },
+      {
+        "issue_id": "u_voice",
+        "affects": [
+          "voice"
+        ],
+        "description": "豆包TTS2实际受理、三句时长与句界待合成后测量；超窗不截尾",
+        "required_before": "composition"
+      },
+      {
+        "issue_id": "u_sources",
+        "affects": [
+          "compose"
+        ],
+        "description": "取得全部真实源测量、原生字幕导出、合并字幕与音频映射后再合成并验证",
+        "required_before": "composition"
+      }
+    ]
+  },
+  "script": "# 这一段路，先留给自己\n\n整体要求：40 秒原创头戴耳机品类广告，1920×1080，明快高节奏；拥挤通勤里为自己争取一小段空间，产品造型与近景要看得清；人物句为视频现场原生声音，独立旁白为自然中文解说；不编造降噪参数，不出现品牌、价格与认证。\n\n## 创作意图\n\n让每天被挤在早高峰里的人看见：戴上耳机，把这一小段路先还给自己；这份空间不挡住别人，也让他在需要时随时腾出一步。\n\n## 正文\n\n### 场一　内景｜地铁车厢｜早高峰\n\n车门刚合上，林舟被挤在门边与立杆之间，肩上的帆布包被后面的人顶得歪了一点。他右手抓着立杆，左手把挂在脖子上的深蓝耳机往上提，先扣上右耳，换手再扣上左耳。头梁压过头发，他抬起两根手指把两边按实。\n\n他松开肩，牙关也松开。车厢晃了一下，人群跟着晃，他的脚没有动。\n\n**画外（隔着两三个人，手机外放很响）**\n你先别签，等我到公司。\n\n林舟没有回头。他摸出手机，拇指点了一下，把手机塞回大衣口袋，视线落到车窗上。隧道灯一格一格掠过去，铜色的耳罩边缘亮了一下。\n\n**旁白**\n人挤人的这一路，先给自己留一点空间。\n\n他看向车窗。窗外的灯连成一条不断拉长的亮线，人群的轮廓在玻璃上重叠。\n\n**主观联想（林舟的感受，不是产品效果）**\n\n车厢的晃动、说话声和轮轨声被拉成一道道绕开他的线；线在四周飞，围出一圈静止的地方，圈里只剩耳机、窗光和自己的呼吸。\n\n**旁白**\n外面的声音还在，节奏可以是你自己的。\n\n### 场二　内景｜地铁车厢门口｜稍后\n\n车门打开，人流往外涌。一位穿锈红大衣的女士拖着一只深蓝行李箱卡在门槛上，轮子被缝咬住，她往后仰了一下。\n\n林舟用右手把右耳罩摘下来，耳罩托在掌心，挂回颈侧。他上前一步，左手抓住箱子提手，把箱子抬过缝隙，放到站台上。轮子落稳。\n\n**林舟**\n我来。\n\n**女士（缓过一口气）**\n谢谢。\n\n林舟点了下头，跨出车厢。\n\n### 场三　外景｜站台｜白天\n\n站台上人还没散。行李箱的轮子在背景里滚远。林舟站定，把右耳罩重新扣回耳朵，拇指沿着耳垫压了一圈，头梁归位。他眨了下眼，呼出一口气。\n\n他迈开步子，不快也不慢，从人流里穿出去，走进出口方向的光里。\n\n**旁白**\n这一段路，先留给自己。\n\n**显示文字**\n这一段路，先留给自己\n\n## 写作注释\n\n- 钩子：首幅动作是他在拥挤车厢里已经把耳机抬到耳边；第一声是画外那通很响的电话；观众想知道戴上之后这一路会变成什么样；结尾他在站台重新扣好耳罩、按自己的步速走进人流，兑现“留给自己”。\n- 耳机为原创虚构造型：哑光深蓝耳罩、铜色环、深灰针织头梁、黑色耳垫，不指任何品牌。不写降噪、续航、价格、认证等参数，也不演示“噪声消失”的效果。\n- 林舟、女士、车厢与站台为原创设定；“戴耳机听音、让自己安静下来”属于头戴耳机的品类常见使用情境，不作为具体 SKU 性能。\n- 人物句“你先别签，等我到公司。”“我来。”“谢谢。”按正文逐字由视频原生声音生成；旁白三句为独立解说，逐字保留。\n- 必要声音事件：车门合上、耳机扣合、手机点按、行李箱轮子与门槛摩擦、箱子落地。音乐无。\n- 显示文字与结尾旁白同句，作为片尾识别，不替代实际说出的旁白。\n",
+  "explicit_source_correction": [
+    {
+      "path": "assembly.layers[0].protected_regions[0].frames",
+      "original": [
+        2100,
+        2400
+      ],
+      "corrected": {
+        "start": 2100,
+        "end": 2400
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "revision": "git-motion-20261125-v001",
+  "implementation": "本项目独立Python帧求值；不复制外部技能、不安装新语音或渲染依赖",
+  "sources": [
+    {"repository": "https://github.com/remotion-dev/skills", "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9", "paths": ["skills/remotion-markup/text-highlights.md", "skills/remotion-markup/transitions.md", "skills/remotion-markup/timing.md", "skills/remotion-markup/measuring-text.md"], "adopted": ["源时钟与局部时钟分开", "帧驱动强调和字形测量", "前景覆盖与实际转场分别登记"]},
+    {"repository": "https://github.com/juliangarnier/anime", "commit": "01b81be1df6843ccfe0a71c0699a746bf740dd77", "license": "MIT", "paths": ["README.md"], "adopted": ["错峰入场", "独立缓动", "最后元素完整落稳窗口"]},
+    {"repository": "https://github.com/pmndrs/postprocessing", "commit": "a1f103559d15cf56cbcbb15d4373711b09418f3f", "license": "Zlib", "paths": ["src/effects/ShockWaveEffect.js", "src/effects/GlitchEffect.js"], "adopted": ["实际源画面径向坐标位移", "短时间色差", "效果首尾回原图与数值保护区域"]}
+  ],
+  "not_adopted": ["ASR", "强制对齐", "自动缩小文字", "跳帧", "按测试身份降低制作规格", "跨技能调用", "随机运行时状态"]
+}

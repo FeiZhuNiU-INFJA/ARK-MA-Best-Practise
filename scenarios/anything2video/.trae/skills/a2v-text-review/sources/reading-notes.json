@@ -1,0 +1,29 @@
+{
+  "old_source": {
+    "path": ".trae/skills/a2v-text-review",
+    "read": ["SKILL.md", "references/phase_checklist.md"],
+    "draft_read": ["skills-new/skills/a2v-text-review/SKILL.md", "references/review-protocol.md", "scripts/check_review.py(主要合同与门禁实现)"],
+    "keep": ["规划/请求前/完成分开", "结构不能替代语义", "真实输入绑定", "必说句与事实分层", "未来自身输出不阻塞preflight"],
+    "change": ["删除不兼容新contract_version的旧草稿检查器", "不硬编码工具/技能路由与schema子集", "不强制组beat覆盖请求余量", "不固定ratio与边界字段", "不把布尔声明当真实审查", "时间字符串精度不能冒充可信宿主时序", "删任务专属1440帧/SSIM检查", "不套故事公式到纯图形"]
+  },
+  "sources": [{
+    "url": "https://github.com/github/spec-kit",
+    "commit": "a4d571229e164e440f8950cac034607bae7b7518",
+    "license": "MIT",
+    "files": [
+      {"path": "templates/commands/analyze.md", "sha256": "bfd5a822d517f53d155e037535475bf94a6c6a7eeef801503b010832674ca686"},
+      {"path": "templates/commands/checklist.md", "sha256": "1192784f378fb977b408b72ca1bfb8fc55e129519f3f44bc5d0a7e152c480654"}
+    ],
+    "adopt": ["稳定要求与对象ID", "跨产物覆盖映射", "关键词共现不算约束覆盖", "歧义/缺失/矛盾分别定位", "不伪造缺失约束", "有影响的严重度", "要求质量通过不等于实现完成"],
+    "reject": ["固定spec/plan/tasks三件套", "constitution当不可变用户上位", "插件hook与交互审批", "强制百分比与发现数量", "只读到禁止写审查报告", "为每种任务强制预设检查数量"],
+    "reuse": "原创中文视频业务审查方法、合同与反例，没有复制脚本/工作流"
+  }],
+  "standalone_review": {
+    "method": "model_read",
+    "references": ["references/evidence-and-judgment.md"],
+    "scope": "全文、完整失败报告、原文推演、范围/覆盖/字段/证据与严重度",
+    "corrections": ["独立参考/旁白/透明层不套主镜规则", "未放置旁白和纯sidecar字幕按范围判断", "单项发现的locations/required_fix与完整报告统一"]
+  },
+  "local_review": "正文和完整失败报告教材模型回读；本地未运行任何validator或测试",
+  "runtime_validation": "not_run"
+}

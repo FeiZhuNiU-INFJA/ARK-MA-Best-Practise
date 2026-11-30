@@ -151,6 +151,6 @@ scenarios/ma-replica/
 
 - 本场景 skill 主文档：[skills/ma-replica-builder/SKILL.md](skills/ma-replica-builder/SKILL.md)
 - 踩坑与口径边界：[skills/ma-replica-builder/PROBLEMS.md](skills/ma-replica-builder/PROBLEMS.md)
-- MA 官方文档合集（跨场景通用）：[common/docs/火山方舟_ManagedAgents_docs.md](../../common/docs/火山方舟_ManagedAgents_docs.md)
+- MA 官方文档合集（跨场景通用）：[common/docs/MA/火山方舟_ManagedAgents_docs.md](../../common/docs/MA/火山方舟_ManagedAgents_docs.md)
 - [火山方舟：Managed Agents API](https://docs.volcengine.com/docs/82379/2555910?lang=zh)（create agent/environment/session、事件流等一手文档）
 - 仓库最佳实践索引：[根 README](../../README.md)

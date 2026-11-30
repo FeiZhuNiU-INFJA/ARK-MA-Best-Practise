@@ -1,0 +1,37 @@
+{
+  "contract_version": "a2v.sfx-spec/1",
+  "canvas": {"fps": "60/1", "count": 1800},
+  "events": [
+    {
+      "event_id": "sfx-click-001",
+      "sfx_id": "click-001",
+      "job_id": "audio-sfx-001",
+      "event": "按钮实际按下并开始展开",
+      "preset": "click",
+      "cue_frame": 180,
+      "sync": "onset",
+      "duration_exact_s": "3/25",
+      "attack_exact_s": "1/1000",
+      "seed": 7,
+      "gain_db": -14,
+      "pan": -0.15,
+      "frequency_hz": 1250,
+      "end_frequency_hz": 760,
+      "noise_mix": 0.32
+    },
+    {
+      "event_id": "sfx-whoosh-002",
+      "sfx_id": "whoosh-002",
+      "job_id": "audio-sfx-001",
+      "event": "展开面板最快掠过的真实帧",
+      "preset": "whoosh",
+      "cue_frame": 194,
+      "sync": "peak",
+      "duration_exact_s": "2/5",
+      "attack_exact_s": "1/50",
+      "seed": 11,
+      "gain_db": -21,
+      "pan": 0.15
+    }
+  ]
+}

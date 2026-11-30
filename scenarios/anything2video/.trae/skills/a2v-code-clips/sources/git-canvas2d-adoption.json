@@ -1,0 +1,12 @@
+{
+  "revision": "canvas2d-formal-20261124",
+  "authorship": "Canvas2D工程、中文教材与MA合同独立编写；未复制外部技能或安装三仓依赖",
+  "git_sources": [
+    {"url": "https://github.com/konvajs/konva", "commit": "47129386ac70bde176b683f5dc410a281d5464bd", "license": "MIT", "files": ["src/Context.ts", "src/Shape.ts", "src/Node.ts"], "observed_methods": ["_drawDeviceBuffer", "_getOpacity", "_applyOpacity", "drawScene", "_useBufferCanvas"], "adopted": ["离屏完整组", "组透明度应用一次", "save/restore隔离"], "reuse": "方法概括，独立Canvas2D实现"},
+    {"url": "https://github.com/motion-canvas/motion-canvas", "commit": "7b91435c301d530351dcf5ebb91dd139c002e405", "license": "MIT", "files": ["packages/2d/src/lib/components/Node.ts"], "observed_methods": ["requiresCache", "cacheCanvas", "cachedCanvas", "cacheBBox", "fullCacheBBox", "setupDrawFromCache", "render"], "adopted": ["缓存含实际内容与滤镜边界", "组内先合成再apply alpha", "保正式像素密度与设计细节"], "reuse": "方法概括，未导入框架"},
+    {"url": "https://github.com/fabricjs/fabric.js", "commit": "22fe3ffe0b000332499c54f2fe39811807164884", "license": "MIT", "files": ["packages/core/src/canvas/StaticCanvas.ts"], "observed_methods": ["renderCanvas", "clearContext", "drawClipPathOnCanvas", "renderAll"], "adopted": ["每帧完整清屏", "显式transform", "稳定层序"], "reuse": "方法概括；正式捕获不使用requestAnimationFrame"}
+  ],
+  "project_requirements": ["frame/spec/seed独立求状态", "1920x1080/60fps/480帧透明教材", "资源ready后开始", "真实源清单及合成消费", "性能优化不降规格"],
+  "research_receipts": "固定commit的实际Git文件与许可已回读并登记hash；匿名REST 403保留后改只读Git获取",
+  "validation": "本地仅源码/合同静态核；实际JS、alpha、帧序列和成片观察须在MA取得"
+}

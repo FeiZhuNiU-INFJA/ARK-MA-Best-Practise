@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>原创操作反馈透明层</title>
+<style>
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
+canvas{display:block;width:1920px;height:1080px;background:transparent}
+</style>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+"use strict";
+window.a2vReady=false;
+const SPEC=Object.freeze({width:1920,height:1080,fps:"60/1",count:480});
+window.a2vSpec=SPEC;
+const stage=document.getElementById("stage");
+const ctx=stage.getContext("2d",{alpha:true});
+if(!ctx)throw new Error("Canvas2D context unavailable");
+const FONT={
+  regular:new URL("fonts/NotoSansCJKsc-Regular.otf",document.baseURI).href,
+  bold:new URL("fonts/NotoSansCJKsc-Bold.otf",document.baseURI).href
+};
+const COLORS={ink:"#F3F0E9",muted:"#B4BAB7",accent:"#DFB08A",panel:"#121D26"};
+// 示例的保护区与锚点按设计给出，不是某底片的实测检测。
+const protectedRegions=[
+  {rect:[132,910,1788,1060],start:0,end:480,purpose:"底部语音字幕"},
+  {rect:[160,160,830,875],start:0,end:480,purpose:"左侧人物与使用动作"}
+];
+const GROUPS=[
+  {id:"contact",start:0,end:240,enter:12,exit:12,x:940,y:252,
+   heading:"放稳，再松手",detail:"接触完成，动作继续",marker:"01",seed:1703},
+  {id:"next",start:240,end:480,enter:12,exit:12,x:1030,y:322,
+   heading:"手腾出来了",detail:"留给下一件要做的事",marker:"02",seed:2819}
+];
+const metrics=[];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-clamp(x),3);
+const smooth=x=>{const u=clamp(x);return u*u*(3-2*u)};
+function hash01(seed,index){
+  let value=(seed^Math.imul(index+1,0x45d9f3b))>>>0;
+  value=Math.imul(value^(value>>>16),0x45d9f3b)>>>0;
+  value=Math.imul(value^(value>>>16),0x45d9f3b)>>>0;
+  return ((value^(value>>>16))>>>0)/4294967296;
+}
+function resetContext(target,w,h){
+  target.setTransform(1,0,0,1,0,0);
+  target.globalAlpha=1;target.globalCompositeOperation="source-over";
+  target.filter="none";target.shadowBlur=0;target.shadowOffsetX=0;
+  target.shadowOffsetY=0;target.shadowColor="rgba(0,0,0,0)";
+  target.clearRect(0,0,w,h);
+}
+function makeSurface(w,h){
+  const canvas=document.createElement("canvas");
+  canvas.width=w;canvas.height=h;
+  const context=canvas.getContext("2d",{alpha:true});
+  if(!context)throw new Error("offscreen Canvas2D context unavailable");
+  return {canvas,context,width:w,height:h};
+}
+function roundedPath(x,y,w,h,r){
+  const p=new Path2D();p.roundRect(x,y,w,h,r);return p;
+}
+function recordText(target,text,weight,size,maxWidth,id){
+  target.font=`${weight} ${size}px "A2V Overlay"`;
+  const m=target.measureText(text);
+  if(m.width>maxWidth)throw new Error(`text overflow: ${id}`);
+  metrics.push({id,text,weight,size_px:size,max_width_px:maxWidth,
+    width_px:m.width,ink_left:m.actualBoundingBoxLeft,
+    ink_right:m.actualBoundingBoxRight,ink_ascent:m.actualBoundingBoxAscent,
+    ink_descent:m.actualBoundingBoxDescent});
+}
+function buildGroup(group){
+  // 组内坐标[-44,652]×[-60,236]；正式像素密度包含阴影及线宽边界。
+  const cache=makeSurface(696,296),g=cache.context;
+  resetContext(g,cache.width,cache.height);
+  g.save();g.translate(44,60);
+  g.fillStyle=COLORS.panel;g.globalAlpha=.82;
+  g.shadowColor="rgba(5,9,15,.45)";g.shadowBlur=18;g.shadowOffsetY=8;
+  g.fill(roundedPath(136,0,450,158,18));
+  g.shadowBlur=0;g.shadowOffsetY=0;g.globalAlpha=1;
+  g.strokeStyle=COLORS.accent;g.lineWidth=2;
+  const leader=new Path2D();
+  leader.moveTo(0,190);leader.lineTo(76,190);leader.lineTo(116,118);
+  leader.lineTo(150,118);g.stroke(leader);
+  g.fillStyle=COLORS.accent;g.beginPath();g.arc(0,190,5,0,Math.PI*2);g.fill();
+  g.textBaseline="alphabetic";g.textAlign="left";
+  recordText(g,group.heading,700,40,398,group.id+".heading");
+  g.fillStyle=COLORS.ink;g.fillText(group.heading,164,56);
+  recordText(g,group.detail,400,28,398,group.id+".detail");
+  g.fillStyle=COLORS.muted;g.fillText(group.detail,164,108);
+  g.strokeStyle="rgba(223,176,138,.55)";g.lineWidth=1;
+  g.stroke(roundedPath(136,0,450,158,18));
+  g.fillStyle=COLORS.accent;g.font='700 20px "A2V Overlay"';
+  g.fillText(group.marker,28,176);
+  g.restore();
+  return {...group,cache,cacheOrigin:[-44,-60]};
+}
+function drawFeedback(localFrame,group){
+  // 短反馈完全由本帧求值，无上一帧粒子或随机状态。
+  const elapsed=localFrame/60;
+  if(elapsed<0||elapsed>=.65)return;
+  const progress=clamp(elapsed/.65),fade=1-smooth(progress);
+  const g=group.work.context;
+  g.save();g.translate(44,60);g.strokeStyle=COLORS.accent;
+  g.lineWidth=2;g.globalAlpha=.7*fade;
+  g.beginPath();g.arc(0,190,10+32*easeOut(progress),0,Math.PI*2);g.stroke();
+  for(let i=0;i<12;i++){
+    const angle=2*Math.PI*hash01(group.seed,i);
+    const distance=(18+24*hash01(group.seed+31,i))*easeOut(progress);
+    g.globalAlpha=(.3+.6*hash01(group.seed+73,i))*fade;
+    g.fillStyle=COLORS.accent;g.beginPath();
+    g.arc(Math.cos(angle)*distance,190+Math.sin(angle)*distance,
+      1.5+hash01(group.seed+107,i),0,Math.PI*2);g.fill();
+  }
+  g.restore();
+}
+let preparedGroups=[];
+window.renderFrame=function(frame){
+  if(!window.a2vReady)throw new Error("resources not ready");
+  if(!Number.isInteger(frame)||frame<0||frame>=SPEC.count)
+    throw new RangeError("frame outside declared source range");
+  resetContext(ctx,SPEC.width,SPEC.height);
+  for(const group of preparedGroups){
+    if(frame<group.start||frame>=group.end)continue;
+    const local=frame-group.start;
+    const enter=easeOut(local/group.enter);
+    const remaining=(group.end-1-frame)/group.exit;
+    const exit=smooth(remaining),opacity=enter*exit;
+    const work=group.work;
+    resetContext(work.context,work.width,work.height);
+    work.context.drawImage(group.cache.canvas,0,0);
+    drawFeedback(local,group);
+    // 托底、字与反馈先成为完整组，此处只应用一次入退场alpha。
+    ctx.save();ctx.globalAlpha=opacity;
+    ctx.translate(group.x,group.y+14*(1-enter));
+    ctx.drawImage(work.canvas,group.cacheOrigin[0],group.cacheOrigin[1]);
+    ctx.restore();
+  }
+  // 最后在identity坐标清保护区，clip/transform不得从组中泄漏。
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  for(const region of protectedRegions){
+    if(frame>=region.start&&frame<region.end){
+      const [x0,y0,x1,y1]=region.rect;ctx.clearRect(x0,y0,x1-x0,y1-y0);
+    }
+  }
+  ctx.restore();
+};
+async function boot(){
+  const faces=[
+    new FontFace("A2V Overlay",`url("${FONT.regular}")`,{weight:"400"}),
+    new FontFace("A2V Overlay",`url("${FONT.bold}")`,{weight:"700"})
+  ];
+  const loaded=await Promise.all(faces.map(face=>face.load()));
+  for(const face of loaded)document.fonts.add(face);
+  await document.fonts.ready;
+  if(!document.fonts.check('400 28px "A2V Overlay"')||
+     !document.fonts.check('700 40px "A2V Overlay"'))
+    throw new Error("declared fonts not ready");
+  preparedGroups=GROUPS.map(group=>{
+    const built=buildGroup(group);
+    return {...built,work:makeSurface(built.cache.width,built.cache.height)};
+  });
+  window.a2vEvidence={
+    spec:SPEC,renderer:"canvas2d",alpha_mode:"straight",
+    group_opacity:"precomposed_once",font_urls:FONT,text_metrics:metrics,
+    protected_regions:protectedRegions,seed_policy:"indexed_integer_hash",
+    cache_policy:"static_native_pixel_group_with_shadow_padding",
+    visual_status:"not_observed",example_only:true
+  };
+  window.a2vReady=true;
+}
+boot().catch(error=>{window.a2vBootError=String(error);console.error(error)});
+</script>
+</html>

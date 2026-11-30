@@ -1,0 +1,81 @@
+{
+  "example_only": true,
+  "execution_status": "not_run",
+  "contract_version": "a2v.reference-request/1",
+  "task_id": "cup_board",
+  "output_dir": "/mnt/session/storage/tasks/cup-board",
+  "plan_path": null,
+  "capabilities_path": null,
+  "retry_budget": null,
+  "assets": [],
+  "job": {
+    "job_id": "ref_cup_motion",
+    "route": "deterministic_sketch",
+    "purpose": "motion_storyboard",
+    "output_asset_id": "cup_board_png",
+    "consumer_job_ids": ["video_cup"],
+    "intent": "说明右手拿杯、抬起、放稳并松手的连续关系",
+    "provides": ["右手路径", "杯子路径", "握持和台面接触时机"],
+    "does_not_provide": ["人物身份", "最终材质", "摄影风格"],
+    "scope": "video_cup局部0至240帧，60/1fps；不进入成片",
+    "target_spec": {"ratio": "1:1", "width": 1200, "height": 1200, "alpha": false},
+    "input_bindings": [],
+    "instructions": "画2×2简笔板并导出PNG，保留SVG源和本JSON。编号与箭头由代码绘制。台面统一y=0.8，杯柄朝右。p2至p3保持握持，p4先放稳再松手。",
+    "derivation": null,
+    "sketch_spec": {
+      "canvas": {"width": 1200, "height": 1200, "background": "#ffffff"},
+      "layout": {"rows": 2, "columns": 2, "gap_px": 40, "margin_px": 40},
+      "panel_space": {"origin": "top_left", "units": "normalized_0_1", "x": "right", "y": "down", "fps": "60/1"},
+      "legend": [{"owner": "hand_r", "color": "#d97706", "line": "solid"}, {"owner": "cup", "color": "#2563eb", "line": "dashed"}, {"symbol": "contact", "shape": "small_ring", "color": "#dc2626"}],
+      "panels": [
+        {
+          "panel_id": "p1", "local_frames": {"start": 0, "end": 60},
+          "action": "右手从杯柄右侧向左伸；杯底在台面，未握持",
+          "objects": [
+            {"object_id": "table", "shape": "horizontal_line", "at": [0.5, 0.8], "size": [0.9, 0], "label": ""},
+            {"object_id": "cup", "shape": "cup_handle_right", "at": [0.5, 0.7], "size": [0.18, 0.2], "label": "杯"},
+            {"object_id": "hand_r", "shape": "hand_outline", "at": [0.85, 0.64], "size": [0.12, 0.08], "label": "右手"}
+          ],
+          "arrows": [{"owner": "hand_r", "from": [0.85, 0.64], "to": [0.65, 0.64], "path": "straight", "direction": "left", "label": "伸手"}],
+          "contacts": [], "camera_note": "固定侧前视示意，相机不动"
+        },
+        {
+          "panel_id": "p2", "local_frames": {"start": 60, "end": 120},
+          "action": "右手握住朝右杯柄；手与杯共同向上，杯底开始离台",
+          "objects": [
+            {"object_id": "table", "shape": "horizontal_line", "at": [0.5, 0.8], "size": [0.9, 0], "label": ""},
+            {"object_id": "cup", "shape": "cup_handle_right", "at": [0.5, 0.67], "size": [0.18, 0.2], "label": "杯"},
+            {"object_id": "hand_r", "shape": "hand_outline", "at": [0.65, 0.61], "size": [0.12, 0.08], "label": "右手"}
+          ],
+          "arrows": [{"owner": "cup", "from": [0.5, 0.67], "to": [0.5, 0.47], "path": "straight", "direction": "up", "label": "共同抬起"}],
+          "contacts": [{"at": [0.65, 0.61], "object_a": "hand_r", "object_b": "cup", "event": "握住杯柄"}],
+          "camera_note": "同机位，保持杯柄朝右"
+        },
+        {
+          "panel_id": "p3", "local_frames": {"start": 120, "end": 180},
+          "action": "杯在抬起位置，右手继续握柄；随后手杯共同向下",
+          "objects": [
+            {"object_id": "table", "shape": "horizontal_line", "at": [0.5, 0.8], "size": [0.9, 0], "label": ""},
+            {"object_id": "cup", "shape": "cup_handle_right", "at": [0.5, 0.47], "size": [0.18, 0.2], "label": "杯"},
+            {"object_id": "hand_r", "shape": "hand_outline", "at": [0.65, 0.41], "size": [0.12, 0.08], "label": "右手"}
+          ],
+          "arrows": [{"owner": "cup", "from": [0.5, 0.47], "to": [0.5, 0.7], "path": "straight", "direction": "down", "label": "共同放下"}],
+          "contacts": [{"at": [0.65, 0.41], "object_a": "hand_r", "object_b": "cup", "event": "保持握持"}],
+          "camera_note": "同机位"
+        },
+        {
+          "panel_id": "p4", "local_frames": {"start": 180, "end": 240},
+          "action": "杯底先接触台面并放稳；右手随后松柄退向右侧",
+          "objects": [
+            {"object_id": "table", "shape": "horizontal_line", "at": [0.5, 0.8], "size": [0.9, 0], "label": ""},
+            {"object_id": "cup", "shape": "cup_handle_right", "at": [0.5, 0.7], "size": [0.18, 0.2], "label": "杯"},
+            {"object_id": "hand_r", "shape": "hand_outline", "at": [0.78, 0.64], "size": [0.12, 0.08], "label": "右手"}
+          ],
+          "arrows": [{"owner": "hand_r", "from": [0.65, 0.64], "to": [0.85, 0.64], "path": "straight", "direction": "right", "label": "放稳后松手"}],
+          "contacts": [{"at": [0.5, 0.8], "object_a": "cup", "object_b": "table", "event": "杯底放稳"}],
+          "camera_note": "同机位"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "contract_version": "a2v.director/2",
+  "task_id": "wash_demo", "plan_version": "v001", "example_only": true,
+  "task_type": "demo", "deliverables": ["director-breakdown.md", "source/plans/director-plan.v001.json"],
+  "script_source": null, "script_map": [],
+  "video_spec": {"width": 1080, "height": 1920, "fps": "60/1", "total_frames": 720, "duration_s": 12, "duration_reason": "独立12秒使用动作与透明文字教学片段，不是完整卖货广告"},
+  "creative_brief": {
+    "audience": "需要理解洗发取液与准确文字分层的制作读者",
+    "objective": "展示取液、放瓶和开始洗发，人物原生一句话与准确文字分开生产",
+    "core_message": "给自己一点时间，展示开始洗发而不宣称洗净效果",
+    "hook": null,
+    "constraints": ["真人质感", "无品牌通用泵瓶", "不宣称洗净", "人物原生对白", "准确显示文字", "无音乐"],
+    "facts": [
+      {"fact_id": "f_use", "text": "湿发取液、揉开并抹入发根", "basis_kind": "category_common", "source_ref": "传统洗发品类使用情境"},
+      {"fact_id": "f_line", "text": "今天先到这里。／给自己一点时间", "basis_kind": "user_supplied", "source_ref": "本例锁定句与末文案的教学设定"}
+    ]
+  },
+  "subjects": [
+    {"subject_id": "person_a", "kind": "character", "description": "原创成年女性，头发已湿，在浴室镜前", "basis_kind": "fictional", "identity_constraints": ["同一人物与同一衣服", "全段湿发"]},
+    {"subject_id": "bottle", "kind": "product", "description": "通用无品牌已解锁泵瓶", "basis_kind": "fictional", "identity_constraints": ["瓶在台面右侧", "泵嘴始终同向"]}
+  ],
+  "assets": [
+    {"asset_id": "wash_video", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/wash-demo/v001/clips/wash.mp4", "producer_job_id": "video_wash", "known_duration_s": null},
+    {"asset_id": "wash_text", "kind": "alpha_video", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/wash-demo/v001/layers/text.mov", "producer_job_id": "text_wash", "known_duration_s": null},
+    {"asset_id": "wash_final", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/wash-demo/v001/final.mp4", "producer_job_id": "compose_wash", "known_duration_s": null}
+  ],
+  "shots": [
+    {
+      "shot_id": "s01", "frames": {"start": 0, "end": 180},
+      "viewer_takeaway": "这次使用从已湿头发和可操作泵瓶开始",
+      "visual": {"scene": "浴室镜前，台面在右侧", "subject_ids": ["person_a", "bottle"], "action": "左手拢湿发，右手取泵瓶；左手离开发丝，在泵嘴下伸平", "state_in": "左手拢发、右手空、瓶在台面且泵头已解锁", "state_out": "右手持瓶，左掌伸平接液，未按泵"},
+      "camera": {"size": "中近景", "view": "右前侧，可见湿发与双手", "movement": "固定", "light": "柔和浴室光", "color": "自然暖中性"},
+      "primary_job_id": "video_wash", "line_ids": [], "text_ids": [], "fact_ids": ["f_use"]
+    },
+    {
+      "shot_id": "s02", "frames": {"start": 180, "end": 480},
+      "viewer_takeaway": "人物完成取液，把注意力转回自己",
+      "visual": {"scene": "同一浴室", "subject_ids": ["person_a", "bottle"], "action": "180–240右拇指压泵，液体落左掌；240–300放稳瓶松手；300–320看镜中；320–440说锁定句；440–480短反应", "state_in": "右手持瓶，左掌空", "state_out": "瓶在右侧台面，右手空，左掌有液体未自发起泡"},
+      "camera": {"size": "先手部近景后中近景", "view": "同侧看泵嘴与掌心，再镜中人物", "movement": "放瓶后轻上移", "light": "同前", "color": "同前"},
+      "primary_job_id": "video_wash", "line_ids": ["l01"], "text_ids": [], "fact_ids": ["f_use", "f_line"]
+    },
+    {
+      "shot_id": "s03", "frames": {"start": 480, "end": 720},
+      "viewer_takeaway": "洗发刚开始，主题邀请清楚可读",
+      "visual": {"scene": "同一浴室", "subject_ids": ["person_a", "bottle"], "action": "480–540双掌揉开，540–600抹入湿发发根；600–720轻揉并降低动作幅度供读字", "state_in": "左掌有液体，右手空", "state_out": "双手在湿发发根，瓶没移动，未冲洗"},
+      "camera": {"size": "中近景", "view": "同侧，下方留字区", "movement": "固定", "light": "同前", "color": "同前"},
+      "primary_job_id": "video_wash", "line_ids": [], "text_ids": ["text_01"], "fact_ids": ["f_use", "f_line"]
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "video_wash", "kind": "primary", "method": "video_generation", "implementation": "seedance_genvideo",
+      "reason": "真人使用动作与原生对白共同发生", "unit_reason": "同一空间、人物、连续行动覆盖三个内部镜头",
+      "inputs": [], "outputs": ["wash_video"], "depends_on": [],
+      "timeline_frames": {"start": 0, "end": 720},
+      "segments": [{"shot_id": "s01", "local_frames": {"start": 0, "end": 180}}, {"shot_id": "s02", "local_frames": {"start": 180, "end": 480}}, {"shot_id": "s03", "local_frames": {"start": 480, "end": 720}}],
+      "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "当前视频请求时长与原生音频待确认"},
+      "references": [],
+      "spec": {"visual_style": "真人自然肤质与湿发，无品牌；不旋盖、不干发抹发梢、不出现冲洗结果", "audio": "人物句按audio_plan原生生成，保现场声，无音乐，无额外中文显示字"}
+    },
+    {
+      "job_id": "text_wash", "kind": "overlay", "method": "code_render", "implementation": "browser_canvas",
+      "reason": "准确单行中文完整制作120帧透明层", "unit_reason": "准确文字与真人底片分工",
+      "inputs": [], "outputs": ["wash_text"], "depends_on": [],
+      "timeline_frames": {"start": 600, "end": 720}, "segments": [{"shot_id": "s03", "local_frames": {"start": 0, "end": 120}}],
+      "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "Canvas字体与alpha编码待确认"},
+      "references": [],
+      "spec": {"canvas_px": [1080, 1920], "background": "transparent", "local_frames": 120, "fps": "60/1", "text_id": "text_01", "font_source": null, "audio": "none"}
+    },
+    {
+      "job_id": "compose_wash", "kind": "composite", "method": "composition", "implementation": "ffmpeg",
+      "reason": "单底片与短透明层精确偏移，保原生声音", "unit_reason": "混合两条已生产资产，不新增表演",
+      "inputs": ["wash_video", "wash_text"], "outputs": ["wash_final"], "depends_on": ["video_wash", "text_wash"],
+      "timeline_frames": {"start": 0, "end": 720}, "segments": [], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "真实输入格式与合成能力待确认"},
+      "references": [], "spec": {"operation": "按assembly与实际输入测量执行；短层结束不能截底片"}
+    }
+  ],
+  "reference_requirements": [
+    {"requirement_id": "r_state", "role": "motion", "subject_ids": ["person_a", "bottle"], "shot_ids": ["s01", "s02", "s03"], "provides": ["湿发初态", "左右手、压泵、放稳和液体状态"], "does_not_provide": ["严格生成轨迹保证"], "resolution": "text_spec", "asset_ids": [], "consumer_job_ids": ["video_wash"], "reason": "单一视频单元，三镜初末态与行动链已逐镜完整定义；无跨job身份需求"},
+    {"requirement_id": "r_font", "role": "typography", "subject_ids": [], "shot_ids": ["s03"], "provides": ["准确字形和固定字区"], "does_not_provide": ["真人身份"], "resolution": "deterministic_spec", "asset_ids": [], "consumer_job_ids": ["text_wash"], "reason": "display_text样式与text_wash.spec决定；真实字体生产前解决"}
+  ],
+  "audio_plan": {
+    "sound_required": true, "speech_policy": "required", "reason": "本例锁定人物原生句，不能静音或TTS补对白",
+    "lines": [{"line_id": "l01", "kind": "dialogue", "speaker": "人物A", "text": "今天先到这里。", "required": true, "active_frames": {"start": 320, "end": 440}, "delivery": "自然轻声，短起势，句尾落下", "source": {"kind": "native_dialogue", "asset_id": "wash_video", "producer_job_id": "video_wash", "source_range": null}}],
+    "music": {"mode": "none", "source": null, "active_frames": null, "notes": "无音乐要求"},
+    "sfx": [{"sfx_id": "pump", "event": "按泵与放瓶现场接触声", "active_frames": {"start": 180, "end": 300}, "required": false, "source": {"kind": "native_environment", "asset_id": "wash_video", "producer_job_id": "video_wash", "source_range": null}}]
+  },
+  "display_text": [{"text_id": "text_01", "content": "给自己一点时间", "frames": {"start": 600, "end": 720}, "style": {"rect_px": [120, 1500, 960, 1680], "font_family": null, "font_source": null, "font_size_px": 56, "color": "#FFFFFF", "align": "center"}, "producer_job_id": "text_wash", "source_ref": "本例锁定末文案"}],
+  "overlay_design": [
+    {"decision_id":"wash_palm","frames":{"start":0,"end":180},"decision":"none","reason":"观众先看湿发与空掌的位置，提示字会盖住接液的手。","layer_ids":[]},
+    {"decision_id":"wash_pump","frames":{"start":180,"end":480},"decision":"none","reason":"压泵后的液滴和镜中的神情是这段的信息，保持两个焦点可辨。","layer_ids":[]},
+    {"decision_id":"wash_roots","frames":{"start":480,"end":600},"decision":"none","reason":"双掌从揉开到抹入发根的连续动作需要看全，让标题稍晚出现。","layer_ids":[]},
+    {"decision_id":"wash_title","frames":{"start":600,"end":720},"decision":"layers","reason":"轻揉节奏放慢后再给出主题字。","layer_ids":["title"]}
+  ],
+  "assembly": {
+    "job_id": "compose_wash",
+    "visual_items": [
+      {"shot_id": "s01", "asset_id": "wash_video", "source_use": {"local_frames": {"start": 0, "end": 180}, "fps": "60/1", "note": "计划规范化源，实际源待测"}},
+      {"shot_id": "s02", "asset_id": "wash_video", "source_use": {"local_frames": {"start": 180, "end": 480}, "fps": "60/1", "note": "连续消费，不重置原声"}},
+      {"shot_id": "s03", "asset_id": "wash_video", "source_use": {"local_frames": {"start": 480, "end": 720}, "fps": "60/1", "note": "实际输出时长与源入出点待确认"}}
+    ],
+    "layers": [{"layer_id":"title","purpose":"主题字","coverage":"partial","attachment":"screen","blend_mode":"normal_over","asset_id": "wash_text", "source_local_frames": {"start": 0, "end": 120}, "target_frames": {"start": 600, "end": 720}, "fps": "60/1", "z_order": 10, "alpha_mode": "straight", "audio_policy": "discard_layer_preserve_base"}],
+    "transitions": [
+      {"transition_id": "t1", "from_shot_id": "s01", "to_shot_id": "s02", "type": "internal_cut", "cut_frame": 180, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "同侧、右手持瓶、左掌接液", "audio_policy": "保原生连续声", "executor_job_id": "video_wash"},
+      {"transition_id": "t2", "from_shot_id": "s02", "to_shot_id": "s03", "type": "internal_cut", "cut_frame": 480, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "左掌有液体，右手空，不重新取液", "audio_policy": "保原生连续声", "executor_job_id": "video_wash"}
+    ],
+    "audio_policy": "保底片原生句与现场声，透明层无声；最终mux另核主声与非静音",
+    "subtitles": {"mode": "speech", "line_ids": ["l01"], "alignment_source": "actual_audio_pending"}
+  },
+  "unresolved": [
+    {"issue_id": "u_video", "affects": ["video_wash"], "description": "当前请求时长/原生声音能力与实际输出源待确认", "required_before": "production"},
+    {"issue_id": "u_font", "affects": ["text_wash"], "description": "真实字体、许可与alpha通路待确认", "required_before": "production"},
+    {"issue_id": "u_mix", "affects": ["compose_wash"], "description": "真实源测量、对白核对与字幕对齐待取得", "required_before": "composition"}
+  ]
+}

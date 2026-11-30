@@ -1,0 +1,2065 @@
+{
+  "draft": {
+    "contract_version": "a2v.director-draft/2",
+    "task_id": "fragrance-date-35s",
+    "plan_version": "v001",
+    "task_type": "advertisement",
+    "deliverables": [
+      "final.mp4",
+      "script.md",
+      "director-breakdown.md",
+      "delivery.md",
+      "subtitles/",
+      "source.zip",
+      "source/index.json"
+    ],
+    "script_source": {
+      "path": "/workspace/anything2video/tasks/fragrance-date-35s/source/scripts/script.v001.md",
+      "version": "v001",
+      "sha256": "61493f9938486569c45bf2771ca4ff578dc054e646b9da69696ea5c3056026f9",
+      "contract_version": "a2v.script-md/1"
+    },
+    "script_map": [
+      {
+        "source_locator": "场一 玄关钩子与按泵试香",
+        "shot_ids": [
+          "s01"
+        ],
+        "line_ids": [
+          "l1"
+        ],
+        "text_ids": []
+      },
+      {
+        "source_locator": "场二 产品特写",
+        "shot_ids": [
+          "s02"
+        ],
+        "line_ids": [
+          "l2"
+        ],
+        "text_ids": []
+      },
+      {
+        "source_locator": "场三 出门与他在等",
+        "shot_ids": [
+          "s03"
+        ],
+        "line_ids": [
+          "l3"
+        ],
+        "text_ids": []
+      },
+      {
+        "source_locator": "场四 他靠近说好闻",
+        "shot_ids": [
+          "s04"
+        ],
+        "line_ids": [
+          "l4",
+          "l7"
+        ],
+        "text_ids": []
+      },
+      {
+        "source_locator": "场五 并肩走远",
+        "shot_ids": [
+          "s05"
+        ],
+        "line_ids": [
+          "l5"
+        ],
+        "text_ids": []
+      },
+      {
+        "source_locator": "场六 产品收束与主题字",
+        "shot_ids": [
+          "s06"
+        ],
+        "line_ids": [
+          "l6"
+        ],
+        "text_ids": [
+          "cta"
+        ]
+      }
+    ],
+    "video_spec": {
+      "width": 1920,
+      "height": 1080,
+      "fps": "60/1",
+      "total_frames": 2100,
+      "duration_s": 35,
+      "duration_reason": "六段快节奏叙事：钩子+按泵、产品、出门、靠近、走远、收束各3.6–7秒，事件密度高且保读字，合计35秒；60fps保证真人动作与代码液体运动顺滑。"
+    },
+    "creative_brief": {
+      "audience": "临出门总觉得“还差一点”、为约会反复照镜子的年轻人，原创场景假设",
+      "objective": "以出门前一下香氛的小选择，带出约会当晚气氛从赶时间到值得靠近的变化",
+      "core_message": "出门前就一下，气氛就从赶时间变成值得靠近",
+      "hook": {
+        "visual_trigger": "她外套已穿好、手已搭在门把上，手机弹出“到楼下了”，却回头照镜子停住，鞋柜上琥珀色香氛瓶在暖光里晃了一下",
+        "spoken_trigger": "约会前那点小心思，就藏在这一下。",
+        "why_continue": "观众想知道她差的那一点是什么、这一下会不会改变这场约会",
+        "payoff": "他靠近低声说“好闻”，两人并肩走远；结尾同款瓶与开头门边暖光回扣那一下，主题字落下",
+        "proof_shot_ids": [
+          "s01",
+          "s02",
+          "s04",
+          "s05",
+          "s06"
+        ],
+        "established_by_frame": 120
+      },
+      "constraints": [
+        "真人画面保真人质感",
+        "同人物脸与服装跨段固定",
+        "同款无品牌玻璃瓶跨段固定",
+        "人物句用Seedance原生音频",
+        "六句独立旁白用豆包TTS",
+        "配语音字幕",
+        "至少一段代码主画面",
+        "有可见用途的叠层",
+        "不编持香数字与任何效果数字",
+        "不用Blender"
+      ],
+      "facts": [
+        {
+          "fact_id": "f_use",
+          "text": "香氛在出门前轻喷并在腕上试香，属品类常见使用情境",
+          "basis_kind": "category_common",
+          "source_ref": "香氛品类传统用途，不指任何专属SKU"
+        },
+        {
+          "fact_id": "f_fiction",
+          "text": "林知、约会对象、玄关、门口街边与通用无品牌玻璃瓶均为原创虚构",
+          "basis_kind": "fictional",
+          "source_ref": "本稿写作注释"
+        },
+        {
+          "fact_id": "f_no_number",
+          "text": "全片不呈现持香时长、成分比例、价格、认证或任何效果数字",
+          "basis_kind": "fictional",
+          "source_ref": "本稿写作注释与用户不编持香数字要求"
+        }
+      ]
+    },
+    "subjects": [
+      {
+        "subject_id": "linzhi",
+        "kind": "character",
+        "description": "原创成年女性，约二十八岁，齐肩微卷发，米白针织上衣外搭浅驼色风衣，身形匀称，神态从容",
+        "basis_kind": "fictional",
+        "identity_constraints": [
+          "同脸型、发型与这套衣服跨四个真人段固定",
+          "暖光下保真实皮肤纹理"
+        ]
+      },
+      {
+        "subject_id": "date",
+        "kind": "character",
+        "description": "原创成年男性，约三十岁，干净短发，深灰大衣，身形偏高",
+        "basis_kind": "fictional",
+        "identity_constraints": [
+          "同脸型、短发与深灰大衣在三个外景段固定"
+        ]
+      },
+      {
+        "subject_id": "product",
+        "kind": "product",
+        "description": "原创通用无品牌香氛：细颈圆柱玻璃瓶，厚底，琥珀色液体，深色木质圆柱盖与细金属泵头，瓶身一枚无字浅色标签",
+        "basis_kind": "fictional",
+        "identity_constraints": [
+          "颜色、轮廓、泵头与厚底跨段固定",
+          "无品牌、无文字、无持香或成分标注"
+        ]
+      }
+    ],
+    "visual_design": {
+      "color_space": "sRGB",
+      "looks": [
+        {
+          "look_id": "warm_amber",
+          "name": "暖金琥珀夜",
+          "palette": [
+            {
+              "name": "暖金",
+              "hex": "#F3D9A6",
+              "role": "灯光高光与暖色光尘",
+              "weight": 0.22
+            },
+            {
+              "name": "琥珀",
+              "hex": "#C98B47",
+              "role": "液体与瓶身暖色重点",
+              "weight": 0.18
+            },
+            {
+              "name": "深褐夜",
+              "hex": "#1E1712",
+              "role": "背景与暗部",
+              "weight": 0.34
+            },
+            {
+              "name": "暖白",
+              "hex": "#F6EFE3",
+              "role": "皮肤明部与墙面",
+              "weight": 0.16
+            },
+            {
+              "name": "烟木",
+              "hex": "#6E5A44",
+              "role": "台面与中间调",
+              "weight": 0.1
+            }
+          ],
+          "lighting": "暖色主光来自室内台灯与室外暖路灯的侧逆方向，右侧窄条高光勾瓶身与头发轮廓，左侧宽软填光保暗部信息",
+          "contrast": "中等反差，暖金与深褐夜分离主体，暗部保留可读细节，瓶身高光克制不糊",
+          "skin_treatment": "自然肤色与真实起伏，暖光下保留皮肤纹理与细小高光，不磨皮、不染成橙塑料感",
+          "palette_asset_id": null
+        }
+      ]
+    },
+    "overlay_design": [
+      {
+        "decision_id": "od01",
+        "frames": {
+          "start": 0,
+          "end": 288
+        },
+        "decision": "none",
+        "reason": "玄关真人开场只靠雾与现场光，不加屏幕层，注意力留给她这一下",
+        "layer_ids": []
+      },
+      {
+        "decision_id": "od02",
+        "frames": {
+          "start": 288,
+          "end": 588
+        },
+        "decision": "none",
+        "reason": "产品代码段自带光扫与液体运动，无需再叠层",
+        "layer_ids": []
+      },
+      {
+        "decision_id": "od03",
+        "frames": {
+          "start": 588,
+          "end": 948
+        },
+        "decision": "none",
+        "reason": "出门与等待是真人情绪，不加层",
+        "layer_ids": []
+      },
+      {
+        "decision_id": "od04",
+        "frames": {
+          "start": 948,
+          "end": 1368
+        },
+        "decision": "layers",
+        "reason": "他靠近时用暖色光尘与柔光扫可视化这一下的气味在两人之间散开，支持气氛变化，避开脸与字幕区",
+        "layer_ids": [
+          "scent_layer"
+        ]
+      },
+      {
+        "decision_id": "od05",
+        "frames": {
+          "start": 1368,
+          "end": 1740
+        },
+        "decision": "none",
+        "reason": "并肩走远靠真人动作收束，不加层",
+        "layer_ids": []
+      },
+      {
+        "decision_id": "od06",
+        "frames": {
+          "start": 1740,
+          "end": 2100
+        },
+        "decision": "layers",
+        "reason": "结尾主题字用准确中文透明层，单独制作叠在代码产品上",
+        "layer_ids": [
+          "cta_layer"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "asset_id": "product_ref",
+        "kind": "image",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/references/product.png"
+      },
+      {
+        "asset_id": "woman_ref",
+        "kind": "image",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/references/woman.png"
+      },
+      {
+        "asset_id": "man_ref",
+        "kind": "image",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/references/man.png"
+      },
+      {
+        "asset_id": "clip_entry",
+        "kind": "video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/clips/entry.mp4"
+      },
+      {
+        "asset_id": "clip_product",
+        "kind": "video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/clips/product.mp4"
+      },
+      {
+        "asset_id": "clip_meet",
+        "kind": "video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/clips/meet.mp4"
+      },
+      {
+        "asset_id": "clip_date",
+        "kind": "video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/clips/date.mp4"
+      },
+      {
+        "asset_id": "clip_walk",
+        "kind": "video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/clips/walk.mp4"
+      },
+      {
+        "asset_id": "clip_end",
+        "kind": "video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/clips/endcard.mp4"
+      },
+      {
+        "asset_id": "scent_alpha",
+        "kind": "alpha_video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/layers/scent/scent_alpha.mov"
+      },
+      {
+        "asset_id": "cta_alpha",
+        "kind": "alpha_video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/layers/cta/cta_alpha.mov"
+      },
+      {
+        "asset_id": "vo",
+        "kind": "audio",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/narration/voice.wav"
+      },
+      {
+        "asset_id": "final",
+        "kind": "video",
+        "source": "planned",
+        "planned_path": "/workspace/anything2video/tasks/fragrance-date-35s/final.mp4"
+      }
+    ],
+    "shots": [
+      {
+        "shot_id": "s01",
+        "look_id": "warm_amber",
+        "frames": {
+          "start": 0,
+          "end": 288
+        },
+        "viewer_takeaway": "她临出门还差一点；拿起香、按一下，那点犹豫就散了，这一下是为约会做的选择",
+        "visual": {
+          "scene": "家门口玄关，鞋柜上一只细颈玻璃香氛瓶，门在人物右手边",
+          "subject_ids": [
+            "linzhi",
+            "product"
+          ],
+          "action": "她外套已穿好、手搭门把，手机弹出“到楼下了”；回头照镜子理领口又停住；拿起香氛瓶，拇指按泵一次，细雾在暖光里绽开；瓶底放稳，抬腕贴鼻轻吸，肩落下",
+          "state_in": "外套已穿，手在门把上，瓶立在鞋柜，手机亮起",
+          "state_out": "瓶已放稳在鞋柜，她放下手腕拿起包，准备开门，眼神松动"
+        },
+        "camera": {
+          "size": "中近景转手部近景",
+          "view": "人物右前侧，门、手机、香氛瓶与手都在画面",
+          "movement": "短推近按泵与雾的接触",
+          "light": "室内暖台灯侧光，雾在逆光下发亮",
+          "color": "暖金与深褐，皮肤自然"
+        },
+        "primary_job_id": "video_entry",
+        "line_ids": [
+          "l1"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_use",
+          "f_fiction",
+          "f_no_number"
+        ]
+      },
+      {
+        "shot_id": "s02",
+        "look_id": "warm_amber",
+        "frames": {
+          "start": 288,
+          "end": 588
+        },
+        "viewer_takeaway": "这只瓶本身就值得被靠近：玻璃、琥珀液体、光，都有质感",
+        "visual": {
+          "scene": "深色台面暖光产品空间，背景虚化暖褐",
+          "subject_ids": [
+            "product"
+          ],
+          "action": "瓶身从暗处进光，光扫过瓶肩与瓶身，琥珀液体在瓶内轻轻旋动，瓶颈、泵头与厚底清晰，末段轻停",
+          "state_in": "瓶立于台面，暗部为主，液体静止",
+          "state_out": "瓶身被暖光勾亮，液体旋动后放缓，泵头与标签面可读"
+        },
+        "camera": {
+          "size": "产品特写",
+          "view": "三分之四低机位",
+          "movement": "短推近+轻微视差，非整圈转台",
+          "light": "暗场窄条高光+柔亮边，暖金反射",
+          "color": "琥珀与深褐，暗场高对比"
+        },
+        "primary_job_id": "code_product",
+        "line_ids": [
+          "l2"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_fiction",
+          "f_no_number"
+        ]
+      },
+      {
+        "shot_id": "s03",
+        "look_id": "warm_amber",
+        "frames": {
+          "start": 588,
+          "end": 948
+        },
+        "viewer_takeaway": "她真的出门了，而他已经等在路灯下，看见她就站直",
+        "visual": {
+          "scene": "楼下门口，暖色路灯，台阶与门在左",
+          "subject_ids": [
+            "linzhi",
+            "date"
+          ],
+          "action": "门推开，她步下台阶；他抬头看见她，原本随意的站姿收紧站直；她快步走近，嘴角先扬起来",
+          "state_in": "门关，他低头等候",
+          "state_out": "门开，她到台阶中段，他站直朝向她"
+        },
+        "camera": {
+          "size": "全景转中景",
+          "view": "侧向同侧，门与两人位置清楚",
+          "movement": "随她下台阶短跟移",
+          "light": "暖路灯侧逆，轮廓暖金，夜色深褐",
+          "color": "暖金与深褐夜，皮肤自然"
+        },
+        "primary_job_id": "video_meet",
+        "line_ids": [
+          "l3"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_fiction"
+        ]
+      },
+      {
+        "shot_id": "s04",
+        "look_id": "warm_amber",
+        "frames": {
+          "start": 948,
+          "end": 1368
+        },
+        "viewer_takeaway": "他一靠近就闻到、气氛暖了下来；开头那一下在约会现场被兑现",
+        "visual": {
+          "scene": "门口近处，两人靠近，暖路灯在侧后",
+          "subject_ids": [
+            "linzhi",
+            "date"
+          ],
+          "action": "他上前半步俯身靠近她肩颈，停一下低声说“好闻”；她先低头笑再抬眼看他；暖色光尘在两人之间浮起又散开",
+          "state_in": "两人拉到对话距离，她略仰头",
+          "state_out": "他已直回一点，她含笑看他，气氛松开"
+        },
+        "camera": {
+          "size": "近景双人",
+          "view": "过肩偏侧，两人脸与接触可读",
+          "movement": "近固定，随靠近极轻推",
+          "light": "暖路灯侧逆+柔填光，脸不糊",
+          "color": "暖金主导，暗部深褐"
+        },
+        "primary_job_id": "video_date",
+        "line_ids": [
+          "l4",
+          "l7"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_fiction"
+        ]
+      },
+      {
+        "shot_id": "s05",
+        "look_id": "warm_amber",
+        "frames": {
+          "start": 1368,
+          "end": 1740
+        },
+        "viewer_takeaway": "从“还差一点”到并肩走远，她整个人松弛下来了",
+        "visual": {
+          "scene": "街边，暖路灯与远处暖色光斑",
+          "subject_ids": [
+            "linzhi",
+            "date"
+          ],
+          "action": "两人并肩迈步，她的手自然搭上他递来的手臂；路灯掠过发梢与手腕；他们走向画外，背景化成暖色光斑",
+          "state_in": "两人并肩起步，手未相触",
+          "state_out": "手搭上手臂，两人走远，背景虚成暖色光斑"
+        },
+        "camera": {
+          "size": "中景转远景",
+          "view": "侧后方跟移",
+          "movement": "缓跟，随走远拉开",
+          "light": "暖路灯流动光，发梢手腕高光",
+          "color": "暖金点缀，深褐夜背景"
+        },
+        "primary_job_id": "video_walk",
+        "line_ids": [
+          "l5"
+        ],
+        "text_ids": [],
+        "fact_ids": [
+          "f_fiction"
+        ]
+      },
+      {
+        "shot_id": "s06",
+        "look_id": "warm_amber",
+        "frames": {
+          "start": 1740,
+          "end": 2100
+        },
+        "viewer_takeaway": "回到那只瓶：出门前就一下，主题收束并回扣开头",
+        "visual": {
+          "scene": "暖光产品空间，背景透着开头门边的暖色记忆光",
+          "subject_ids": [
+            "product"
+          ],
+          "action": "同款瓶居中偏上，光再次掠过瓶身，液体轻轻旋动后放缓，结尾主题字在下三分之一淡入并轻留",
+          "state_in": "瓶立于暖光台面，字未出现",
+          "state_out": "瓶身被暖光勾亮停稳，主题字“出门前，就一下。”清晰可读"
+        },
+        "camera": {
+          "size": "产品特写",
+          "view": "略低三分之四",
+          "movement": "极缓推近与轻微视差，持续有液体运动",
+          "light": "暖金侧逆+柔填光，背景暖褐渐变",
+          "color": "琥珀与暖金收束"
+        },
+        "primary_job_id": "code_endcard",
+        "line_ids": [
+          "l6"
+        ],
+        "text_ids": [
+          "cta"
+        ],
+        "fact_ids": [
+          "f_no_number",
+          "f_fiction"
+        ]
+      }
+    ],
+    "jobs": [
+      {
+        "job_id": "ref_product",
+        "kind": "reference",
+        "method": "image_generation",
+        "implementation": "current_genimage",
+        "reason": "无真实SKU资料，需一张原创通用瓶外形供真人段与两段代码产品保持同一形体",
+        "unit_reason": "一张正面三分之四产品图即可覆盖轮廓、液体色与泵盖",
+        "inputs": [],
+        "outputs": [
+          "product_ref"
+        ],
+        "timeline_frames": null,
+        "segments": [],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "本会话GenImage字段与ratio枚举已记录，实际生成待执行"
+        },
+        "references": [],
+        "spec": {
+          "route": "image_generation",
+          "purpose": "product_identity",
+          "must_show": [
+            "细颈圆柱玻璃瓶轮廓与厚底",
+            "琥珀色液体",
+            "深色木质圆柱盖与细金属泵头",
+            "瓶身一枚无字浅色标签"
+          ],
+          "composition": "深色台面三分之四产品图，暖侧光，背景虚化暖褐，无品牌无文字",
+          "provides": [
+            "瓶形比例与轮廓",
+            "液体颜色",
+            "泵盖结构"
+          ],
+          "does_not_provide": [
+            "真实SKU或性能",
+            "持香成分或数字"
+          ],
+          "ratio": "1:1"
+        }
+      },
+      {
+        "job_id": "ref_woman",
+        "kind": "reference",
+        "method": "image_generation",
+        "implementation": "current_genimage",
+        "reason": "四个真人段需要同一张脸与服装，避免跨段身份漂移",
+        "unit_reason": "一张半身身份图覆盖脸、发型与整套服装",
+        "inputs": [],
+        "outputs": [
+          "woman_ref"
+        ],
+        "timeline_frames": null,
+        "segments": [],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "本会话GenImage字段与ratio枚举已记录，实际生成待执行"
+        },
+        "references": [],
+        "spec": {
+          "route": "image_generation",
+          "purpose": "character_identity",
+          "must_show": [
+            "原创成年女性脸型与齐肩微卷发",
+            "米白针织上衣+浅驼风衣的完整肩身"
+          ],
+          "composition": "单人半身正面中性站姿，暖灰背景，柔和侧前光，无剧情无其他人物无文字",
+          "provides": [
+            "脸型发型",
+            "这套服装"
+          ],
+          "does_not_provide": [
+            "背景与光线",
+            "逐帧身份保证"
+          ],
+          "ratio": "3:4"
+        }
+      },
+      {
+        "job_id": "ref_man",
+        "kind": "reference",
+        "method": "image_generation",
+        "implementation": "current_genimage",
+        "reason": "三个外景段需要同一位约会对象的脸与深灰大衣",
+        "unit_reason": "一张半身身份图覆盖脸、短发与大衣",
+        "inputs": [],
+        "outputs": [
+          "man_ref"
+        ],
+        "timeline_frames": null,
+        "segments": [],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "本会话GenImage字段与ratio枚举已记录，实际生成待执行"
+        },
+        "references": [],
+        "spec": {
+          "route": "image_generation",
+          "purpose": "character_identity",
+          "must_show": [
+            "原创成年男性脸型与干净短发",
+            "深灰大衣完整肩身"
+          ],
+          "composition": "单人半身正面中性，暖灰背景，柔和侧前光，无剧情无文字",
+          "provides": [
+            "脸型与短发",
+            "深灰大衣"
+          ],
+          "does_not_provide": [
+            "背景与光线",
+            "逐帧身份保证"
+          ],
+          "ratio": "3:4"
+        }
+      },
+      {
+        "job_id": "video_entry",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "玄关真人钩子含按泵、雾与试香的连续表演，需真人质感原生演绎",
+        "unit_reason": "同空间同人物一镜覆盖s01全部动作",
+        "inputs": [
+          "woman_ref",
+          "product_ref"
+        ],
+        "outputs": [
+          "clip_entry"
+        ],
+        "timeline_frames": {
+          "start": 0,
+          "end": 288
+        },
+        "segments": [
+          {
+            "shot_id": "s01"
+          }
+        ],
+        "request_duration_s": 5,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "GenVideo ratio枚举、duration 4–30、参考上限已记录，原生声音字段按当前接口"
+        },
+        "references": [
+          {
+            "requirement_id": "r_woman",
+            "asset_id": "woman_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_product",
+            "asset_id": "product_ref",
+            "role": "product",
+            "required": true
+          }
+        ],
+        "spec": {
+          "style": "真人生活摄影，暖台灯侧光，皮肤与大衣布料自然，真实支撑与接触",
+          "audio": "无人物对白，旁白由外部TTS负责；保泵头按压、细雾、鞋柜与门边现场声，不配音乐",
+          "protected": [
+            "同一瓶不出现第二瓶",
+            "按泵只一次后瓶放稳在鞋柜",
+            "同脸、发型、米白针织+浅驼风衣"
+          ],
+          "references_order": [
+            "woman_ref=图1 仅身份/服装",
+            "product_ref=图2 仅瓶形/液体色/泵盖"
+          ],
+          "tempo": {
+            "intent": "先把‘临出门差一点’的紧绷摆出来，按泵立刻给雾与松肩的反馈，快而不乱",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "手搭门把、手机亮起“到楼下了”",
+                "feedback": "观众看出她正要出门赴约"
+              },
+              {
+                "at_s": 0.8,
+                "action": "回头照镜理领口又停住",
+                "feedback": "差一点的犹豫可见"
+              },
+              {
+                "at_s": 1.6,
+                "action": "抬手拿起香氛瓶",
+                "feedback": "瓶进入她的手"
+              },
+              {
+                "at_s": 2.2,
+                "action": "拇指按泵一次，细雾在灯下绽开",
+                "feedback": "雾发亮，即时可见"
+              },
+              {
+                "at_s": 3.2,
+                "action": "瓶底放稳，转腕贴鼻轻吸",
+                "feedback": "肩落下、眼神松开"
+              },
+              {
+                "at_s": 4.0,
+                "action": "放下手腕、拿包准备开门",
+                "feedback": "她准备好了"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "job_id": "code_product",
+        "kind": "primary",
+        "method": "code_render",
+        "implementation": "three_webgl",
+        "reason": "玻璃与琥珀液体的反射、透射和高光需可控的三维光学表现，是本次真正的代码主画面之一",
+        "unit_reason": "五秒产品特写一段，专注形体与材质",
+        "inputs": [
+          "product_ref"
+        ],
+        "outputs": [
+          "clip_product"
+        ],
+        "timeline_frames": {
+          "start": 288,
+          "end": 588
+        },
+        "segments": [
+          {
+            "shot_id": "s02"
+          }
+        ],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "capture_browser three_webgl 与 /_a2v_modules/ 导入映射已记录，实际捕获待执行"
+        },
+        "references": [
+          {
+            "requirement_id": "r_product",
+            "asset_id": "product_ref",
+            "role": "product",
+            "required": true
+          }
+        ],
+        "spec": {
+          "canvas_px": [
+            1920,
+            1080
+          ],
+          "fps": "60/1",
+          "total_frames": 300,
+          "background": "深褐夜渐变，虚化暖褐环境",
+          "objects": [
+            "productRoot玻璃瓶(Lathe轮廓+厚底)",
+            "独立琥珀液体网格",
+            "深色木质圆柱盖",
+            "细金属泵头",
+            "无字浅色标签"
+          ],
+          "materials": {
+            "glass": "MeshPhysicalMaterial transmission~1.0, ior1.5, roughness0.05, thickness适中",
+            "liquid": "MeshPhysicalMaterial 琥珀色透射，颜色#C98B47",
+            "cap": "深色木材 roughness0.6",
+            "pump": "金属 metalness0.9 roughness0.3"
+          },
+          "lighting": "RoomEnvironment+PMREM 环境反射；主侧逆窄光+柔填光；一条移动细亮光扫过瓶身",
+          "camera": "三分之四低机位短推近，轻微视差，非整圈转台",
+          "motion": "0–1.2s 暗处进光与短推；0–3s 瓶身小角度旋转约25°；液体全程轻旋；0.5–2.5s 光扫横过；4–5s 液体放缓轻停",
+          "purpose": "主叙事产品画面，完整300源帧以60fps进入assembly"
+        }
+      },
+      {
+        "job_id": "video_meet",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "出门与等待是真人连续行动与情绪，需真人表演",
+        "unit_reason": "同门口同人物一镜覆盖s03",
+        "inputs": [
+          "woman_ref",
+          "man_ref"
+        ],
+        "outputs": [
+          "clip_meet"
+        ],
+        "timeline_frames": {
+          "start": 588,
+          "end": 948
+        },
+        "segments": [
+          {
+            "shot_id": "s03"
+          }
+        ],
+        "request_duration_s": 6,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "GenVideo 字段与枚举已记录，实际生成待执行"
+        },
+        "references": [
+          {
+            "requirement_id": "r_woman",
+            "asset_id": "woman_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_man",
+            "asset_id": "man_ref",
+            "role": "identity",
+            "required": true
+          }
+        ],
+        "spec": {
+          "style": "真人夜景摄影，暖路灯侧逆，皮肤与大衣自然",
+          "audio": "无对白，旁白外部TTS；保门轴、脚步与夜色环境声，不配音乐",
+          "protected": [
+            "同脸与服装",
+            "门在左、他在台阶下、她从门内走出"
+          ],
+          "references_order": [
+            "woman_ref=图1 她",
+            "man_ref=图2 他"
+          ],
+          "tempo": {
+            "intent": "省路程，门一开就出人，靠站直与快步把关系推到位",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "门推开，她步下台阶",
+                "feedback": "她出门了"
+              },
+              {
+                "at_s": 1.0,
+                "action": "他抬头看见，站直",
+                "feedback": "他的在意可见"
+              },
+              {
+                "at_s": 2.2,
+                "action": "她快步走近，嘴角上扬",
+                "feedback": "气氛开始暖"
+              },
+              {
+                "at_s": 4.0,
+                "action": "两人拉到对话距离",
+                "feedback": "准备接下一个靠近"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "job_id": "video_date",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "靠近、低声说话与她的反应需真人原生表演与原生声音",
+        "unit_reason": "同门口近处一镜覆盖s04，含一句原生对白",
+        "inputs": [
+          "woman_ref",
+          "man_ref"
+        ],
+        "outputs": [
+          "clip_date"
+        ],
+        "timeline_frames": {
+          "start": 948,
+          "end": 1368
+        },
+        "segments": [
+          {
+            "shot_id": "s04"
+          }
+        ],
+        "request_duration_s": 7,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "GenVideo 字段与原生声音待实际受理"
+        },
+        "references": [
+          {
+            "requirement_id": "r_woman",
+            "asset_id": "woman_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_man",
+            "asset_id": "man_ref",
+            "role": "identity",
+            "required": true
+          }
+        ],
+        "spec": {
+          "style": "真人夜景近景，暖路灯侧逆+柔填光，脸与接触清楚",
+          "audio": "他说一句低声道白‘好闻’，现场低声、自然；保夜色环境声，不配音乐，旁白外部TTS",
+          "dialogue": [
+            {
+              "line_id": "l7",
+              "speaker": "date",
+              "text": "好闻。",
+              "local_s": 4.4,
+              "delivery": "靠近她肩颈后停一下，低声、带笑意，不喊不夸张",
+              "required": true
+            }
+          ],
+          "protected": [
+            "两张脸与深灰大衣/风衣固定",
+            "靠近方向一致，不换位跳变"
+          ],
+          "references_order": [
+            "woman_ref=图1 她",
+            "man_ref=图2 他"
+          ],
+          "tempo": {
+            "intent": "靠近要快，气味被闻到要有停顿，情绪落点清楚",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "两人已靠近，她略仰头",
+                "feedback": "距离已近"
+              },
+              {
+                "at_s": 0.8,
+                "action": "他上前半步俯身靠近肩颈",
+                "feedback": "靠近发生"
+              },
+              {
+                "at_s": 4.4,
+                "action": "停一下低声说‘好闻’",
+                "feedback": "这句话落地"
+              },
+              {
+                "at_s": 5.2,
+                "action": "她先低头笑再抬眼看他",
+                "feedback": "气氛暖下来"
+              },
+              {
+                "at_s": 6.2,
+                "action": "暖色光尘在两人间浮起散开",
+                "feedback": "感受被可视化"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "job_id": "video_walk",
+        "kind": "primary",
+        "method": "video_generation",
+        "implementation": "seedance_genvideo",
+        "reason": "并肩走远与手搭手臂是真人连续动作，需真人质感收束",
+        "unit_reason": "同街边一镜覆盖s05",
+        "inputs": [
+          "woman_ref",
+          "man_ref"
+        ],
+        "outputs": [
+          "clip_walk"
+        ],
+        "timeline_frames": {
+          "start": 1368,
+          "end": 1740
+        },
+        "segments": [
+          {
+            "shot_id": "s05"
+          }
+        ],
+        "request_duration_s": 7,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "GenVideo 字段与枚举已记录，实际生成待执行"
+        },
+        "references": [
+          {
+            "requirement_id": "r_woman",
+            "asset_id": "woman_ref",
+            "role": "identity",
+            "required": true
+          },
+          {
+            "requirement_id": "r_man",
+            "asset_id": "man_ref",
+            "role": "identity",
+            "required": true
+          }
+        ],
+        "spec": {
+          "style": "真人夜景，暖路灯流动光，发梢与手腕高光，背景暖色光斑",
+          "audio": "无对白，旁白外部TTS；保脚步与夜色环境声，不配音乐",
+          "protected": [
+            "同脸与服装",
+            "并肩方向与手搭手臂的接触"
+          ],
+          "references_order": [
+            "woman_ref=图1 她",
+            "man_ref=图2 他"
+          ],
+          "tempo": {
+            "intent": "走起来就有结果：手搭上、走远、背景化光，收得轻快",
+            "events": [
+              {
+                "at_s": 0.0,
+                "action": "两人并肩迈步",
+                "feedback": "已经在一起走"
+              },
+              {
+                "at_s": 1.2,
+                "action": "她的手搭上他递来的手臂",
+                "feedback": "关系确认"
+              },
+              {
+                "at_s": 2.5,
+                "action": "路灯掠过发梢与手腕",
+                "feedback": "暖光流动"
+              },
+              {
+                "at_s": 4.5,
+                "action": "走远，背景化暖色光斑",
+                "feedback": "收束走远"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "job_id": "code_endcard",
+        "kind": "primary",
+        "method": "code_render",
+        "implementation": "three_webgl",
+        "reason": "结尾同款产品与主题收束用可控三维光学与持续运动，避免静止尾屏，是第二段代码主画面",
+        "unit_reason": "六秒产品收束一段，字体另由透明层制作",
+        "inputs": [
+          "product_ref"
+        ],
+        "outputs": [
+          "clip_end"
+        ],
+        "timeline_frames": {
+          "start": 1740,
+          "end": 2100
+        },
+        "segments": [
+          {
+            "shot_id": "s06"
+          }
+        ],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "capture_browser three_webgl 已记录，实际捕获待执行"
+        },
+        "references": [
+          {
+            "requirement_id": "r_product",
+            "asset_id": "product_ref",
+            "role": "product",
+            "required": true
+          }
+        ],
+        "spec": {
+          "canvas_px": [
+            1920,
+            1080
+          ],
+          "fps": "60/1",
+          "total_frames": 360,
+          "background": "暖褐渐变，带门边暖光的柔光记忆",
+          "objects": [
+            "productRoot玻璃瓶(居中偏上)",
+            "琥珀液体",
+            "深色木盖",
+            "金属泵头",
+            "无字标签"
+          ],
+          "materials": {
+            "glass": "同code_product玻璃参数",
+            "liquid": "琥珀透射#C98B47",
+            "cap": "深色木材",
+            "pump": "金属"
+          },
+          "lighting": "暖金侧逆+柔填光，1.0–3.0s 一条光扫过瓶身",
+          "camera": "略低三分之四，极缓推近+轻微视差",
+          "motion": "整段瓶身持续小角度旋转约30°、液体持续轻旋、光扫一次、镜头极缓推进；无静止停屏；下三分之一留出主题字区",
+          "purpose": "结尾产品与主题收束，完整360源帧以60fps进入assembly"
+        }
+      },
+      {
+        "job_id": "overlay_scent",
+        "kind": "overlay",
+        "method": "code_render",
+        "implementation": "motion_overlays",
+        "reason": "把‘这一下的气味在两人之间散开’用暖色光尘与柔光扫可视化，是有用途的屏幕层",
+        "unit_reason": "一段局部窗口只覆盖靠近与闻到的瞬间",
+        "inputs": [],
+        "outputs": [
+          "scent_alpha"
+        ],
+        "timeline_frames": {
+          "start": 948,
+          "end": 1368
+        },
+        "segments": [
+          {
+            "shot_id": "s04"
+          }
+        ],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "render_overlays 内置 particles/light_sweep 与RGBA合同已记录，实际渲染待执行"
+        },
+        "references": [],
+        "spec": {
+          "tool": "render_overlays.render",
+          "canvas": {
+            "width": 1920,
+            "height": 1080,
+            "fps": "60/1",
+            "count": 420
+          },
+          "target_frames": {
+            "start": 948,
+            "end": 1368
+          },
+          "effects": [
+            {
+              "kind": "particles",
+              "frames": {
+                "start": 0,
+                "end": 420
+              },
+              "anchor": {
+                "mode": "screen",
+                "xy": [
+                  960,
+                  520
+                ]
+              },
+              "color": "#F3D9A6",
+              "opacity": 0.55,
+              "particles": {
+                "seed": 20261124,
+                "count": 90,
+                "life_frames": 90,
+                "spread": 260
+              },
+              "fade_frames": 20
+            },
+            {
+              "kind": "light_sweep",
+              "frames": {
+                "start": 20,
+                "end": 160
+              },
+              "anchor": {
+                "mode": "screen",
+                "xy": [
+                  960,
+                  540
+                ]
+              },
+              "color": "#F6EFE3",
+              "opacity": 0.35,
+              "fade_frames": 24
+            }
+          ],
+          "protected_regions": [
+            {
+              "rect_px": [
+                520,
+                180,
+                1400,
+                620
+              ],
+              "frames": {
+                "start": 0,
+                "end": 420
+              }
+            },
+            {
+              "rect_px": [
+                360,
+                900,
+                1560,
+                1040
+              ],
+              "frames": {
+                "start": 0,
+                "end": 420
+              }
+            }
+          ],
+          "purpose": "在靠近时浮起暖色光尘、一次柔光扫，避开两张脸与字幕区"
+        }
+      },
+      {
+        "job_id": "text_cta",
+        "kind": "overlay",
+        "method": "code_render",
+        "implementation": "browser_canvas",
+        "reason": "结尾主题字需准确中文与真实字体，单独透明层保证字形，不靠视频模型或三维烘焙",
+        "unit_reason": "一段300帧局部层落在产品收束段",
+        "inputs": [],
+        "outputs": [
+          "cta_alpha"
+        ],
+        "timeline_frames": {
+          "start": 1800,
+          "end": 2100
+        },
+        "segments": [
+          {
+            "shot_id": "s06"
+          }
+        ],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "capture_browser rgba_sequence + 已部署Noto Sans CJK SC 字体已记录，实际捕获待执行"
+        },
+        "references": [],
+        "spec": {
+          "canvas_px": [
+            1920,
+            1080
+          ],
+          "fps": "60/1",
+          "local_frames": 300,
+          "background": "transparent",
+          "text_id": "cta",
+          "content": "出门前，就一下。",
+          "font_file": "$A2V_FONT_DIR/NotoSansCJKsc-Bold.otf",
+          "font_family": "Noto Sans CJK SC",
+          "font_size_px": 68,
+          "color": "#F6EFE3",
+          "rect_px": [
+            360,
+            720,
+            1560,
+            880
+          ],
+          "align": "center",
+          "motion": "0–24帧自下淡入12px并轻微提亮，其后保持可读，末8帧不抖",
+          "audio": "none"
+        }
+      },
+      {
+        "job_id": "voice",
+        "kind": "audio",
+        "method": "tts",
+        "implementation": "doubao_tts2_http",
+        "reason": "六句独立旁白需真实中文声音与句级锚点，串起处境、用途与行动",
+        "unit_reason": "同一解说者按段落合成保语气承接",
+        "inputs": [],
+        "outputs": [
+          "vo"
+        ],
+        "timeline_frames": {
+          "start": 0,
+          "end": 2100
+        },
+        "segments": [],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "doubao_tts2_http prepare/preflight/synthesize 与24k PCM已记录，实际合成待执行"
+        },
+        "references": [],
+        "spec": {
+          "line_ids": [
+            "l1",
+            "l2",
+            "l3",
+            "l4",
+            "l5",
+            "l6"
+          ],
+          "mode": "paragraph",
+          "voice": {
+            "voice_id": "zh_female_xiaohe_uranus_bigtts",
+            "source_ref": "[SIGNED_URL]",
+            "language": "zh-CN",
+            "relationship": "像身边的朋友在出门前轻声提醒，动作处明快，感受处放松，结尾清楚收束",
+            "base_delivery": "自然亲近，不播报、不喊卖；问句轻提，动词有落点，句尾不统一上扬"
+          },
+          "provider": {
+            "resource_id": "seed-tts-2.0",
+            "sample_rate": 24000,
+            "format": "pcm",
+            "enable_subtitle": true
+          },
+          "timing": "按六个目标窗放置真实句界；实际音长未测，超窗回报不截字"
+        }
+      },
+      {
+        "job_id": "compose",
+        "kind": "composite",
+        "method": "composition",
+        "implementation": "ffmpeg",
+        "reason": "六段真实片段、两层透明层、六句旁白与一句原生对白按全局帧与样本时钟合成",
+        "unit_reason": "等实际视频/音频/图层就绪后一次组装，不新增故事",
+        "inputs": [
+          "clip_entry",
+          "clip_product",
+          "clip_meet",
+          "clip_date",
+          "clip_walk",
+          "clip_end",
+          "scent_alpha",
+          "cta_alpha",
+          "vo"
+        ],
+        "outputs": [
+          "final"
+        ],
+        "timeline_frames": {
+          "start": 0,
+          "end": 2100
+        },
+        "segments": [],
+        "request_duration_s": null,
+        "capability": {
+          "level": "schema_declared",
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "scope": "apply_overlays/encode_final/verify_final 正常入口已记录，实际合成待执行"
+        },
+        "references": [],
+        "spec": {
+          "operation": "按assembly消费真实源；叠scent与cta透明层；混入已核旁白并保底片原生对白与现场声；无音乐；字或声音改后重输出final并重测"
+        }
+      }
+    ],
+    "reference_requirements": [
+      {
+        "requirement_id": "r_product",
+        "role": "product",
+        "subject_ids": [
+          "product"
+        ],
+        "shot_ids": [
+          "s01",
+          "s02",
+          "s06"
+        ],
+        "provides": [
+          "无品牌细颈玻璃瓶轮廓与比例",
+          "琥珀液体颜色",
+          "深色木盖与细金属泵头",
+          "无字标签面"
+        ],
+        "does_not_provide": [
+          "真实SKU或品牌",
+          "持香时长成分等参数"
+        ],
+        "resolution": "reference",
+        "reason": "跨真人段与两段代码产品需同一形体，只用品类原创外形"
+      },
+      {
+        "requirement_id": "r_woman",
+        "role": "identity",
+        "subject_ids": [
+          "linzhi"
+        ],
+        "shot_ids": [
+          "s01",
+          "s03",
+          "s04",
+          "s05"
+        ],
+        "provides": [
+          "同脸型与齐肩微卷发",
+          "米白针织+浅驼风衣"
+        ],
+        "does_not_provide": [
+          "背景与光线",
+          "逐帧身份保证"
+        ],
+        "resolution": "reference",
+        "reason": "四个真人段同一人物，需身份图减少漂移"
+      },
+      {
+        "requirement_id": "r_man",
+        "role": "identity",
+        "subject_ids": [
+          "date"
+        ],
+        "shot_ids": [
+          "s03",
+          "s04",
+          "s05"
+        ],
+        "provides": [
+          "同脸型与干净短发",
+          "深灰大衣"
+        ],
+        "does_not_provide": [
+          "背景与光线",
+          "逐帧身份保证"
+        ],
+        "resolution": "reference",
+        "reason": "三个外景段同一位约会对象，需身份图"
+      },
+      {
+        "requirement_id": "r_space",
+        "role": "scene_space",
+        "subject_ids": [],
+        "shot_ids": [
+          "s01",
+          "s03",
+          "s04",
+          "s05"
+        ],
+        "provides": [
+          "玄关鞋柜与门的位置关系",
+          "楼下门口台阶与街边方位"
+        ],
+        "does_not_provide": [
+          "跨文件无缝保证"
+        ],
+        "resolution": "text_spec",
+        "asset_ids": [],
+        "consumer_job_ids": [
+          "video_entry",
+          "video_meet",
+          "video_date",
+          "video_walk"
+        ],
+        "reason": "空间关系由shots.visual描述即可，不另建空景图"
+      },
+      {
+        "requirement_id": "r_style",
+        "role": "style",
+        "subject_ids": [],
+        "shot_ids": [
+          "s01",
+          "s02",
+          "s03",
+          "s04",
+          "s05",
+          "s06"
+        ],
+        "provides": [
+          "暖金/琥珀/深褐夜/暖白的整片色光方案与暖侧逆方向"
+        ],
+        "does_not_provide": [
+          "严格色差保证",
+          "色块版式"
+        ],
+        "resolution": "text_spec",
+        "asset_ids": [],
+        "consumer_job_ids": [
+          "ref_product",
+          "ref_woman",
+          "ref_man",
+          "video_entry",
+          "code_product",
+          "video_meet",
+          "video_date",
+          "video_walk",
+          "code_endcard",
+          "overlay_scent",
+          "text_cta"
+        ],
+        "reason": "全片共享同版look，直接消费hex与光线规格，无需实体色卡"
+      },
+      {
+        "requirement_id": "r_motion",
+        "role": "motion",
+        "subject_ids": [
+          "linzhi",
+          "product",
+          "date"
+        ],
+        "shot_ids": [
+          "s01",
+          "s04"
+        ],
+        "provides": [
+          "按泵一次与腕试香的起终态",
+          "俯身靠近与停一下再说话的起终态"
+        ],
+        "does_not_provide": [
+          "最终材质或生成动作保证"
+        ],
+        "resolution": "text_spec",
+        "asset_ids": [],
+        "consumer_job_ids": [
+          "video_entry",
+          "video_date"
+        ],
+        "reason": "两处动作简单，用job.spec.tempo的确定秒窗与事件即可，不另画动作板"
+      },
+      {
+        "requirement_id": "r_scent_layer",
+        "role": "sensory_scene",
+        "subject_ids": [],
+        "shot_ids": [
+          "s04"
+        ],
+        "provides": [
+          "暖色光尘与一次柔光扫的屏幕层规格"
+        ],
+        "does_not_provide": [
+          "真实气味或空间贴合",
+          "遮挡"
+        ],
+        "resolution": "deterministic_spec",
+        "asset_ids": [],
+        "consumer_job_ids": [
+          "overlay_scent"
+        ],
+        "reason": "叠层由render_overlays内置particles/light_sweep确定绘制"
+      },
+      {
+        "requirement_id": "r_text",
+        "role": "typography",
+        "subject_ids": [],
+        "shot_ids": [
+          "s06"
+        ],
+        "provides": [
+          "准确主题字与字区"
+        ],
+        "does_not_provide": [
+          "旁白或语音字幕对齐"
+        ],
+        "resolution": "deterministic_spec",
+        "asset_ids": [],
+        "consumer_job_ids": [
+          "text_cta"
+        ],
+        "reason": "text_cta.spec与display_text控制，真实字体待执行核字节"
+      }
+    ],
+    "audio_plan": {
+      "sound_required": true,
+      "speech_policy": "required",
+      "reason": "完整卖货广告，六句旁白串起处境/用途/气氛/行动，另有一句现场人物对白，不能以环境声或音乐替代语音",
+      "lines": [
+        {
+          "line_id": "l1",
+          "kind": "narration",
+          "speaker": "解说",
+          "text": "约会前那点小心思，就藏在这一下。",
+          "required": true,
+          "active_frames": {
+            "start": 6,
+            "end": 250
+          },
+          "delivery": "像朋友轻声点破，前句轻、‘这一下’有落点，不拉长",
+          "source": {
+            "kind": "tts",
+            "asset_id": "vo",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l2",
+          "kind": "narration",
+          "speaker": "解说",
+          "text": "清透的玻璃，一晃，琥珀色的光。",
+          "required": true,
+          "active_frames": {
+            "start": 300,
+            "end": 560
+          },
+          "delivery": "放慢一点描述质感，三个意群轻连，句尾不飘",
+          "source": {
+            "kind": "tts",
+            "asset_id": "vo",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l3",
+          "kind": "narration",
+          "speaker": "解说",
+          "text": "门一开，他已经在等。",
+          "required": true,
+          "active_frames": {
+            "start": 600,
+            "end": 920
+          },
+          "delivery": "开门见人，明快，重音在‘已经在等’",
+          "source": {
+            "kind": "tts",
+            "asset_id": "vo",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l4",
+          "kind": "narration",
+          "speaker": "解说",
+          "text": "靠近一点，气氛就不一样了。",
+          "required": true,
+          "active_frames": {
+            "start": 960,
+            "end": 1180
+          },
+          "delivery": "前半轻、后半松开下沉，像感受不是宣告",
+          "source": {
+            "kind": "tts",
+            "asset_id": "vo",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l5",
+          "kind": "narration",
+          "speaker": "解说",
+          "text": "不是换了个人，是换了个心情。",
+          "required": true,
+          "active_frames": {
+            "start": 1380,
+            "end": 1700
+          },
+          "delivery": "两句对照清楚，后句轻快收，不喊",
+          "source": {
+            "kind": "tts",
+            "asset_id": "vo",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l6",
+          "kind": "narration",
+          "speaker": "解说",
+          "text": "下次出门，也留这一下。",
+          "required": true,
+          "active_frames": {
+            "start": 1800,
+            "end": 2080
+          },
+          "delivery": "像邀请，句尾自然落下，不促销腔",
+          "source": {
+            "kind": "tts",
+            "asset_id": "vo",
+            "source_range": null
+          }
+        },
+        {
+          "line_id": "l7",
+          "kind": "dialogue",
+          "speaker": "date",
+          "text": "好闻。",
+          "required": true,
+          "active_frames": {
+            "start": 1210,
+            "end": 1350
+          },
+          "delivery": "靠近肩颈后低声、带笑意，两个字自然",
+          "source": {
+            "kind": "native_dialogue",
+            "asset_id": "clip_date",
+            "source_range": null
+          }
+        }
+      ],
+      "music": {
+        "mode": "none",
+        "source": null,
+        "active_frames": null,
+        "notes": "无音乐；由真实旁白、原生对白与现场声组织，保留必要空窗"
+      },
+      "sfx": [
+        {
+          "sfx_id": "pump",
+          "event": "拇指按泵",
+          "active_frames": {
+            "start": 120,
+            "end": 170
+          },
+          "required": true,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "clip_entry",
+            "source_range": null
+          }
+        },
+        {
+          "sfx_id": "mist",
+          "event": "细雾喷出",
+          "active_frames": {
+            "start": 150,
+            "end": 230
+          },
+          "required": false,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "clip_entry",
+            "source_range": null
+          }
+        },
+        {
+          "sfx_id": "foot",
+          "event": "脚步与夜色",
+          "active_frames": {
+            "start": 1380,
+            "end": 1560
+          },
+          "required": false,
+          "source": {
+            "kind": "native_environment",
+            "asset_id": "clip_walk",
+            "source_range": null
+          }
+        }
+      ]
+    },
+    "display_text": [
+      {
+        "text_id": "cta",
+        "content": "出门前，就一下。",
+        "frames": {
+          "start": 1800,
+          "end": 2100
+        },
+        "style": {
+          "rect_px": [
+            360,
+            720,
+            1560,
+            880
+          ],
+          "font_source": "$A2V_FONT_DIR/NotoSansCJKsc-Bold.otf",
+          "font_family": "Noto Sans CJK SC",
+          "font_size_px": 68,
+          "color": "#F6EFE3",
+          "align": "center",
+          "subtitle_avoid_rect_px": [
+            360,
+            940,
+            1560,
+            1030
+          ]
+        },
+        "producer_job_id": "text_cta",
+        "source_ref": "文学稿显示文字"
+      }
+    ],
+    "assembly": {
+      "job_id": "compose",
+      "visual_items": [
+        {
+          "shot_id": "s01",
+          "asset_id": "clip_entry"
+        },
+        {
+          "shot_id": "s02",
+          "asset_id": "clip_product"
+        },
+        {
+          "shot_id": "s03",
+          "asset_id": "clip_meet"
+        },
+        {
+          "shot_id": "s04",
+          "asset_id": "clip_date"
+        },
+        {
+          "shot_id": "s05",
+          "asset_id": "clip_walk"
+        },
+        {
+          "shot_id": "s06",
+          "asset_id": "clip_end"
+        }
+      ],
+      "layers": [
+        {
+          "layer_id": "scent_layer",
+          "asset_id": "scent_alpha",
+          "source_local_frames": {
+            "start": 0,
+            "end": 420
+          },
+          "target_frames": {
+            "start": 948,
+            "end": 1368
+          },
+          "fps": "60/1",
+          "z_order": 5,
+          "alpha_mode": "straight",
+          "audio_policy": "discard_layer_preserve_base",
+          "purpose": "靠近时暖色光尘与柔光扫，可视化气味散开",
+          "coverage": "partial",
+          "attachment": "screen",
+          "base_asset_id": "clip_date",
+          "blend_mode": "normal_over",
+          "source_kind": "rgba_sequence",
+          "rect_px": [
+            0,
+            0,
+            1920,
+            1080
+          ]
+        },
+        {
+          "layer_id": "cta_layer",
+          "asset_id": "cta_alpha",
+          "source_local_frames": {
+            "start": 0,
+            "end": 300
+          },
+          "target_frames": {
+            "start": 1800,
+            "end": 2100
+          },
+          "fps": "60/1",
+          "z_order": 10,
+          "alpha_mode": "straight",
+          "audio_policy": "discard_layer_preserve_base",
+          "purpose": "结尾准确中文主题字",
+          "coverage": "partial",
+          "attachment": "screen",
+          "base_asset_id": "clip_end",
+          "blend_mode": "normal_over",
+          "source_kind": "rgba_sequence",
+          "rect_px": [
+            360,
+            720,
+            1560,
+            880
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "transition_id": "t12",
+          "from_shot_id": "s01",
+          "to_shot_id": "s02",
+          "type": "cut",
+          "cut_frame": 288,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "玄关雾光切到同色系瓶身进光，用雾→液体的光做动机",
+          "audio_policy": "现场雾声在真实边界收束，旁白时钟不重置",
+          "executor_job_id": "compose"
+        },
+        {
+          "transition_id": "t23",
+          "from_shot_id": "s02",
+          "to_shot_id": "s03",
+          "type": "cut",
+          "cut_frame": 588,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "产品暖光切到门外暖路灯，色温承接",
+          "audio_policy": "旁白连续，现场声切换",
+          "executor_job_id": "compose"
+        },
+        {
+          "transition_id": "t34",
+          "from_shot_id": "s03",
+          "to_shot_id": "s04",
+          "type": "cut",
+          "cut_frame": 948,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "她走近后切近景靠近，动作轴同一侧",
+          "audio_policy": "旁白与原生对白各自时钟，不重叠",
+          "executor_job_id": "compose"
+        },
+        {
+          "transition_id": "t45",
+          "from_shot_id": "s04",
+          "to_shot_id": "s05",
+          "type": "cut",
+          "cut_frame": 1368,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "闻过之后切并肩走远，情绪承接",
+          "audio_policy": "原生对白已收，旁白进下一句",
+          "executor_job_id": "compose"
+        },
+        {
+          "transition_id": "t56",
+          "from_shot_id": "s05",
+          "to_shot_id": "s06",
+          "type": "cut",
+          "cut_frame": 1740,
+          "target_frames": null,
+          "from_handle_frames": null,
+          "to_handle_frames": null,
+          "match": "走远背景化光斑切回同款瓶，光色回扣",
+          "audio_policy": "旁白进入收束句，现场声收",
+          "executor_job_id": "compose"
+        }
+      ],
+      "audio_policy": "底片保原生对白‘好闻’与现场声，旁白由TTS按真实样本混入；无音乐；最终核音轨非静音、主声混入与全片时长",
+      "subtitles": {
+        "mode": "speech",
+        "line_ids": [
+          "l1",
+          "l2",
+          "l3",
+          "l4",
+          "l5",
+          "l6",
+          "l7"
+        ],
+        "alignment_source": "actual_audio_pending"
+      }
+    },
+    "unresolved": [
+      {
+        "issue_id": "u_tools",
+        "affects": [
+          "ref_product",
+          "ref_woman",
+          "ref_man",
+          "video_entry",
+          "video_meet",
+          "video_date",
+          "video_walk"
+        ],
+        "description": "按本会话真实GenImage/GenVideo定义与枚举提交，参考图实际附件顺序在生产请求映射登记，不猜上限",
+        "required_before": "production"
+      },
+      {
+        "issue_id": "u_font",
+        "affects": [
+          "text_cta",
+          "compose"
+        ],
+        "description": "确认已部署Noto Sans CJK SC真实字体文件字节与许可，透明层捕获与字幕导出实际核",
+        "required_before": "production"
+      },
+      {
+        "issue_id": "u_voice",
+        "affects": [
+          "voice"
+        ],
+        "description": "实际合成后测句界与样本边界，核内容一致性；发音与自然度核听单独披露",
+        "required_before": "production"
+      },
+      {
+        "issue_id": "u_sources",
+        "affects": [
+          "compose"
+        ],
+        "description": "取真实片段/图层/声音测量、原生对白核验、字幕与映射后再合成与测final",
+        "required_before": "composition"
+      }
+    ]
+  },
+  "script": "# 就一下\n\n整体要求：约35秒原创香氛品类广告，1920×1080、60fps；真人画面保持真人质感，至少一段真正的代码主画面进入成片；人物句用 Seedance 2.5 原生音频，独立旁白用豆包语音合成2.0；配语音字幕。无实物品牌与SKU资料，使用原创通用玻璃香氛瓶，不编持香时长、成分比例、价格、认证或任何效果数字。\n\n## 创作意图\n\n让临出门前反复照镜子、总觉得“还差一点”的人认出自己：一次很小的选择——拿起那瓶香、按一下——就能把“赶着出门”的紧绷，换成“值得被靠近”的从容；结尾让同一下选择被约会现场兑现。\n\n## 正文\n\n### 场一　内景｜家门口玄关｜傍晚\n\n林知已经穿好外套，一只手搭在门把上。鞋柜上的手机亮起，是约会对象发来的消息：“到楼下了。”她没立刻开门，先回头看了一眼门边的镜子，抬手理了理领口，又停住——好像还差一点什么。\n\n她的目光落到鞋柜角落一只细颈玻璃香氛瓶上，琥珀色液体在暖光里晃了一下。她伸手拿起，拇指按下泵头。极细的雾在灯下绽开，短暂发亮。她把瓶底放稳，抬起手腕贴近鼻尖，轻轻吸一下，肩膀落下，眼里那点犹豫散了。\n\n**旁白**\n\n约会前那点小心思，就藏在这一下。\n\n### 场二　产品特写｜无人物｜暖光棚拍\n\n玻璃瓶立在深色台面上，光沿着瓶肩与瓶身滑过，琥珀色液体在瓶内轻轻旋动，瓶颈与泵头清晰，标签干净、无字。\n\n**旁白**\n\n清透的玻璃，一晃，琥珀色的光。\n\n### 场三　外景｜楼下门口｜夜\n\n门被推开，林知步下台阶。路灯下，约会对象先看见她，原本随意的站姿一下收紧，站直了。她快步走过去，嘴角先扬起来。\n\n**旁白**\n\n门一开，他已经在等。\n\n### 场四　外景｜门口近处｜夜\n\n两人靠近。他上前半步，微微俯身靠近她的肩颈，停了一下。\n\n**他（低声）**\n\n好闻。\n\n林知先低头笑，再抬眼看他。暖黄的路灯光像被这一下点亮，细小的暖色光尘在他们之间浮起又散开。\n\n**旁白**\n\n靠近一点，气氛就不一样了。\n\n### 场五　外景｜街边｜夜\n\n两人并肩往前走出画面，她的手自然搭上他递来的手臂；路灯在发梢和手腕上掠过，背景化成暖色光斑。没有人再说话，只留下脚步声和远处的夜色。\n\n**旁白**\n\n不是换了个人，是换了个心情。\n\n### 场六　产品收束｜无人物｜暖光棚拍\n\n同款玻璃香氛瓶回到画面，光再一次掠过瓶身，液体轻旋后停在原处；画面回到开头那扇门与鞋柜的暖色记忆。\n\n**显示文字**\n\n出门前，就一下。\n\n**旁白**\n\n下次出门，也留这一下。\n\n## 写作注释\n\n- 钩子：首幅动作——她穿好外套、手已在门把上，手机弹出“到楼下了”，却回头照镜子、停住；第一声原句——“约会前那点小心思，就藏在这一下。”观众想知道：她还差的那一点到底是什么，会不会耽误出门；结尾由他靠近低声说“好闻”、两人并肩走远兑现——那一下，正好用上了。\n- 产品使用链：看瓶 → 拿起 → 按下泵头 → 雾绽开 → 腕上试香 → 放稳；接触与反馈连续，不出现凭空出现的效果。\n- 事实边界：只呈现可见的玻璃、液体、雾、光与人物反应。“气氛不一样了”“好闻”是人物与旁白的主观感受，属于原创情境，不作持香时长、成分、功效或认证承诺；全片不出现任何数字型效果。\n- 原创设定：林知、约会对象、玄关、门口与街边、通用无品牌玻璃香氛瓶均为原创虚构；无真实品牌、无真实证言。\n- 声音：人物句“好闻”由约会对象当场低声说出，用 Seedance 原生音频；其余六句为独立旁白，用豆包语音合成2.0，自然、像身边的人在提醒；动作保留泵头、雾、脚步与夜色的现场声。音乐从简或无。\n- 显示文字仅结尾一句主题邀请，与旁白分开，不作为语音转写。\n",
+  "origin": {
+    "session_id": "sesn-20261123203834-awu95u9llr",
+    "agent_version": 95,
+    "draft_remote_path": "/workspace/anything2video/tasks/fragrance-date-35s/source/projects/plan/director-draft.v001.json",
+    "first_failure": "决策窗口须按层开始/结束点拆分",
+    "replayed_source": "actual_Write_and_Edit_events_in_chronological_order"
+  }
+}

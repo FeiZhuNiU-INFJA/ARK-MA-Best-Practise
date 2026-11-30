@@ -1,0 +1,11 @@
+{
+  "revision": "canvas2d-formal-20261124",
+  "authorship": "独立中文方法与本技能RGBA合同；不引用或调用其他技能",
+  "git_sources": [
+    {"url": "https://github.com/konvajs/konva", "commit": "47129386ac70bde176b683f5dc410a281d5464bd", "license": "MIT", "files": ["src/Context.ts", "src/Shape.ts", "src/Node.ts"], "adopted": ["组先完整绘制", "一次apply group opacity", "绘制状态隔离"]},
+    {"url": "https://github.com/motion-canvas/motion-canvas", "commit": "7b91435c301d530351dcf5ebb91dd139c002e405", "license": "MIT", "files": ["packages/2d/src/lib/components/Node.ts"], "adopted": ["cache bounds含文字/线宽/滤镜padding", "保正式像素密度", "组内预合成"]},
+    {"url": "https://github.com/fabricjs/fabric.js", "commit": "22fe3ffe0b000332499c54f2fe39811807164884", "license": "MIT", "files": ["packages/core/src/canvas/StaticCanvas.ts"], "adopted": ["每帧清屏", "明确transform", "稳定层序"]}
+  ],
+  "not_adopted": ["框架安装", "外部技能嵌套", "requestAnimationFrame作为正式时钟", "缩小分辨率或跳帧换性能", "未经证据的跟踪/遮挡保证"],
+  "validation": "真实Git源码已回读；本地仅静态检查，媒体与JS运行在MA"
+}

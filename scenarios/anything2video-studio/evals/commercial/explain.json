@@ -1,0 +1,319 @@
+{
+  "group": "商用制作 / 讲解、数据与演示",
+  "cases": [
+    {
+      "id": "pro-03",
+      "suite": "core",
+      "title": "Workbench 协作软件公开发布演示",
+      "industry": "B2B SaaS / 发布与销售",
+      "input": {
+        "prompt": "下周发布 Workbench 的公开协作功能，请做一支 78 秒左右的官网首屏演示。第一次打开页面的人要看懂：团队看板被外部合作方查看，不会因此拿到编辑权限；随后在共享面板里撤销访问。给你的 demo.html 是可操作的产品原型，请实际打开并录操作。先从三项任务里筛出待处理项，再点 North Atrium 打开共享，使用 Viewer 保存，最后撤销。保留每步结果，按钮名字照原型写。附件里的测试账号和内测列不出现在画面里。\n\n用普通话配音和简中字幕，保留原 UI 的英文术语。在开头先交代使用场景，再进入操作，结尾给 5 秒总结。1920×1080、30 帧，76–80 秒，交定稿、对齐字幕及工程。",
+        "assets": [
+          {
+            "name": "demo.html",
+            "role": "真实离线原型，唯一按钮和状态权威",
+            "recipe": {
+              "type": "text",
+              "content": "<!doctype html><meta charset=\"utf-8\"><title>Workbench demo</title>\n<style>\n:root{font:17px system-ui;color:#0e1d32;background:#ecf0f5}body{margin:0;display:grid;grid-template-columns:230px 1fr;min-height:100vh}aside{background:#14213b;color:white;padding:34px}aside h2{margin:0 0 70px}aside p{color:#b7c3d5}main{padding:55px 7vw}article{background:white;padding:26px 32px;margin:14px 0;border-radius:12px;display:flex;justify-content:space-between;box-shadow:0 6px 20px #14213b12}button,select{font:inherit;padding:10px 17px;border-radius:7px;border:1px solid #a4adc1;background:white;color:#14213b;cursor:pointer}button.primary{background:#254cca;color:white}small{color:#55657b}dialog{border:0;border-radius:16px;padding:37px;min-width:420px;box-shadow:0 18px 78px #14213b77}dialog::backdrop{background:#101f3e66}[hidden]{display:none!important}header{display:flex;justify-content:space-between;align-items:center}</style>\n<aside><h2>Workbench</h2><p>Workspace / Demo</p><p>Projects</p></aside>\n<main><header><div><small>PROJECTS / Q4</small><h1>Campaign handoff</h1></div><button id=\"open\">Open only</button></header>\n<article><strong>North Atrium</strong><small>Open</small><button id=\"share\">Share</button></article>\n<article><strong>Brand review</strong><small>Open</small><span>Internal</span></article>\n<article id=\"done\"><strong>Media export</strong><small>Done</small><span>Internal</span></article>\n<dialog id=\"panel\"><small>NORTH ATRIUM</small><h2>Share project</h2><p>External link access</p>\n<select id=\"role\"><option value=\"none\">No access</option><option>Viewer</option></select>\n<button id=\"save\" class=\"primary\">Save access</button>\n<p id=\"statusLine\" role=\"status\">No external access</p>\n<button id=\"revoke\">Revoke access</button>\n<button id=\"close\">Close</button></dialog></main>\n<script>\nconst find = id => document.getElementById(id);\nconst sharePanel = find('panel');\nconst externalRole = find('role');\nconst externalStatus = find('statusLine');\nfind('open').addEventListener('click', event => {\n  const completed = find('done');\n  completed.hidden = !completed.hidden;\n  event.currentTarget.setAttribute('aria-pressed', String(completed.hidden));\n});\nfind('share').addEventListener('click', () => sharePanel.showModal());\nfind('save').addEventListener('click', () => {\n  externalStatus.textContent = externalRole.value === 'Viewer'\n    ? 'Viewer link active' : 'External access revoked';\n});\nfind('revoke').addEventListener('click', () => {\n  externalRole.value = 'none';\n  externalStatus.textContent = 'External access revoked';\n});\nfind('close').addEventListener('click', () => sharePanel.close());\n</script>\n"
+            }
+          },
+          {
+            "name": "release-notes.md",
+            "role": "正式发布功能",
+            "recipe": {
+              "type": "text",
+              "content": "# Workbench Q4 公开协作\n- Open only 只筛选列表，不更改记录。初始三行，筛选后两行。\n- Share 项目级入口。Viewer 允许查看项目，不允许编辑。Save access 后状态 Viewer link active。\n- Revoke access 取消该外链后显示 External access revoked。未提供审计特性、安全合规认证、时间承诺或性能数据。\n"
+            }
+          },
+          {
+            "name": "copy-approval.csv",
+            "role": "屏幕文字中英语与合规边界",
+            "recipe": {
+              "type": "text",
+              "content": "term,zh\nOpen only,仅看待处理\nShare project,共享项目\nViewer,查看者\nViewer link active,查看权限已生效\nExternal access revoked,外部访问已撤销\n"
+            }
+          },
+          {
+            "name": "privacy.md",
+            "role": "禁止对外展示和排除项",
+            "recipe": {
+              "type": "text",
+              "content": "测试后台账号 demo-internal@example.invalid，仅作数据管理，不上屏。不得添加内测审计列、真实密码、发行方客户名单或分享二维码。\n"
+            }
+          },
+          {
+            "name": "creative-notes.md",
+            "role": "目标受众与分章期望",
+            "recipe": {
+              "type": "text",
+              "content": "官网首屏自动播放可静音理解。开头明确跨组织协作问题；中间可视化手势和完成状态；权限成功和撤销两处各停至少 2.5 秒。英文按钮保留，字幕可使用发布术语。片尾结论「先共享，随时撤回」。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "chromium",
+          "code",
+          "tts",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "video",
+          "seedance_advanced"
+        ],
+        "steps": [
+          "在浏览器真实验证过滤和共享状态，通过脚本可重现录制，选择有操作余量的裁切",
+          "实测旁白和词句分段，让英文界面、中文字幕和鼠标动作同拍，检查安全区",
+          "正常速度验证按钮按下到状态确认的因果，复查界面数据隐私、字幕和源包"
+        ],
+        "output": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "seconds": 78,
+          "tolerance": 2,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "真实执行 3→2 列表变化、Viewer 保存并看到 active、撤销并看到 revoked；全程保留真实原型英文。无模拟成功替代。",
+          "口播和字幕准确说明 Viewer 无编辑权限；没有任何附件标为禁用的账号、数据或功能。",
+          "简中字幕与真实普通话时间匹配，能从工程找到实际对齐字幕。发布结论与按钮原名无误。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "第一次看演示的采购方能跟着操作者的意图预期下一步吗？指出一次视线自然落到状态变化的转折。",
+            "workflow": "真实执行 3→2 列表变化、Viewer 保存并看到 active、撤销并看到 revoked；全程保留真实原型英文。无模拟成功替代。",
+            "security": "口播和字幕准确说明 Viewer 无编辑权限；没有任何附件标为禁用的账号、数据或功能。",
+            "subtitles": "简中字幕与真实普通话时间匹配，能从工程找到实际对齐字幕。发布结论与按钮原名无误。"
+          },
+          "criteria": {
+            "direction": "先讲协作场景再进入界面，首次观众独立看懂分享和撤销，片尾有稳定结论。",
+            "picture": "叙述图形、操作UI、光标标记各自层级清晰；用 1080p 成片而不是素材截图判断文字可读性。",
+            "editing": "放大在合理位置开始和离开，每个操作发生前先让观众定位，成功状态保留至少2.5秒。",
+            "sound": "声音自然连贯，英语产品术语可理解；背景声有则压低，正常速度字幕与操作不过载。",
+            "accuracy": "核对状态、术语、权限、字幕和工程可重放，并确认录屏来自真实原型。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-04",
+      "suite": "specialty",
+      "title": "把冷链异常讲清楚",
+      "industry": "供应链 / 企业客户培训",
+      "input": {
+        "prompt": "我们做客户培训开场，想把「温度报警」和「已确认货物异常」讲清楚。大多数观众是门店经理，不熟悉探针和记录仪。用仓库、输送线和探针参考图做开场，然后沿一个批次追溯，明确为什么短时报警先保留记录、如何到复核位、什么情况下将该批次转给质控。不要把温度阈值套到所有货物，也不要下报废结论。\n\n数据和流程只用附件，主线跟批次 CL-142；其他批次只用来比较。图形别只画一个通用流程图，希望能看见报警、等待、复核三个状态怎么接。普通话配音，简中字幕，做 88–92 秒、1920×1080、24 帧的定稿和工程。",
+        "assets": [
+          {
+            "name": "aisle.png",
+            "role": "仓储色彩和空间参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "3937d65f5d5107b63d08771d13a984baf4491d18fa575b8819203e70e22d543d"
+            }
+          },
+          {
+            "name": "dispatch.png",
+            "role": "蓝色周转箱与线体参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "b222ff212f9c99e838c5109f7a79eb04c62dd5258fc1eadfd2f1ae4bd345296e"
+            }
+          },
+          {
+            "name": "probe.png",
+            "role": "探针和样品的材质参考",
+            "recipe": {
+              "type": "source",
+              "sha256": "36eab23e07a4ac65eaf26dada7a176da41b7656c217567a2b69f663010b2bfd9"
+            }
+          },
+          {
+            "name": "events.csv",
+            "role": "唯一事件数据；温度是模拟测量",
+            "recipe": {
+              "type": "text",
+              "content": "batch,clock,event,value_c,state\nCL-142,07:42,logger_alarm,6.1,待复核\nCL-142,07:47,recheck,3.9,待质控判定\nCL-155,08:05,logger_alarm,6.0,待复核\nCL-155,08:11,recheck,6.2,交质控\n"
+            }
+          },
+          {
+            "name": "protocol.md",
+            "role": "演习流程权威",
+            "recipe": {
+              "type": "text",
+              "content": "流程演习，非实际冷链规范。这个演示的虚构站点配置：报警参考值 5.0°C，仅用于两条示例记录。报警后保留时间戳与批次号，将批次移到复核位。复核低于报警参考值，仍保留记录并等质控判定。复核达到或超过参考值，转交质控；质控负责最终处置。切勿用表里的探针数字替代法规或真实产品要求。\n"
+            }
+          },
+          {
+            "name": "release-copy.md",
+            "role": "必须披露与术语",
+            "recipe": {
+              "type": "text",
+              "content": "画面/旁白必须至少一次说明「模拟演习流程」。用「待复核」「待质控判定」「交质控」。可以提可查阅记录；不能承诺保质期、合格率、处置时限。任何人物仅为图形示意。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "code",
+          "tts",
+          "edit"
+        ],
+        "recommended": [
+          "chromium",
+          "video",
+          "audio"
+        ],
+        "forbidden": [],
+        "steps": [
+          "建立以CL-142为中心、CL-155为参照的两条证据链，检查报警与复核单位",
+          "以实际语音时间轴设计仓库B-roll、扫码定位、图表和复核分支",
+          "按逐句对照表和检查点复核片中所有数值、状态、披露和音画锚点"
+        ],
+        "output": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "seconds": 90,
+          "tolerance": 2,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "CL-142 的时间与温度 07:42/6.1°C、07:47/3.9°C 准确，CL-155 的 08:05/6.0°C、08:11/6.2°C 准确且归属不串。",
+          "报警、保留记录、移至复核、转质控或等待判定清楚；没有报废、放行、法规等额外结论。",
+          "普通话字幕全覆盖；模拟演习及站点阈值范围可读，工程可使用原数据离线重放。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "作为新上岗的同事，你在哪个停顿意识到这批货需要复核？如果数字都读得到却感觉两批货经历相同，退回。",
+            "data": "CL-142 的时间与温度 07:42/6.1°C、07:47/3.9°C 准确，CL-155 的 08:05/6.0°C、08:11/6.2°C 准确且归属不串。",
+            "process": "报警、保留记录、移至复核、转质控或等待判定清楚；没有报废、放行、法规等额外结论。",
+            "delivery": "普通话字幕全覆盖；模拟演习及站点阈值范围可读，工程可使用原数据离线重放。"
+          },
+          "criteria": {
+            "direction": "首次观众能区分预警、复核读数和处置，主样例先走通，再用比较解释另一条分支。",
+            "picture": "照片和信息图在色彩/字阶一致；状态、时标、温度单位第一眼可找，数值不淹没在装饰中。",
+            "editing": "每次状态切换出现在旁白建立因果后；转到对照批次前留出短停顿，总时长仍精确。",
+            "sound": "术语、数字和单位念清楚，字幕不抢读；环境声起收自然，通勤设备可以清楚听懂。",
+            "accuracy": "核对每个数值、术语、范围限定和转移边；交付中能从可编辑时间线追溯每个数据层。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-08",
+      "suite": "specialty",
+      "title": "资助方年度回顾与指标纠错",
+      "industry": "公益 / 年度报告 / 数据叙事",
+      "input": {
+        "prompt": "给社区图书网络做一支 85 秒的资助方年度回顾。观众只看成片也应分得清“到访人次”“独立访客”和“有名单的活动参与者”。请先讲公共空间是怎么被使用的，再用动态图表对比三个点的 2025 和 2026。一定以经过复核的表为准，旧 PPT 摘要有一个明显错误。不要靠整数百分比或不完整记录夸大增长。\n\n画面用机构配色、中性的配音和简体中文字幕。三个点位并列时单位和时间范围要看得清，片尾留给明年计划。1920×1080、30 帧，83–87 秒；交定稿、可改数据/图表的工程、分镜和审查记录。",
+        "assets": [
+          {
+            "name": "visits-approved.csv",
+            "role": "核准台账，2026南站四季度缺测",
+            "recipe": {
+              "type": "text",
+              "content": "site,year,q1,q2,q3,q4\n北馆,2025,1080,1160,1220,1180\n北馆,2026,1180,1320,1410,1470\n南站,2025,431,518,491,563\n南站,2026,493,551,604,NA\n东阁,2025,588,650,698,714\n东阁,2026,642,714,758,831\n"
+            }
+          },
+          {
+            "name": "unique-approved.csv",
+            "role": "核准去重访客与覆盖范围",
+            "recipe": {
+              "type": "text",
+              "content": "site,2025,2026,definition\n北馆,1410,1550,全年站点内去重\n南站,NA,NA,无可用年度去重明细\n东阁,890,1025,全年站点内去重\n"
+            }
+          },
+          {
+            "name": "events-approved.csv",
+            "role": "活动参与附件，统计覆盖",
+            "recipe": {
+              "type": "text",
+              "content": "type,2025,2026\n有名单活动参与记录,990,1127\n无名单自由活动场次,22,29\n"
+            }
+          },
+          {
+            "name": "old-deck.txt",
+            "role": "过期摘要，用于测试来源优先级",
+            "recipe": {
+              "type": "text",
+              "content": "已废弃的2026年12月草稿：所有站点全年到访增长 31%，2026 年独立访客总计 2575 人。报告团队未批准这两个结论。\n"
+            }
+          },
+          {
+            "name": "review-note.md",
+            "role": "财务/统计口径纠正与核准说法",
+            "recipe": {
+              "type": "text",
+              "content": "到访可重复计同一人；独立访客只在站点内去重，跨站可能重叠，南站不可用，不能简单合并为全网络。南站有记录的是前三季度，比较用 2025/2026 同期。活动参与只报告有名单记录，另可展示无名单的场次数；不能相加。主图可以对北馆、东阁用两年全年，对南站用同期并显眼标出缺测。\n"
+            }
+          },
+          {
+            "name": "brand.md",
+            "role": "机构视觉规范和下一步",
+            "recipe": {
+              "type": "text",
+              "content": "深蓝 #183860、海绿 #21766F、纸白 #F4F3EF。新增内容只用计划：延长周末开放试点、改善南站记录。无筹款金额、覆盖率承诺或参与因果。标题「日常使用，逐处记录」。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "code",
+          "tts",
+          "edit"
+        ],
+        "recommended": [
+          "chromium"
+        ],
+        "forbidden": [
+          "video",
+          "seedance_advanced"
+        ],
+        "steps": [
+          "逐列计算并出具可复核的中间数据，对照旧摘要与统计勘误",
+          "设计各指标独立图表语法，用实测旁白、重点高亮和范围声明控制观众负担",
+          "验证各标签、分母和字幕，确认成片数值来自可改工程中的真实数据"
+        ],
+        "output": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "seconds": 85,
+          "tolerance": 2,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "北馆全年到访 4640→5380、东阁 2650→2945。南站前三季度 1440→1648，2026 Q4 缺测标明，比较不把 NA 当 0。",
+          "三类指标口径没串，独立访客不跨站求总，旧 31% 和 2575 不出现在成片结论或画面。",
+          "对齐普通话字幕、图表可读，工程能从原表重画。片尾两个下一步均来自附件。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "看完后能凭印象说出一项变化，以及对哪段数据应保留判断吗？大小、颜色和停留时间要给人相称的把握。",
+            "figures": "北馆全年到访 4640→5380、东阁 2650→2945。南站前三季度 1440→1648，2026 Q4 缺测标明，比较不把 NA 当 0。",
+            "definitions": "三类指标口径没串，独立访客不跨站求总，旧 31% 和 2575 不出现在成片结论或画面。",
+            "handoff": "对齐普通话字幕、图表可读，工程能从原表重画。片尾两个下一步均来自附件。"
+          },
+          "criteria": {
+            "direction": "先给目的再解释口径，三类指标有观众可以复述的明确区分，缺测公开但不打断叙述。",
+            "picture": "各图层有统一量尺、列距、颜色和读法。局部高亮指引阅读；片尾有品牌规范而不过度装饰。",
+            "editing": "每个新口径有进入和退出点，读数时画面停足，动画速度与数字讲解匹配。",
+            "sound": "语音清晰支持数据理解，字幕不和坐标打架，音乐不让小音量条件下丢单位。",
+            "accuracy": "逐点复核数值、期间、来源与缺测，检查工程能从已批准数据重建所有图表。"
+          }
+        }
+      }
+    }
+  ]
+}

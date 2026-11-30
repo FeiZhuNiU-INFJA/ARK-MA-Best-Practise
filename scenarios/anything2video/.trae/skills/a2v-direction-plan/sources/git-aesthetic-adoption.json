@@ -1,0 +1,102 @@
+{
+  "revision": "aesthetic-agent111",
+  "skill": "a2v-direction-plan",
+  "authorship": "独立中文方法改编与原创制作代码；不加载、调用或嵌套第三方技能",
+  "research_manifest_sha256": "e0a214583063f08210311c214d13e5c713da3efbc539882a2b1a36f926ddbda2",
+  "pinned_sources": [
+    {
+      "repository": "pbakaus/impeccable",
+      "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "license": "Apache-2.0",
+      "read_full": [
+        "skill/reference/typeset.md",
+        "skill/reference/colorize.md",
+        "skill/reference/layout.md",
+        "skill/reference/animate.md",
+        "skill/reference/craft-floor.md",
+        "skill/reference/new-work-world.md",
+        "skill/reference/new-work-comp.md",
+        "skill/reference/foundations.md"
+      ],
+      "planned_adoption": [
+        "主体与次要信息的清楚层级，先用距离分组再增加容器",
+        "颜色按背景、主文字、辅助文字、强调与材质分角色，不按科技品类自动套蓝紫",
+        "字形、字重、尺寸、留白与意群共同建立排版，按实际中文和成片画幅核读字",
+        "一个产品特有的重点运动，辅助层只解释动作、状态与关系",
+        "实际视觉参考的区域、占幅、对比和材料关系落到实现，不把参数存在算画面实现"
+      ],
+      "excluded": [
+        "安装器、检测二进制、全局hook、telemetry、concept-seed随机选世界",
+        "强制用户选方向、审批和skill/subagent嵌套流程",
+        "网页favicon、legal、CI、reduced-motion、hover和responsive工作流",
+        "网站正文字号、ch行长、CSS私有参数和严格模板禁令直接套成片",
+        "foundations.md主要为产品发布检查，不能当视频审美核心资料"
+      ]
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "34c7e64bb1997103474dbd0ab155767ff84f8543",
+      "license": "Apache-2.0",
+      "read_full": [
+        "skills/hyperframes/references/look.md",
+        "skills/hyperframes/references/motion.md",
+        "skills/hyperframes/references/overlays.md",
+        "skills/hyperframes/references/types/3d.md",
+        ".agents/skills/motion-doctrine/SKILL.md"
+      ],
+      "planned_adoption": [
+        "从真实产品、参考与生活场景建立视觉语法，明确颜色、字形、材料和禁止的默认套路",
+        "运动元素承担说明，段落之间匹配可见对象、位置、方向与动量",
+        "到达与离开使用不同节奏，标题落稳后停止自身漂浮",
+        "阶段揭示、动作后果和有目的视点推进代替呼吸、慢转、无信息粒子循环",
+        "FUI/图卡与真人视频通过空白区、真实画中画及可读反差建立层级",
+        "3D一个主对象、真实部件变化、受控环境反射和接触影"
+      ],
+      "excluded": [
+        "升级或安装HyperFrames运行时，复制hf-seek或私有data-*接口",
+        "全部影片默认向左移动、固定转场比例、禁一切硬切或叠化",
+        "机械采用卡片6–8秒、结尾2秒和全局放慢，与用户高节奏要求冲突",
+        "全部金属固定roughness/环境强度，全部产品固定暖主光冷轮廓",
+        "slide-deck presets当所有广告默认美术",
+        "跨技能调度、强制seam gate及自动恢复流程"
+      ]
+    },
+    {
+      "repository": "fal-ai-community/skills",
+      "commit": "ca79376d624d244e601f9182fa80b5bf66efec9c",
+      "license": "MIT",
+      "read_full": [
+        "skills/cinematography/SKILL.md",
+        "skills/cinematography/references/lighting-lens-color.md",
+        "skills/h3-cinematic-prompter/references/camera-and-craft.md",
+        "skills/reels-creator/references/design.md",
+        "skills/reels-creator/references/animation-craft.md"
+      ],
+      "planned_adoption": [
+        "主体、处境、镜头、光线、运动和色调的具体提示词组织",
+        "镜头只承担一个主要戏剧功能，切点改变信息且保一个连续锚点",
+        "一个可见对象的动作解释一句核心信息，真人素材成为设计的一部分",
+        "少屏幕文字、真实字体、标签光学对齐、定量信息有真实来源",
+        "代码动画从绝对局部帧推导，资源一次准备，避免状态累积"
+      ],
+      "excluded": [
+        "fal客户端、H3固定格式、专用textkit或host_reel源码",
+        "固定1–4镜头或每镜至少2–2.5秒、封闭small/large/slow/fast词域",
+        "固定24fps、首词0.16秒、ASR/wordtimes/其他TTS依赖",
+        "强制用户选三方向或旧会话反复修补",
+        "未经真人遮罩支持把几何圆形当有机人物抠图",
+        "照搬英文词数上限和网站字号到中文广告"
+      ]
+    }
+  ],
+  "reuse": "方法研读与概括；未复制第三方可执行代码或运行其安装器",
+  "source_byte_verification": "所选Git文件在研究目录按commit和blob SHA核对；非媒体验证",
+  "runtime_and_aesthetic_validation": "pending_actual_MA_evidence",
+  "excluded_workflows": [
+    "强制审批",
+    "跨技能调用",
+    "固定镜长或帧率",
+    "其他TTS/ASR",
+    "通用循环重试、静默兜底或抹去首次失败"
+  ]
+}

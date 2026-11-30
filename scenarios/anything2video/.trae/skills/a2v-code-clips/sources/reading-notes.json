@@ -1,0 +1,268 @@
+{
+  "old_source": {
+    "path": ".trae/skills/a2v-code-clips",
+    "read": [
+      "SKILL.md",
+      "references/blender.md",
+      "references/three-webgl.md",
+      "references/browser-motion.md",
+      "references/renderers-and-commands.md"
+    ],
+    "keep": [
+      "固定帧",
+      "指定实现",
+      "真实字体与源工程",
+      "独立透明层"
+    ],
+    "change": [
+      "独立旁白不再混在代码制作",
+      "静态相同帧不是错误",
+      "alpha不强塞H264",
+      "不抄旧Blender/Remotion接口",
+      "文字ready不等于字形覆盖",
+      "删除跨技能验证脚本引用和任务专属96帧硬编码"
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://github.com/CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "skills/threejs-fundamentals/SKILL.md",
+          "sha256": "cb6a0db8f05bb7d8196cad0ca6ae245e2baec53da4675e1b94be4fa735ed8a09",
+          "read_scope": "Cameras/WebGLRenderer/Coordinate System/Color/Loading Manager/Common Mistakes"
+        },
+        {
+          "path": "skills/threejs-materials/SKILL.md",
+          "sha256": "7d17cefac80196f3dd5068e2042e66244073925d24a55b7ca77534d594c5bc81",
+          "read_scope": "Material Types/MeshBasic/Standard/Physical/Common Properties/Common Mistakes"
+        },
+        {
+          "path": "skills/threejs-lighting/SKILL.md",
+          "sha256": "f12faf79625a7f42952124a5456d338e8399a65e16326c1a6a3239aa8e5ce489",
+          "read_scope": "Light Types/RectAreaLight/Shadows/Environment Lighting/Common Setups/Performance/Common Mistakes"
+        },
+        {
+          "path": "skills/threejs-postprocessing/SKILL.md",
+          "sha256": "0063f5f544215748ed666d878f1d69112094e662792228445a3ab9a56d209fb1",
+          "read_scope": "Pass Order/Composer/Selective Bloom/DOF/AO/Outline/Custom Passes/Renderer Effects/Common Mistakes"
+        },
+        {
+          "path": "skills/threejs-animation/SKILL.md",
+          "sha256": "0ab1b79cb977a1b5b03b247f9ef677acc76c3ee80d42904afb1b66838a19c481",
+          "read_scope": "Tracks/Interpolation/Mixer/Action/Fades/Weight Blend/Procedural Motion/Performance/Common Mistakes"
+        },
+        {
+          "path": "skills/threejs-shaders/SKILL.md",
+          "sha256": "8dc55ed6cc348abaad60851ae9f3f5ebcc6e3027dd7f7a55acc1832c73f11bca",
+          "read_scope": "Uniforms/Output Color/Displacement/Fresnel/Dissolve/Common Mistakes"
+        }
+      ],
+      "adopt": [
+        "正交与透视目的",
+        "颜色与数据纹理分开",
+        "实际透射与厚度",
+        "面光与环境反射职责",
+        "收紧阴影视锥与尺度相关偏移",
+        "后处理输入空间/单次显示转换",
+        "AO/bloom/DOF各自目的",
+        "shader同坐标空间",
+        "动作权重/loop状态",
+        "捕获最终缓冲与透明",
+        "版本API核查"
+      ],
+      "reject": [
+        "实时Timer/自动time节点作成片时钟",
+        "DPR自适应",
+        "远程CDN依赖",
+        "r186新API当已安装接口",
+        "硬编码shadow/loader/effects新接口",
+        "Fresnel非均匀scale近似当通用法线变换",
+        "跨技能引用"
+      ],
+      "reuse": "原创中文方法、教学函数与配方，没有复制完整工程或执行下载代码"
+    },
+    {
+      "url": "https://github.com/EL4CTEO/blender-skills",
+      "commit": "1a1cc6c49312f9f370aae86f52b7b907f29c94f6",
+      "license": "MIT",
+      "files": [
+        {
+          "path": "skills/blender-hardsurface-modeling/SKILL.md",
+          "sha256": "558d18dc0641975d45f80f48c9371c2c0bef1f3c087a2da38cd2738a9659498f"
+        },
+        {
+          "path": "skills/blender-rendering/SKILL.md",
+          "sha256": "0c1a3b2c9537868dda84d981f26060eeeb159d26769c6344f608641ac6fc1b6f"
+        },
+        {
+          "path": "skills/blender-asset-qa/SKILL.md",
+          "sha256": "968e4435eeba040f0952cc335c8e9e7182e1d7008aa4295f202ddb836fa49ec9"
+        },
+        {
+          "path": "skills/blender-lighting-lookdev/SKILL.md",
+          "sha256": "adce74e508559230cd078bf658374a66ed1faa8a975eccfa196ea6d5a59e1e54"
+        },
+        {
+          "path": "skills/blender-stylized-npr/SKILL.md",
+          "sha256": "78042e1fbfc1e095767e6c84657668c6e051014ab544d595e12016451e8746dd"
+        },
+        {
+          "path": "skills/blender-animation/SKILL.md",
+          "sha256": "f2ec65cdf89f36dbf4066223a68e29990d031f1f9bc3a99ec72f14b51c0861d5"
+        }
+      ],
+      "adopt": [
+        "主次形与按用途建模",
+        "尺度与修改器次序",
+        "轮廓决定面密度",
+        "反射卡/面积灯塑形",
+        "相机距离/焦面",
+        "采样前改善光路",
+        "toon分档与Shader-to-RGB引擎范围",
+        "blocking到轨迹再细化",
+        "整圈Euler与姿态四元数分开",
+        "色彩管理服务产品或图形",
+        "数值几何检查有范围"
+      ],
+      "reject": [
+        "5.3视为本环境版本",
+        "固定预设采样/GPU顺序/灯瓦数/85mm",
+        "Shader-to-RGB当Cycles通用节点",
+        "跨版本Action API硬搬",
+        "强制视觉验收",
+        "游戏拓扑当所有任务标准",
+        "自动降质",
+        "技能相互调用"
+      ],
+      "reuse": "原创中文制作方法与六种风格配方，示例未执行"
+    },
+    {
+      "url": "https://github.com/remotion-dev/skills",
+      "commit": "6f55706d1069e512430582ad86e4e57dc07afe1b",
+      "license": "license_not_provided_in_checked_tree",
+      "files": [
+        {
+          "path": "skills/remotion-markup/SKILL.md",
+          "sha256": "c861a7fd069b2b7f4c2fe01e5cf070e72f0e425b59ea9d216ddc3cbfb7b128c4",
+          "read_scope": "General rules、逐帧、编辑单位与版本API"
+        },
+        {
+          "path": "skills/remotion-markup/local-fonts.md",
+          "sha256": "d6725b548cc81c2d977a9ef27defa0992670ae533fe45baa6cbea7ef64efb7f9"
+        },
+        {
+          "path": "skills/remotion-markup/measuring-text.md",
+          "sha256": "4bed81d1ea818db3975f878152dc24ecbc17e163117dcab10761dc8690c33f0c"
+        },
+        {
+          "path": "skills/remotion-render/transparent-videos.md",
+          "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4"
+        }
+      ],
+      "adopt": [
+        "动画从当前帧推导",
+        "先字体加载再同参数测量",
+        "编辑层级与局部帧",
+        "透明格式与编码器匹配"
+      ],
+      "reject": [
+        "4.0.545接口当MA实测",
+        "Google Fonts远程默认",
+        "透明示例VP9与defaultCodec vp8不一致",
+        "跨技能引用",
+        "视觉检查"
+      ],
+      "reuse": "只原创方法说明，没有复制组件或实现代码"
+    }
+  ],
+  "local_review": "独立制作正文及Blender/Three.js/运动/风格/二维alpha/生产合同全文人工回读；三球与导演规格相同，短层源0–48到目标240–288；补完整3D准备规格，未执行代码",
+  "runtime_validation": "not_run",
+  "v022_normal_blender_preview": {
+    "runtime_validation": "MA_complete_repair_single_run_pass",
+    "session_id": "sesn-20261122213718-tk7yo6w705",
+    "report_sha256": "1d6b141ab04f4a563bc1521c5fe27496a3d728f3c390bbf606ffedf4929db38c",
+    "normal_entry_sha256": "2bbef25ce27b69c25590bcc4c870901ee4b4144c43e4da34d78b790a06dc799f",
+    "changes": [
+      "一次构建完整工程与指定样帧；全日志和实际退出码",
+      "输出样帧实际路径、字节和哈希，读取媒体只消费报告",
+      "恢复同次切片删除的target、瓶体显隐和倒水背景全部依赖",
+      "所有实现禁止以对象创建和相机调用作源码切片边界"
+    ],
+    "scope": "6项技术检查与1080p样帧1/60/110、3帧连续编码解码；非广告或审美通过",
+    "negative_control": "前次MA一次复现UnboundLocalError；本轮只复用同字节源码和完整日志，不重新执行原稿",
+    "source_provenance": "fixtures原稿由实际Write/Edit/命令事件转录，元数据保范围；哈希不冒称旧Session原文件哈希",
+    "production_recovery_added": false
+  },
+  "v012_upgrade": {
+    "observed_at": "2026-11-22T18:56:15.259651+00:00",
+    "upstream_HEAD_verified": "1a1cc6c49312f9f370aae86f52b7b907f29c94f6",
+    "files_read": [
+      {
+        "path": "skills/blender-pbr-materials/SKILL.md",
+        "sha256": "6c02bc13dc33e71d816dc6b498bf38312ed7e17aa2bfcc57446a45efc7c1f318"
+      },
+      {
+        "path": "skills/blender-pbr-materials/references/pbr-values.md",
+        "sha256": "d92f53568ea1525c84d68fc7077abfa9cc64a517ac9472fdc18b873784b84d40"
+      },
+      {
+        "path": "skills/blender-workflow-recipes/SKILL.md",
+        "sha256": "94de00b0a0a7284cd9d997924478be5cc7a8c7e4d26cbdac56adc86634d15324"
+      },
+      {
+        "path": "skills/blender-asset-qa/SKILL.md",
+        "sha256": "968e4435eeba040f0952cc335c8e9e7182e1d7008aa4295f202ddb836fa49ec9"
+      },
+      {
+        "path": "skills/blender-asset-qa/scripts/qa_check.py",
+        "sha256": "25622654b48111a350a5b5461c064a7437175e1bde9d2b3c56dcbac8bfcfe1d3"
+      },
+      {
+        "path": "skills/blender-asset-qa/scripts/_bpyx.py",
+        "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff"
+      }
+    ],
+    "adopt": [
+      "实际关键帧观察与材料/线框视角",
+      "产品主次形",
+      "厚壳/液体/水珠光学分区",
+      "条灯与暗边的反射塑形",
+      "小角度动作与停稳",
+      "真实源帧归档",
+      "跨真人/代码占幅和光色接点"
+    ],
+    "change": "此前拒绝生成后视觉审查的条目属于v011历史；本轮依据用户最新要求启用实际lookdev与独立视觉报告",
+    "reject": [
+      "套固定样本/灯瓦数/85mm",
+      "5.x API视为4.5运行接口",
+      "自动重试或兜底",
+      "游戏UV规则强套程序材质"
+    ],
+    "copied_MIT_sources": [
+      {
+        "source": "skills/blender-asset-qa/scripts/qa_check.py",
+        "local": "vendor/blender/qa_check.py",
+        "sha256": "25622654b48111a350a5b5461c064a7437175e1bde9d2b3c56dcbac8bfcfe1d3"
+      },
+      {
+        "source": "skills/blender-asset-qa/scripts/_bpyx.py",
+        "local": "vendor/blender/_bpyx.py",
+        "sha256": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff"
+      }
+    ],
+    "original_outputs": [
+      "references/commercial-product-lookdev.md",
+      "历史：skills-new/history/before-seed3d-route/transparent-product-scene.py",
+      "scripts/capture_blender.py"
+    ],
+    "runtime_validation": "pending_MA_only",
+    "blender_installation": {
+      "version": "4.5.16 LTS",
+      "source": "https://download.blender.org/release/Blender4.5/",
+      "official_sha256": "23432b064977908beb1ab4b7f32f024e7331105c875c187dce002aff84b10c11"
+    }
+  }
+}

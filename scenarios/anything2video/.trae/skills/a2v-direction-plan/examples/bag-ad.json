@@ -1,0 +1,227 @@
+{
+  "contract_version": "a2v.director/2", "task_id": "bag_ad", "plan_version": "v001", "example_only": true,
+  "task_type": "advertisement",
+  "deliverables": ["final.mp4", "script.md", "director-breakdown.md", "source.zip", "source/index.json"],
+  "script_source": {"path": "examples/bag-ad-script.md", "version": "v001", "sha256": null, "contract_version": "a2v.script-md/1"},
+  "script_map": [
+    {"source_locator": "开场外套滑落", "shot_ids": ["s01"], "line_ids": ["l1"], "text_ids": []},
+    {"source_locator": "装包并肩背腾手", "shot_ids": ["s02", "s03"], "line_ids": ["l2"], "text_ids": []},
+    {"source_locator": "结尾产品收束与显示文字", "shot_ids": ["s04"], "line_ids": ["l3"], "text_ids": ["cta"]}
+  ],
+  "video_spec": {"width": 1080, "height": 1920, "fps": "60/1", "total_frames": 900, "duration_s": 15, "duration_reason": "一个生活摩擦、完整装包肩背、空手行动与CTA，快速承接不压必说句"},
+  "creative_brief": {
+    "audience": "出门常被日常物品占满双手的通勤者，原创场景假设",
+    "objective": "以装物肩背的常见用途引出通勤选择",
+    "core_message": "把东西装好背起来，手腾出来做下一件事",
+    "hook": {"visual_trigger": "外套正在从已夹满的左臂滑落，右手还拿手机", "spoken_trigger": "出门，手又不够用了？", "why_continue": "观众认出出门手不够用的具体摩擦，想看同一批东西如何安顿", "payoff": "同一批物品装包并肩背，右手开门，结尾用同款包归物图形收束用途", "proof_shot_ids": ["s02", "s03", "s04"], "established_by_frame": 120},
+    "constraints": ["真人生活质感", "同人物衣服和包跨段固定", "三句真实独立旁白", "动作反馈声", "准确关键显示字，旁白默认无字幕", "无品牌和价格", "无音乐"],
+    "facts": [
+      {"fact_id": "f_use", "text": "日用品装入背包并肩背携带", "basis_kind": "category_common", "source_ref": "背包传统用途，不指专属SKU"},
+      {"fact_id": "f_story", "text": "通勤人物、玄关、服装与包为原创设定", "basis_kind": "fictional", "source_ref": "本例文学稿写作注释"}
+    ]
+  },
+  "subjects": [
+    {"subject_id": "a", "kind": "character", "description": "原创成年女性，齐肩直发，灰色上衣、深色长裤", "basis_kind": "fictional", "identity_constraints": ["同脸发型服装在连续真人段固定"]},
+    {"subject_id": "bag", "kind": "product", "description": "原创深蓝软质通用背包，一主开口、两肩带、可见拉链，无品牌", "basis_kind": "fictional", "identity_constraints": ["颜色、轮廓、拉链和肩带跨段固定", "不新增品牌专属功能"]},
+    {"subject_id": "items", "kind": "prop", "description": "薄笔记本、轻外套、手机与台面钥匙", "basis_kind": "fictional", "identity_constraints": ["同一批物品，不复制消失"]}
+  ],
+  "visual_design": {
+    "color_space": "sRGB",
+    "looks": [{
+      "look_id": "morning", "name": "晨光通勤",
+      "palette": [
+        {"name": "暖白", "hex": "#F5F4EF", "role": "背景与柔和明部", "weight": 0.5},
+        {"name": "棉灰", "hex": "#9AA0A4", "role": "服装与中间调", "weight": 0.25},
+        {"name": "深蓝", "hex": "#24364B", "role": "包外形和重点", "weight": 0.2},
+        {"name": "木色", "hex": "#B89170", "role": "玄关木质点缀", "weight": 0.05}
+      ],
+      "lighting": "右侧早晨窗光，左侧宽柔填光；室外保同一自然日光方向",
+      "contrast": "中低反差，深蓝包轮廓与暖白背景分离，暗部可读",
+      "skin_treatment": "自然肤色与真实起伏，不染蓝、不磨成塑料",
+      "palette_asset_id": "morning_palette",
+      "consumer_job_ids": ["ref_a", "ref_bag", "video_home", "video_out"]
+    }]
+  },
+  "assets": [
+    {"asset_id": "morning_palette", "kind": "image", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/references/morning-palette.png", "producer_job_id": "ref_palette", "known_duration_s": null},
+    {"asset_id": "a_ref", "kind": "image", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/references/person.png", "producer_job_id": "ref_a", "known_duration_s": null},
+    {"asset_id": "bag_ref", "kind": "image", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/references/bag.png", "producer_job_id": "ref_bag", "known_duration_s": null},
+    {"asset_id": "motion_ref", "kind": "image", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/references/motion.png", "producer_job_id": "ref_motion", "known_duration_s": null},
+    {"asset_id": "home", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/clips/home.mp4", "producer_job_id": "video_home", "known_duration_s": null},
+    {"asset_id": "out", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/clips/out.mp4", "producer_job_id": "video_out", "known_duration_s": null},
+    {"asset_id": "vo", "kind": "audio", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/narration/voice.wav", "producer_job_id": "voice", "known_duration_s": null},
+    {"asset_id": "cta_alpha", "kind": "alpha_video", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/layers/cta.mov", "producer_job_id": "text", "known_duration_s": null},
+    {"asset_id": "final", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/storage/tasks/bag-ad/v001/final.mp4", "producer_job_id": "compose", "known_duration_s": null}
+  ],
+  "shots": [
+    {
+      "shot_id": "s01", "look_id": "morning", "frames": {"start": 0, "end": 120}, "viewer_takeaway": "手已占满，眼前东西快拿不住",
+      "visual": {"scene": "玄关台面前，背包和钥匙在台面右侧", "subject_ids": ["a", "bag", "items"], "action": "外套从左臂滑下；右手放回手机，接住外套", "state_in": "左臂夹本与外套，右手手机，包口闭合在台面", "state_out": "手机在台面，右手接住外套，左臂仍夹本"},
+      "camera": {"size": "中近景", "view": "人物右前侧，手、物品和包可辨", "movement": "短推近滑落处", "light": "真实早晨窗光与柔和填光", "color": "自然中性，包深蓝"},
+      "primary_job_id": "video_home", "line_ids": ["l1"], "text_ids": [], "fact_ids": ["f_story"]
+    },
+    {
+      "shot_id": "s02", "look_id": "morning", "frames": {"start": 120, "end": 360}, "viewer_takeaway": "装包是安顿同一批物品的办法",
+      "visual": {"scene": "同一玄关台面", "subject_ids": ["a", "bag", "items"], "action": "先放稳本与外套；双手开包，把本、折好的外套与手机放入；拉链合上", "state_in": "手机在台面，人物拿本与外套，包闭合", "state_out": "三件物品在包内，拉链合，钥匙仍在台面"},
+      "camera": {"size": "手部近景", "view": "同侧，能见包口与手接触", "movement": "固定", "light": "同前，包口与拉链可读", "color": "同前"},
+      "primary_job_id": "video_home", "line_ids": ["l2"], "text_ids": [], "fact_ids": ["f_use", "f_story"]
+    },
+    {
+      "shot_id": "s03", "look_id": "morning", "frames": {"start": 360, "end": 600}, "viewer_takeaway": "手空出来，可以完成开门动作",
+      "visual": {"scene": "台面旁的门向外打开，门轴在画面左侧", "subject_ids": ["a", "bag", "items"], "action": "穿双肩带，右手拿钥匙，再转门把开门", "state_in": "包已装好在台面，钥匙未拿", "state_out": "同包在背，右手钥匙与门把动作完成，门已开"},
+      "camera": {"size": "中近景", "view": "同侧，门、肩带与空出手可读", "movement": "随肩背动作短拉开", "light": "门外日光补入", "color": "同前"},
+      "primary_job_id": "video_home", "line_ids": ["l2"], "text_ids": [], "fact_ids": ["f_use", "f_story"]
+    },
+    {
+      "shot_id": "s04", "look_id": "morning", "frames": {"start": 600, "end": 900}, "viewer_takeaway": "同一批物件安顿进背包，腾手用途被图形收束",
+      "visual": {"scene": "全幅暖白二维产品图形空间", "subject_ids": ["bag", "items"], "action": "同款包轮廓居中，三个物件图形短促聚拢进包，包轻抬后停稳；CTA层随后出现", "state_in": "三个物件图形分列包周围，包轮廓可辨", "state_out": "物件归包，包停稳，字区与字幕区保可读"},
+      "camera": {"size": "全幅产品图形", "view": "二维正视", "movement": "固定画布，运动仅来自对象", "light": "二维受控明暗，无真人肤色", "color": "暖白底与深蓝包继承morning look"},
+      "primary_job_id": "video_out", "line_ids": ["l3"], "text_ids": ["cta"], "fact_ids": ["f_use", "f_story"]
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "ref_palette", "kind": "reference", "method": "asset_derivation", "implementation": "palette_png",
+      "reason": "准确hex色卡由代码绘制，供人物产品及两段视频共享色彩", "unit_reason": "一个look只绘一张可复核PNG",
+      "inputs": [], "outputs": ["morning_palette"], "depends_on": [], "timeline_frames": null, "segments": [], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "MA Pillow、字体与PNG导出待确认"},
+      "references": [],
+      "spec": {
+        "route": "deterministic_palette", "purpose": "color_palette", "look_id": "morning", "name": "晨光通勤",
+        "palette": [
+          {"name": "暖白", "hex": "#F5F4EF", "role": "背景与柔和明部", "weight": 0.5},
+          {"name": "棉灰", "hex": "#9AA0A4", "role": "服装与中间调", "weight": 0.25},
+          {"name": "深蓝", "hex": "#24364B", "role": "包外形和重点", "weight": 0.2},
+          {"name": "木色", "hex": "#B89170", "role": "玄关木质点缀", "weight": 0.05}
+        ],
+        "canvas_px": [1600, 720], "font_source": null,
+        "output": "真实PNG、精确中心像素测量、绘制spec与字体来源"
+      }
+    },
+    {
+      "job_id": "ref_a", "kind": "reference", "method": "image_generation", "implementation": "current_genimage",
+      "reason": "连续真人视频需要明确人物衣服身份", "unit_reason": "一张中性身份图供室内行动使用",
+      "inputs": ["morning_palette"], "outputs": ["a_ref"], "depends_on": ["ref_palette"], "timeline_frames": null, "segments": [], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "当前生图工具字段待确认"}, "references": [{"requirement_id": "r_style", "asset_id": "morning_palette", "role": "style", "required": true}],
+      "spec": {"route": "image_generation", "purpose": "character_identity", "must_show": ["原创成年人脸型与齐肩发", "灰上衣深裤完整肩背轮廓"], "composition": "单人中性站姿，必要全身与脸可辨，无剧情背景无字", "provides": ["脸发服装"], "does_not_provide": ["玄关与动作"], "ratio": "3:4"}
+    },
+    {
+      "job_id": "ref_bag", "kind": "reference", "method": "image_generation", "implementation": "current_genimage",
+      "reason": "通用原创包外形需跨场固定，不冒充真实SKU", "unit_reason": "一张示意图清楚显示开口、拉链和肩带",
+      "inputs": ["morning_palette"], "outputs": ["bag_ref"], "depends_on": ["ref_palette"], "timeline_frames": null, "segments": [], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "当前生图工具字段待确认"}, "references": [{"requirement_id": "r_style", "asset_id": "morning_palette", "role": "style", "required": true}],
+      "spec": {"route": "image_generation", "purpose": "product_identity", "must_show": ["深蓝软包整体比例", "主开口、拉链、两肩带"], "composition": "三分之四视角通用产品示意，无品牌，无文字，无新增功能", "provides": ["外形色和可见结构"], "does_not_provide": ["承重防水等性能"], "ratio": "1:1"}
+    },
+    {
+      "job_id": "ref_motion", "kind": "reference", "method": "code_render", "implementation": "browser_canvas",
+      "reason": "多物品与双手动作需明确物件归属和路径", "unit_reason": "一张简笔动作板供室内同一单元",
+      "inputs": [], "outputs": ["motion_ref"], "depends_on": [], "timeline_frames": null, "segments": [], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "Canvas/SVG与字体导出待确认"}, "references": [],
+      "spec": {"route": "deterministic_sketch", "purpose": "motion_storyboard", "canvas_px": [1600, 800], "panels": ["手机放稳后右手接外套", "本与外套放台面后开包", "三物入包后拉链合", "穿双肩带后右手拿钥匙开门"], "legend": "手轨迹实线箭头；物品轨迹虚线箭头；接触点小圆", "must_show": ["台面、左右手、同一物品编号与起终点"], "local_clock": "video_home的0–600目标局部帧", "output": "真实PNG与可编辑源，字体生产前确认"}
+    },
+    {
+      "job_id": "video_home", "kind": "primary", "method": "video_generation", "implementation": "seedance_genvideo",
+      "reason": "真人手部收纳、肩背与开门需要连续表演", "unit_reason": "同空间同人物连续行动覆盖三镜",
+      "inputs": ["a_ref", "bag_ref", "motion_ref", "morning_palette"], "outputs": ["home"], "depends_on": ["ref_a", "ref_bag", "ref_motion", "ref_palette"],
+      "timeline_frames": {"start": 0, "end": 600},
+      "segments": [{"shot_id": "s01", "local_frames": {"start": 0, "end": 120}}, {"shot_id": "s02", "local_frames": {"start": 120, "end": 360}}, {"shot_id": "s03", "local_frames": {"start": 360, "end": 600}}],
+      "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "请求时长、参考数量与原生现场声字段待確認"},
+      "references": [{"requirement_id": "r_a", "asset_id": "a_ref", "role": "identity", "required": true}, {"requirement_id": "r_bag", "asset_id": "bag_ref", "role": "product", "required": true}, {"requirement_id": "r_motion", "asset_id": "motion_ref", "role": "motion", "required": true}, {"requirement_id": "r_style", "asset_id": "morning_palette", "role": "style", "required": true}],
+      "spec": {"style": "真人日常摄影，皮肤与布料自然，真实支撑接触", "audio": "无人物对白，旁白外部TTS；保摩擦、拉链、钥匙门把现场声，不配音乐", "protected": ["同一批物件归属", "同人物服装与包外形", "包口闭合后才肩背"]}
+    },
+    {
+      "job_id": "video_out", "kind": "primary", "method": "code_render", "implementation": "browser_canvas",
+      "reason": "全幅物件归包动画准确兑现腾手用途，是实际代码主画面", "unit_reason": "末段五秒为二维产品收束，真人行动留在前段",
+      "inputs": ["bag_ref", "morning_palette"], "outputs": ["out"], "depends_on": ["ref_bag", "ref_palette"],
+      "timeline_frames": {"start": 600, "end": 900}, "segments": [{"shot_id": "s04", "local_frames": {"start": 0, "end": 300}}], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "MA预装Chromium、Canvas、字体与逐帧捕获待确认"},
+      "references": [{"requirement_id": "r_bag", "asset_id": "bag_ref", "role": "product", "required": true}, {"requirement_id": "r_style", "asset_id": "morning_palette", "role": "style", "required": true}],
+      "spec": {"canvas_px": [1080, 1920], "local_frames": 300, "fps": "60/1", "background": "#F5F4EF",
+        "objects": [
+          {"id": "bag", "center_px": [540, 900], "size_px": [440, 560], "color": "#24364B", "shape_source": "bag_ref可见通用品类轮廓"},
+          {"id": "book", "start_px": [200, 520], "end_px": [540, 900], "size_px": [90, 120], "color": "#9AA0A4"},
+          {"id": "coat", "start_px": [880, 600], "end_px": [540, 900], "size_px": [100, 100], "color": "#B89170"},
+          {"id": "phone", "start_px": [540, 350], "end_px": [540, 900], "size_px": [60, 110], "color": "#24364B"}],
+        "motion": "局部0–90三物件依次快速归包，90–120包上抬24px后落稳，120–210轮廓转侧角显出肩带，210–300肩带归位并接CTA；每帧由frame求状态",
+        "font_source": null, "audio": "无原生声音，真实旁白承担主声",
+        "purpose": "主叙事画面，完整300帧进入assembly与final，色卡与CTA不计本段"}
+    },
+    {
+      "job_id": "voice", "kind": "audio", "method": "tts", "implementation": "doubao_tts2_http",
+      "reason": "独立自然卖货解说需真实中文声音与句级锚点", "unit_reason": "同一解说者串联三句，段落合成避免逐句重置语气",
+      "inputs": [], "outputs": ["vo"], "depends_on": [], "timeline_frames": {"start": 0, "end": 900}, "segments": [], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "当前真实TTS、中文voice、表达与核听能力待确认"}, "references": [],
+      "spec": {"line_ids": ["l1", "l2", "l3"], "mode": "paragraph", "voice": {"voice_id": "zh_female_xiaohe_uranus_bigtts", "source_ref": "https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh", "language": "zh-CN", "relationship": "同伴在出门前明快提醒", "base_delivery": "自然亲近，问题轻疑问、行动明快、CTA落下，不播音不喊卖"}, "provider": {"resource_id": "seed-tts-2.0", "sample_rate": 24000, "format": "mp3", "enable_subtitle": true}, "timing": "按三个目标窗放置真实句界；实际音长未测，超窗保原句回报"}
+    },
+    {
+      "job_id": "text", "kind": "overlay", "method": "code_render", "implementation": "browser_canvas",
+      "reason": "准确中文CTA独立透明层，不让视频模型保证字形", "unit_reason": "末段180帧局部层",
+      "inputs": [], "outputs": ["cta_alpha"], "depends_on": [],
+      "timeline_frames": {"start": 720, "end": 900}, "segments": [{"shot_id": "s04", "local_frames": {"start": 0, "end": 180}}], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "字体、透明编码与Canvas待确认"}, "references": [],
+      "spec": {"canvas_px": [1080, 1920], "local_frames": 180, "fps": "60/1", "background": "transparent", "text_id": "cta", "font_source": null, "audio": "none"}
+    },
+    {
+      "job_id": "compose", "kind": "composite", "method": "composition", "implementation": "ffmpeg",
+      "reason": "真实片段、旁白、字层与语音字幕按全局时钟合成", "unit_reason": "等实际视频/音频/alpha资产，不新增故事",
+      "inputs": ["home", "out", "vo", "cta_alpha"], "outputs": ["final"], "depends_on": ["video_home", "video_out", "voice", "text"],
+      "timeline_frames": {"start": 0, "end": 900}, "segments": [], "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "实际输入、字幕对齐、字体和FFmpeg待确认"}, "references": [],
+      "spec": {"operation": "按assembly消费真实源；混入已核旁白，保现场声，最终核非静音与主声；字改后重输出final"}
+    }
+  ],
+  "reference_requirements": [
+    {"requirement_id": "r_a", "role": "identity", "subject_ids": ["a"], "shot_ids": ["s01", "s02", "s03"], "provides": ["同脸、发型、服装"], "does_not_provide": ["背景动作", "逐帧身份保证"], "resolution": "reference", "asset_ids": ["a_ref"], "consumer_job_ids": ["video_home"], "reason": "真人只在连续室内段，身份图服务video_home"},
+    {"requirement_id": "r_bag", "role": "product", "subject_ids": ["bag"], "shot_ids": ["s01", "s02", "s03", "s04"], "provides": ["通用原创外形、开口和肩带"], "does_not_provide": ["真实SKU或性能"], "resolution": "reference", "asset_ids": ["bag_ref"], "consumer_job_ids": ["video_home", "video_out"], "reason": "跨段同一产品，资料只有品类，示意明确fictional"},
+    {"requirement_id": "r_motion", "role": "motion", "subject_ids": ["a", "bag", "items"], "shot_ids": ["s01", "s02", "s03"], "provides": ["双手与物品起终态、入包路径"], "does_not_provide": ["最终材质"], "resolution": "reference", "asset_ids": ["motion_ref"], "consumer_job_ids": ["video_home"], "reason": "多物件收纳易错，用实际简笔箭头板补控制"},
+    {"requirement_id": "r_space", "role": "scene_space", "subject_ids": [], "shot_ids": ["s01", "s02", "s03"], "provides": ["台面右侧包与钥匙、左门轴"], "does_not_provide": ["跨文件无缝保证"], "resolution": "text_spec", "asset_ids": [], "consumer_job_ids": ["video_home"], "reason": "室内空间关系由shots.visual描述；末段二维画布另有确定性规格"},
+    {"requirement_id": "r_style", "role": "style", "subject_ids": ["a", "bag"], "shot_ids": ["s01", "s02", "s03", "s04"], "provides": ["晨光色卡与光线方向，供人物产品及视频保持色彩关系"], "does_not_provide": ["色块标签版式", "美学通过或严格色差保证"], "resolution": "reference", "asset_ids": ["morning_palette"], "consumer_job_ids": ["ref_a", "ref_bag", "video_home", "video_out"], "reason": "look方案与精确色卡实际绑定，生成提示词只继承色彩/明暗，不出现卡片"},
+    {"requirement_id": "r_text", "role": "typography", "subject_ids": [], "shot_ids": ["s04"], "provides": ["准确文案与字区"], "does_not_provide": ["旁白或语音字幕对齐"], "resolution": "deterministic_spec", "asset_ids": [], "consumer_job_ids": ["text"], "reason": "text.spec和display_text；字体真实文件待确认"}
+  ],
+  "audio_plan": {
+    "sound_required": true, "speech_policy": "required", "reason": "完整卖货广告，三句串起处境、用途和下一步，不能以环境声免语音",
+    "lines": [
+      {"line_id": "l1", "kind": "narration", "speaker": "解说", "text": "出门，手又不够用了？", "required": true, "active_frames": {"start": 0, "end": 120}, "delivery": "短起势，轻疑问，像同伴提醒，不拉长", "source": {"kind": "tts", "asset_id": "vo", "producer_job_id": "voice", "source_range": null}},
+      {"line_id": "l2", "kind": "narration", "speaker": "解说", "text": "装好，背上。手就腾出来了。", "required": true, "active_frames": {"start": 240, "end": 480}, "delivery": "两行动词明快，后句重心在腾，跨镜自然延续", "source": {"kind": "tts", "asset_id": "vo", "producer_job_id": "voice", "source_range": null}},
+      {"line_id": "l3", "kind": "narration", "speaker": "解说", "text": "通勤带上它，出门利落点。", "required": true, "active_frames": {"start": 720, "end": 900}, "delivery": "清楚行动邀请，亲近句尾落下，不喊销售口号", "source": {"kind": "tts", "asset_id": "vo", "producer_job_id": "voice", "source_range": null}}
+    ],
+    "music": {"mode": "none", "source": null, "active_frames": null, "notes": "无音乐，仍须有真实旁白和动作反馈"},
+    "sfx": [
+      {"sfx_id": "cloth", "event": "外套摩擦", "active_frames": {"start": 0, "end": 120}, "required": false, "source": {"kind": "native_environment", "asset_id": "home", "producer_job_id": "video_home", "source_range": null}},
+      {"sfx_id": "zip", "event": "拉链合上", "active_frames": {"start": 300, "end": 360}, "required": true, "source": {"kind": "native_environment", "asset_id": "home", "producer_job_id": "video_home", "source_range": null}},
+      {"sfx_id": "door", "event": "钥匙与门把接触", "active_frames": {"start": 480, "end": 600}, "required": true, "source": {"kind": "native_environment", "asset_id": "home", "producer_job_id": "video_home", "source_range": null}}
+    ]
+  },
+  "display_text": [{"text_id": "cta", "content": "装好，背上，轻快出门", "frames": {"start": 720, "end": 900}, "style": {"rect_px": [100, 1420, 980, 1580], "font_source": null, "font_family": null, "font_size_px": 56, "color": "#FFFFFF", "align": "center", "subtitle_avoid_rect_px": [100, 1660, 980, 1820]}, "producer_job_id": "text", "source_ref": "文学稿显示文字"}],
+  "overlay_design": [
+    {"decision_id":"bag_slip","frames":{"start":0,"end":120},"decision":"none","reason":"先看外套从臂弯滑下到被右手接住，箭头会盖住手的换位。","layer_ids":[]},
+    {"decision_id":"bag_load","frames":{"start":120,"end":360},"decision":"none","reason":"观众要辨认是哪三件东西依次进包，保留清楚的包口和两只手。","layer_ids":[]},
+    {"decision_id":"bag_key","frames":{"start":360,"end":600},"decision":"none","reason":"钥匙落在腾出的手里已经兑现开场问题，让视线跟手到门把。","layer_ids":[]},
+    {"decision_id":"bag_settle","frames":{"start":600,"end":720},"decision":"none","reason":"先读底片里三个物件归包的运动方向，文案到包身落稳再出现。","layer_ids":[]},
+    {"decision_id":"bag_cta","frames":{"start":720,"end":900},"decision":"layers","reason":"包停稳后呈现收尾邀请，留足读字时间。","layer_ids":["cta"]}
+  ],
+  "assembly": {
+    "job_id": "compose",
+    "visual_items": [
+      {"shot_id": "s01", "asset_id": "home", "source_use": {"local_frames": {"start": 0, "end": 120}, "fps": "60/1", "note": "计划规范化源，真实源映射待测"}},
+      {"shot_id": "s02", "asset_id": "home", "source_use": {"local_frames": {"start": 120, "end": 360}, "fps": "60/1", "note": "连续消费，不重播原生声音"}},
+      {"shot_id": "s03", "asset_id": "home", "source_use": {"local_frames": {"start": 360, "end": 600}, "fps": "60/1", "note": "请求余量按真实输出裁，不切必要动作"}},
+      {"shot_id": "s04", "asset_id": "out", "source_use": {"local_frames": {"start": 0, "end": 300}, "fps": "60/1", "note": "五秒实际代码主片，目标从600开始，色卡和叠字不计"}}
+    ],
+    "layers": [{"layer_id":"cta","purpose":"收尾邀请","coverage":"partial","attachment":"screen","blend_mode":"normal_over","asset_id": "cta_alpha", "source_local_frames": {"start": 0, "end": 180}, "target_frames": {"start": 720, "end": 900}, "fps": "60/1", "z_order": 10, "alpha_mode": "straight", "audio_policy": "discard_layer_preserve_base"}],
+    "transitions": [
+      {"transition_id": "t12", "from_shot_id": "s01", "to_shot_id": "s02", "type": "internal_cut", "cut_frame": 120, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "手机已放台面、右手外套、左臂本，不物品跳变", "audio_policy": "现场声连续，旁白独立", "executor_job_id": "video_home"},
+      {"transition_id": "t23", "from_shot_id": "s02", "to_shot_id": "s03", "type": "internal_cut", "cut_frame": 360, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "包内同物，拉链合后肩背", "audio_policy": "旁白l2延续，不重新起声", "executor_job_id": "video_home"},
+      {"transition_id": "t34", "from_shot_id": "s03", "to_shot_id": "s04", "type": "cut", "cut_frame": 600, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "肩背完成后切同款包轮廓图形，用物件归包回扣前段用途", "audio_policy": "现场声在真实边界收束，解说时钟不重置", "executor_job_id": "compose"}
+    ],
+    "audio_policy": "真实TTS为主声，保允许的原生反馈声；无音乐；实际句级样本放置，最终核900帧与非静音主声",
+    "subtitles": {"mode": "none", "line_ids": [], "alignment_source": null, "narration_captions": "none"}
+  },
+  "unresolved": [
+    {"issue_id": "u_tools", "affects": ["ref_a", "ref_bag", "video_home", "video_out"], "description": "确认当前图像/视频定义、时长和参考数量，按真实字段正常化，不猜上限", "required_before": "production"},
+    {"issue_id": "u_font", "affects": ["ref_motion", "text", "compose"], "description": "确认真实中文字体、许可、简笔PNG与alpha通路", "required_before": "production"},
+    {"issue_id": "u_voice", "affects": ["voice"], "description": "选择当前授权中文声线；实际合成后测句界、核内容和自然表达，目标窗不冒充音长", "required_before": "production"},
+    {"issue_id": "u_sources", "affects": ["compose"], "description": "取得实际源测量、旁白/必需SFX证据、字幕对齐与当前输入，再合成和测final", "required_before": "composition"}
+  ]
+}

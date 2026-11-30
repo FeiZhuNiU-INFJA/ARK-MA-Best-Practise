@@ -3,11 +3,11 @@
 
 从官方仓库 `larksuite/channel-sdk-python` 的 `docs/` 目录拉取全部 Markdown
 文件，按路径排序拼接为一个 Markdown 合集文件。对齐同目录 `volc-docs-sync`
-的做法：外部文档 → 抓成快照进 `common/docs/` 纯文件，而不是挂 git submodule。
+的做法：外部文档 → 抓成快照进 `common/docs/MA/` 纯文件，而不是挂 git submodule。
 
 用法::
 
-    # 用内置默认配置更新合集（main 分支 docs/ -> common/docs/lark_channel_sdk_docs.md）
+    # 用内置默认配置更新合集（main 分支 docs/ -> common/docs/MA/lark_channel_sdk_docs.md）
     python3 update_docs.py
 
     # 只抓取并打印诊断（每个文件路径 / 字节数），不写文件
@@ -15,7 +15,7 @@
 
     # 自定义仓库 / 分支 / 输出路径
     python3 update_docs.py --repo larksuite/channel-sdk-python --ref main \\
-        --out ../docs/lark_channel_sdk_docs.md
+        --out ../docs/MA/lark_channel_sdk_docs.md
 
 设计目标（对齐用户偏好）：
   * 高度自包含：只依赖 Python 标准库；格式化用 `npx prettier`（可用时），
@@ -26,16 +26,19 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import quote
 
 # --- 默认配置 ---------------------------------------------------------------
 
@@ -45,11 +48,12 @@ DOCS_PREFIX = "docs/"
 
 TREE_TMPL = "https://api.github.com/repos/{repo}/git/trees/{ref}?recursive=1"
 RAW_TMPL = "https://raw.githubusercontent.com/{repo}/{ref}/{path}"
+ARCHIVE_TMPL = "https://codeload.github.com/{repo}/tar.gz/{ref}"
 
-# 脚本相对 common/ 目录的默认输出（common/skills/lark-channel-docs-sync/ -> common/ -> docs/...）。
+# 脚本相对 common/ 目录的默认输出（common/skills/lark-channel-docs-sync/ -> common/ -> docs/MA/...）。
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _COMMON_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", ".."))
-DEFAULT_OUT = os.path.join(_COMMON_ROOT, "docs", "lark_channel_sdk_docs.md")
+DEFAULT_OUT = os.path.join(_COMMON_ROOT, "docs", "MA", "lark_channel_sdk_docs.md")
 
 TITLE = "# lark-channel-sdk · 官方文档合集"
 
@@ -97,6 +101,30 @@ def fetch_doc(repo: str, ref: str, path: str) -> str:
     return _http_get(RAW_TMPL.format(repo=repo, ref=ref, path=path), "text/plain").decode("utf-8")
 
 
+def docs_from_archive(data: bytes) -> list[tuple[str, str]]:
+    """从官方源码包读取 docs/，不向磁盘解压任何归档路径。"""
+    docs: list[tuple[str, str]] = []
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+        for member in archive.getmembers():
+            path = member.name.partition("/")[2]
+            if not member.isfile() or not path.startswith(DOCS_PREFIX) or not path.endswith(".md"):
+                continue
+            stream = archive.extractfile(member)
+            if stream is None:
+                raise RuntimeError(f"源码包无法读取：{member.name}")
+            with stream:
+                docs.append((path, stream.read().decode("utf-8")))
+    if not docs:
+        raise RuntimeError("官方源码包的 docs/ 下没有 Markdown 文件")
+    return sorted(docs)
+
+
+def fetch_archive_docs(repo: str, ref: str) -> list[tuple[str, str]]:
+    """GitHub API 不可用时，从不受匿名 API 配额限制的官方源码包读取。"""
+    url = ARCHIVE_TMPL.format(repo=repo, ref=quote(ref, safe=""))
+    return docs_from_archive(_http_get(url, "application/gzip", timeout=60))
+
+
 # --- 内容归一化 -------------------------------------------------------------
 
 
@@ -129,7 +157,10 @@ def demote_headings(md: str) -> str:
     return "\n".join(out_lines)
 
 
-def normalize_body(md: str, path_to_anchor: dict[str, str], cur_path: str) -> str:
+def normalize_body(
+    md: str, path_to_anchor: dict[str, str], cur_path: str,
+    repo: str = DEFAULT_REPO, ref: str = DEFAULT_REF,
+) -> str:
     """把指向 docs/ 内其它 md 的相对链接改写为合集内锚点跳转。
 
     上游文档之间用相对链接互引（如 `[quickstart](./quickstart.md)`、
@@ -145,6 +176,8 @@ def normalize_body(md: str, path_to_anchor: dict[str, str], cur_path: str) -> st
             return m.group(0)
         # 相对路径规范化到仓库根下的 docs/... 形态
         joined = os.path.normpath(os.path.join(cur_dir, raw))
+        if joined == "README.md":
+            return f"[{label}](https://github.com/{repo}/blob/{ref}/README.md)"
         anchor = path_to_anchor.get(joined)
         if anchor:
             return f"[{label}](#{anchor})"
@@ -153,10 +186,13 @@ def normalize_body(md: str, path_to_anchor: dict[str, str], cur_path: str) -> st
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl, md).strip()
 
 
-def build_section(path: str, md: str, path_to_anchor: dict[str, str]) -> str:
+def build_section(
+    path: str, md: str, path_to_anchor: dict[str, str],
+    repo: str = DEFAULT_REPO, ref: str = DEFAULT_REF,
+) -> str:
     """拼接单个文件的 section：锚点 + 分隔线 + 标题（用相对路径）+ 来源 + 正文。"""
     rel = path[len(DOCS_PREFIX):]
-    body = demote_headings(normalize_body(md, path_to_anchor, path))
+    body = demote_headings(normalize_body(md, path_to_anchor, path, repo, ref))
     parts = [
         f'<a id="{path_to_anchor[path]}"></a>',
         "",
@@ -194,7 +230,7 @@ def assemble(docs: list[tuple[str, str]], repo: str, ref: str) -> str:
     paths = [p for p, _ in docs]
     path_to_anchor = {p: anchor_for(p) for p in paths}
     header = build_header(paths, repo, ref, path_to_anchor)
-    sections = [build_section(p, md, path_to_anchor) for p, md in docs]
+    sections = [build_section(p, md, path_to_anchor, repo, ref) for p, md in docs]
     return header + "\n\n" + "\n\n".join(sections) + "\n"
 
 
@@ -261,19 +297,26 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     print(f"列举 {args.repo}@{args.ref} 的 {DOCS_PREFIX} 文件…")
-    paths = list_doc_paths(args.repo, args.ref)
+    docs: list[tuple[str, str]] = []
+    try:
+        paths = list_doc_paths(args.repo, args.ref)
+    except RuntimeError as exc:
+        print(f"[warn] GitHub tree API 不可用：{exc}")
+        print("改用 codeload.github.com 官方源码包…")
+        docs = fetch_archive_docs(args.repo, args.ref)
+        paths = [path for path, _ in docs]
     if not paths:
         print("[error] docs/ 下没有找到任何 .md 文件")
         return 1
     print(f"共 {len(paths)} 个文件")
-
-    docs: list[tuple[str, str]] = []
-    for i, path in enumerate(paths):
-        md = fetch_doc(args.repo, args.ref, path)
+    if not docs:
+        for i, path in enumerate(paths):
+            md = fetch_doc(args.repo, args.ref, path)
+            docs.append((path, md))
+            if args.sleep and i < len(paths) - 1:
+                time.sleep(args.sleep)
+    for path, md in docs:
         print(f"  {path:<40} bytes={len(md.encode('utf-8'))}")
-        docs.append((path, md))
-        if args.sleep and i < len(paths) - 1:
-            time.sleep(args.sleep)
 
     text = assemble(docs, args.repo, args.ref)
 

@@ -1,0 +1,17 @@
+{
+  "agent": {
+    "type": "agent_with_overrides",
+    "id": "agent-20261118033809-mkssun2gad",
+    "version": 22,
+    "model": {
+      "id": "gpt-6.2-sol",
+      "provider": "openrouter",
+      "base_url": "https://www.tokenlinks.ai/v1/responses",
+      "protocol": "openai_responses",
+      "reasoning_effort": "high"
+    }
+  },
+  "environment_id": "env-20261118033739-gwwi318rrv",
+  "title": "anything2video API run",
+  "resources": []
+}

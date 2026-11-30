@@ -1,0 +1,708 @@
+{
+  "contract_version": "a2v.director-draft/2",
+  "task_id": "mineral-water-60s",
+  "plan_version": "v001",
+  "example_only": false,
+  "task_type": "advertisement",
+  "deliverables": ["final.mp4", "script.md", "director-breakdown.md", "delivery.md", "subtitles/ad.srt", "source.zip"],
+  "script_source": {
+    "path": "/mnt/session/outputs/mineral-water-60s/script.md",
+    "version": "v001",
+    "sha256": "4611197075c0f99cd64894921c84501432c95960ac873988031c49a3a25987d9",
+    "contract_version": "a2v.script-md/1"
+  },
+  "video_spec": {
+    "width": 1920,
+    "height": 1080,
+    "fps": "24/1",
+    "total_frames": 1440,
+    "duration_s": 60.0,
+    "duration_reason": "用户要求60秒；24fps下60.0秒恰为1440帧，五段镜头按半开区间连续覆盖"
+  },
+  "creative_brief": {
+    "audience": "二十到三十多岁、常在深夜加班或赶时间吃饭、习惯把喝水往后推的城市人",
+    "objective": "让观众认出自己把喝水一再推迟的习惯，并记住矿泉水可以随手放在包侧袋",
+    "core_message": "别等渴透了才找水；一瓶干净的水，放回手边就好",
+    "hook": {
+      "visual_trigger": "一大筷没吹的红油面直接塞进嘴，辣劲在两秒内冲上眼眶与额头",
+      "spoken_trigger": "忙起来，最先被忘的，总是喝水。",
+      "why_continue": "他抓起桌角那瓶水，倒下时只有一滴——观众要知道他还能从哪里找到水",
+      "payoff": "他弯腰，从自己的背包里摸出那瓶一直带着的水；喝完拧盖带走",
+      "proof_shot_ids": ["s_stall", "s_walk"],
+      "established_by_frame": 120
+    },
+    "constraints": [
+      "60秒、16:9、24fps",
+      "无真实品牌资料，只能使用原创通用包装、原创人物与虚构识别字",
+      "人物不说话，说服由七句旁白承担",
+      "至少一段code_render主叙事画面进入成片"
+    ],
+    "facts": [
+      {"fact_id": "f_category", "text": "矿泉水可拧盖即饮、可随身携带，是日常饮用情境中的常见品类", "basis_kind": "category_common", "source_ref": "spec:category_common"},
+      {"fact_id": "f_spicy", "text": "吃辣时喝水是常见的即时反应与饮用情境", "basis_kind": "category_common", "source_ref": "spec:category_common"},
+      {"fact_id": "f_fiction", "text": "阿哲、深夜面摊、'澄'字包装与全部动作均为本片原创虚构", "basis_kind": "fictional", "source_ref": "script:写作注释"},
+      {"fact_id": "f_nosku", "text": "本片不出现容量、价格、成分、水源、认证或功效数据", "basis_kind": "unknown", "source_ref": "script:写作注释"}
+    ]
+  },
+  "subjects": [
+    {
+      "subject_id": "azhe",
+      "kind": "character",
+      "description": "阿哲，二十八岁中国男性，近黑色短发、鬓角短，偏瘦结实，眉骨清楚，下巴有淡青茬；穿深灰工装外套、洗得发软的黑色圆领T恤、深色工装裤，脚边一只黑色双肩包；动作是饿急了先吃、被辣到才停，喝水时喉结明显，喝完会用鼻子长出一口气。",
+      "basis_kind": "fictional",
+      "identity_constraints": ["短发、深灰工装外套、黑T恤、黑双肩包在每个真人片段一致", "年龄二十八岁左右，偏瘦结实", "不戴眼镜、不戴帽子、不佩戴明显饰品", "跨段人脸不保证逐帧一致，实际输出后观察"]
+    },
+    {
+      "subject_id": "bottle",
+      "kind": "product",
+      "description": "原创通用矿泉水瓶：透明PET圆柱瓶身、轻微收腰，圆润瓶肩、短颈、深蓝旋盖；瓶身中部一圈白色标签带，正面一条约两指宽的深蓝竖条和一个小圆点，标签不带可读文字；瓶高约22厘米、直径约6.5厘米（建模规格，不作容量主张）。",
+      "basis_kind": "fictional",
+      "identity_constraints": ["透明瓶身、白色标签带、深蓝竖条、深蓝瓶盖", "圆肩短颈、瓶身轻微收腰", "标签无可读文字，避免生成乱码字", "真人段与代码段使用同一形体比例"]
+    },
+    {
+      "subject_id": "glass_ice",
+      "kind": "prop",
+      "description": "厚底透明玻璃杯，杯壁略厚，杯内两块带倒角的冰块；倒水后杯壁起雾、杯口有细小水花。",
+      "basis_kind": "fictional",
+      "identity_constraints": ["厚底直壁玻璃杯", "两块冰，不出现第三种冰块形态"]
+    }
+  ],
+  "visual_design": {
+    "color_space": "sRGB",
+    "looks": [
+      {
+        "look_id": "look_stall",
+        "name": "夜摊暖",
+        "palette": [
+          {"name": "面汤红", "hex": "#C8402A", "role": "辣椒油与食物，前景刺激", "weight": 0.18},
+          {"name": "钠灯暖黄", "hex": "#FFC061", "role": "棚顶主光与蒸汽", "weight": 0.27},
+          {"name": "夜街青", "hex": "#16303A", "role": "背景夜色与暗侧", "weight": 0.35},
+          {"name": "汗光暖白", "hex": "#F3E4D2", "role": "皮肤高光与蒸汽边缘", "weight": 0.2}
+        ],
+        "lighting": "棚顶两盏暖黄钠灯约2700K作主光，从人物左上方下来；街道青蓝环境光作背景与暗侧；蒸汽、红油和汗珠在灯下可读，不加正面平光",
+        "contrast": "高对比，暖主光对青蓝暗场；面部中间调不压黑，红油与蒸汽保留层次",
+        "skin_treatment": "保留真实肤色、细纹与汗光，不做磨皮；暖光只抬颧骨与鼻梁高光，避免橙红偏色渗入面部中间调",
+        "palette_asset_id": "palette_stall",
+        "consumer_job_ids": []
+      },
+      {
+        "look_id": "look_product",
+        "name": "瓶身冷冽",
+        "palette": [
+          {"name": "深水青", "hex": "#0C2E39", "role": "暗场背景与湿铁桌", "weight": 0.3},
+          {"name": "冰蓝", "hex": "#6FCBDD", "role": "水与玻璃的透射色", "weight": 0.22},
+          {"name": "高光白", "hex": "#EAF7FA", "role": "瓶肩条光、水珠与杯壁雾气", "weight": 0.26},
+          {"name": "纯白", "hex": "#FFFFFF", "role": "标签底色与文字层", "weight": 0.12},
+          {"name": "暖钠轮廓", "hex": "#FFB264", "role": "右侧暖轮廓，与场一同向", "weight": 0.1}
+        ],
+        "lighting": "后左一条冷白柔光条约6500K拉出瓶肩高光与杯壁亮边；右侧一盏暖钠轮廓灯约2700K延续场一方向；暗场背景有竖直亮带供玻璃反射；湿铁桌提供接地反射",
+        "contrast": "深暗背景对高光条；瓶身暗侧不丢轮廓，标签主面避开最亮高光",
+        "skin_treatment": null,
+        "palette_asset_id": "palette_product",
+        "consumer_job_ids": []
+      }
+    ]
+  },
+  "assets": [
+    {"asset_id": "palette_stall", "kind": "image", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/references/palette-stall.v001.png", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "palette_product", "kind": "image", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/references/palette-product.v001.png", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "product_anchor", "kind": "image", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/references/product-anchor.v001.png", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "h1_stall", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/clips/h1-stall.v001.mp4", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "pour_code", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/clips/pour-code.v001.mp4", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "h2_walk", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/clips/h2-walk.v001.mp4", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "hero_code", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/clips/hero-code.v001.mp4", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "voice_l1", "kind": "audio", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/narration/l1.v001.wav", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "voice_l2", "kind": "audio", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/narration/l2.v001.wav", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "voice_l3", "kind": "audio", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/narration/l3.v001.wav", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "voice_l4", "kind": "audio", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/narration/l4.v001.wav", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "voice_l5", "kind": "audio", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/narration/l5.v001.wav", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "voice_l6", "kind": "audio", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/narration/l6.v001.wav", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "voice_l7", "kind": "audio", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/narration/l7.v001.wav", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "tagline_layer", "kind": "rgba_sequence", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/layers/tagline.v001/tagline_%06d.png", "producer_job_id": null, "known_duration_s": null},
+    {"asset_id": "final_video", "kind": "video", "source": "planned", "path": null, "planned_path": "/mnt/session/outputs/mineral-water-60s/final.mp4", "producer_job_id": null, "known_duration_s": null}
+  ],
+  "shots": [
+    {
+      "shot_id": "s_stall",
+      "frames": {"start": 0, "end": 672},
+      "viewer_takeaway": "他把吃饭当成赶任务，连自己也需要一口水都忘了准备——渴是被辣出来的，不是被想起来的",
+      "look_id": "look_stall",
+      "visual": {
+        "scene": "深夜街边面摊，铁皮棚下两盏暖黄吊灯，红油面冒白汽，铁桌下脚边放着黑色双肩包，桌角一只喝空的同款水瓶",
+        "subject_ids": ["azhe", "bottle"],
+        "action": "阿哲坐下，夹起一大筷没吹的红油面塞进嘴；辣劲冲上来，他停住咀嚼、眼眶发热、扇嘴、低头咳两声，抓住桌角的空瓶仰头倒，只有一滴落下；他把空瓶磕在铁桌上，瓶子滚半圈；他抹脸弯腰，手伸进脚边的背包，摸到一瓶结满水珠的水，抽出来在灯下看一眼；拧盖，仰头喝下一大口，放稳瓶子，长呼一口气，自己笑了一下；拧紧瓶盖，水留在右手，起身把包甩上左肩",
+        "state_in": "面还烫、嘴里的面刚咬下、桌角空瓶、包在脚边",
+        "state_out": "空瓶留在桌上，满瓶水在右手，人已站起，包背在左肩"
+      },
+      "camera": {
+        "size": "中景，胸高机位，容纳人物上半身、桌面与脚边背包",
+        "view": "左前四分之三平视，人物在画面中偏右，桌面与瓶在下方前景",
+        "movement": "机位固定，全程极缓推近到中近景，保留轻微手持呼吸感",
+        "light": "棚顶暖黄钠灯从人物左上方下来，街道青蓝为背景与环境暗侧，蒸汽在光里可见",
+        "color": "夜摊暖：暖黄主光、红油前景、青蓝暗场、汗光暖白"
+      },
+      "primary_job_id": "video_stall",
+      "line_ids": ["l1", "l2", "l3", "l4"],
+      "text_ids": [],
+      "fact_ids": ["f_category", "f_spicy", "f_fiction"]
+    },
+    {
+      "shot_id": "s_pour",
+      "frames": {"start": 672, "end": 864},
+      "viewer_takeaway": "这瓶水干净、冰凉，倒进杯里是有分量的，不只是解辣的道具",
+      "look_id": "look_product",
+      "visual": {
+        "scene": "面摊湿铁桌的近景棚拍化处理，深青暗场，背景里同一瓶水虚焦立着",
+        "subject_ids": ["bottle", "glass_ice"],
+        "action": "玻璃杯里两块冰，水从画面上方持续倒进杯中，杯子渐满，气泡上浮，细小水花溅在杯口，杯壁慢慢起雾；背景瓶身的水珠缓慢下滑",
+        "state_in": "杯里只有两块冰，杯壁透明",
+        "state_out": "杯近满，杯壁起雾，杯口有水花与气泡"
+      },
+      "camera": {
+        "size": "近景，杯占画面中下三分之二，瓶在后方虚焦",
+        "view": "正侧略俯，杯口与杯壁在同一条光带上",
+        "movement": "固定机位，极缓推近，水流入画后停稳",
+        "light": "后左冷白柔光条拉出杯壁亮边，右侧暖钠轮廓延续场一方向，湿桌面有接地反射",
+        "color": "瓶身冷冽：深水青背景、冰蓝透射、高光白、右侧暖轮廓"
+      },
+      "primary_job_id": "code_pour",
+      "line_ids": ["l5"],
+      "text_ids": [],
+      "fact_ids": ["f_category"]
+    },
+    {
+      "shot_id": "s_walk",
+      "frames": {"start": 864, "end": 1008},
+      "viewer_takeaway": "他把这瓶水带走了，喝水不再是下一次的事",
+      "look_id": "look_stall",
+      "visual": {
+        "scene": "面摊外的窄街，路灯一盏接一盏，夜里没有别的行人",
+        "subject_ids": ["azhe", "bottle"],
+        "action": "阿哲背对镜头往街里走，右手握着那瓶水垂在身侧，肩膀随步子轻微起伏，路灯一盏盏从他肩上过去，他没有回头",
+        "state_in": "他刚离开摊位，站在街口",
+        "state_out": "他走进街深处，水还在右手"
+      },
+      "camera": {
+        "size": "中景，肩高机位，背跟",
+        "view": "正后方略偏左，人物占画面中段，街道纵深在前方",
+        "movement": "机位固定，轻微手持，人物走远",
+        "light": "头顶路灯暖黄，街面与远处青蓝，人物边缘有暖轮廓",
+        "color": "夜摊暖：暖黄路灯、青蓝街面、深色衣料"
+      },
+      "primary_job_id": "video_walk",
+      "line_ids": ["l6"],
+      "text_ids": [],
+      "fact_ids": ["f_category", "f_fiction"]
+    },
+    {
+      "shot_id": "s_hero",
+      "frames": {"start": 1008, "end": 1248},
+      "viewer_takeaway": "这就是他刚喝的那瓶水：形体、标签带和光都能对上",
+      "look_id": "look_product",
+      "visual": {
+        "scene": "湿铁桌上的产品近景，深青暗场，装满水的玻璃杯在右侧虚焦",
+        "subject_ids": ["bottle", "glass_ice"],
+        "action": "水瓶立稳，水珠沿瓶身下滑，一道冷白高光沿瓶肩缓慢移动，右侧暖轮廓轻轻起伏；杯壁的雾还没散",
+        "state_in": "瓶立在桌面，瓶身挂满水珠",
+        "state_out": "瓶仍在原位，高光扫过标签面，水珠继续下滑"
+      },
+      "camera": {
+        "size": "近景，瓶高占画面约四分之三，右侧留出杯与暗场",
+        "view": "正面略偏三分之四，标签主面朝向镜头",
+        "movement": "缓慢横移加轻微推近，最后停在瓶肩与标签面",
+        "light": "后左冷白条光扫过瓶肩，右侧暖钠轮廓与场一同向，暗场有竖直亮带供玻璃反射",
+        "color": "瓶身冷冽：深水青、冰蓝、高光白、暖钠轮廓"
+      },
+      "primary_job_id": "code_hero",
+      "line_ids": [],
+      "text_ids": [],
+      "fact_ids": ["f_category", "f_fiction"]
+    },
+    {
+      "shot_id": "s_end",
+      "frames": {"start": 1248, "end": 1440},
+      "viewer_takeaway": "记住这件事：手边常备一瓶，想喝的时候它就在",
+      "look_id": "look_product",
+      "visual": {
+        "scene": "同一张湿铁桌，瓶身保持原位，画面右侧留出文字安全区",
+        "subject_ids": ["bottle"],
+        "action": "镜头继续极缓推近后停稳，瓶身与凝结水珠保持，右侧暖轮廓轻轻收住；准确文字层在右侧淡入",
+        "state_in": "瓶在画面左中，右侧暗场",
+        "state_out": "瓶停稳，右侧文字完整可读"
+      },
+      "camera": {
+        "size": "近景到中近景",
+        "view": "正面略偏三分之四，瓶在左，文字区在右",
+        "movement": "极缓推近后完全静止",
+        "light": "冷白主光与右侧暖轮廓保持不变，文字区保持低亮",
+        "color": "瓶身冷冽：深水青、高光白、纯白文字、暖钠轮廓"
+      },
+      "primary_job_id": "code_hero",
+      "line_ids": ["l7"],
+      "text_ids": ["t_tagline"],
+      "fact_ids": ["f_category", "f_fiction"]
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "pal_stall",
+      "kind": "reference",
+      "method": "asset_derivation",
+      "implementation": "palette_png",
+      "reason": "用确定性绘图输出夜摊暖的真实sRGB色卡，作为真人视频段的色彩控制输入",
+      "unit_reason": "色卡是独立确定性资产，不随视频生成一起变",
+      "inputs": [],
+      "outputs": ["palette_stall"],
+      "depends_on": [],
+      "timeline_frames": null,
+      "segments": [],
+      "request_duration_s": null,
+      "capability": {"level": "toolchain_probe", "runtime_ref": "Pillow 11.3.0", "evidence_ref": null, "scope": "本地Pillow可绘制并完整解码PNG"},
+      "references": [],
+      "spec": {
+        "route": "deterministic_palette",
+        "purpose": "color_palette",
+        "look_id": "look_stall",
+        "name": "夜摊暖",
+        "palette": [
+          {"name": "面汤红", "hex": "#C8402A", "role": "辣椒油与食物，前景刺激", "weight": 0.18},
+          {"name": "钠灯暖黄", "hex": "#FFC061", "role": "棚顶主光与蒸汽", "weight": 0.27},
+          {"name": "夜街青", "hex": "#16303A", "role": "背景夜色与暗侧", "weight": 0.35},
+          {"name": "汗光暖白", "hex": "#F3E4D2", "role": "皮肤高光与蒸汽边缘", "weight": 0.2}
+        ],
+        "canvas_px": [1280, 720]
+      }
+    },
+    {
+      "job_id": "pal_product",
+      "kind": "reference",
+      "method": "asset_derivation",
+      "implementation": "palette_png",
+      "reason": "用确定性绘图输出瓶身冷冽的真实sRGB色卡，作为产品参考图、代码渲染与文字层的色彩输入",
+      "unit_reason": "色卡是独立确定性资产，先于产品参考与渲染完成",
+      "inputs": [],
+      "outputs": ["palette_product"],
+      "depends_on": [],
+      "timeline_frames": null,
+      "segments": [],
+      "request_duration_s": null,
+      "capability": {"level": "toolchain_probe", "runtime_ref": "Pillow 11.3.0", "evidence_ref": null, "scope": "本地Pillow可绘制并完整解码PNG"},
+      "references": [],
+      "spec": {
+        "route": "deterministic_palette",
+        "purpose": "color_palette",
+        "look_id": "look_product",
+        "name": "瓶身冷冽",
+        "palette": [
+          {"name": "深水青", "hex": "#0C2E39", "role": "暗场背景与湿铁桌", "weight": 0.3},
+          {"name": "冰蓝", "hex": "#6FCBDD", "role": "水与玻璃的透射色", "weight": 0.22},
+          {"name": "高光白", "hex": "#EAF7FA", "role": "瓶肩条光、水珠与杯壁雾气", "weight": 0.26},
+          {"name": "纯白", "hex": "#FFFFFF", "role": "标签底色与文字层", "weight": 0.12},
+          {"name": "暖钠轮廓", "hex": "#FFB264", "role": "右侧暖轮廓，与场一同向", "weight": 0.1}
+        ],
+        "canvas_px": [1280, 720]
+      }
+    },
+    {
+      "job_id": "img_product",
+      "kind": "reference",
+      "method": "image_generation",
+      "implementation": "genimage",
+      "reason": "先定住原创瓶型、标签带与盖色，供真人视频与Blender建模共同参照，避免各段各生成一个瓶",
+      "unit_reason": "产品外形是跨真人段与代码段的共同锚点，必须在两侧生产前锁定",
+      "inputs": ["palette_product"],
+      "outputs": ["product_anchor"],
+      "depends_on": [],
+      "timeline_frames": null,
+      "segments": [],
+      "request_duration_s": null,
+      "capability": {"level": "schema_declared", "runtime_ref": "GenImage tool schema in this session", "evidence_ref": null, "scope": "当前工具支持文本与参考图生成JPEG并落盘；未请求前不声称可产"},
+      "references": [
+        {"requirement_id": "r_look_product", "asset_id": "palette_product", "role": "style_reference", "required": true}
+      ],
+      "spec": {
+        "prompt": "商业产品摄影，单支原创矿泉水瓶，透明PET圆柱瓶身轻微收腰，圆润瓶肩、短颈、深蓝旋盖；瓶身中部一圈白色标签带，正面一条两指宽深蓝竖条和一个小圆点，标签无可读文字。瓶身挂满细密冷凝水珠，立在深青湿铁桌面上，后左一道冷白条光勾出瓶肩轮廓，右侧暖钠轮廓光，深暗背景有竖直亮带。正面略偏三分之四，瓶占画面高度约四分之三，标签面清楚，接地有柔影。只继承图1的冷白/深青/冰蓝与暖轮廓关系，不出现色块、色卡排版或hex字样。写实产品广告质感。",
+        "ratio": "3:4",
+        "reference_roles": ["图1为色彩与明暗关系参考，只继承色相与光比"],
+        "must_visible": ["透明瓶身与白标签带", "深蓝竖条与深蓝瓶盖", "瓶肩轮廓与冷凝水珠", "湿桌面接地影"],
+        "output_role": "跨真人段与代码段的产品外形基准"
+      }
+    },
+    {
+      "job_id": "video_stall",
+      "kind": "primary",
+      "method": "video_generation",
+      "implementation": "seedance_genvideo",
+      "reason": "真人夜摊段落需要真实皮肤、蒸汽、辣到咳嗽的连续表演与原生现场声，代码渲染不能替代真人质感",
+      "unit_reason": "整段是同一人物、同一空间、同一连续动作，合成一次28秒请求以保人脸与服装连续；不按内部节拍拆成多次生成",
+      "inputs": ["product_anchor", "palette_stall"],
+      "outputs": ["h1_stall"],
+      "depends_on": [],
+      "timeline_frames": {"start": 0, "end": 672},
+      "segments": [{"shot_id": "s_stall", "local_frames": {"start": 0, "end": 672}}],
+      "request_duration_s": 28,
+      "capability": {"level": "schema_declared", "runtime_ref": "GenVideo tool schema in this session", "evidence_ref": null, "scope": "当前工具声明4-30秒、参考图与16:9；未请求前不声称可产"},
+      "references": [
+        {"requirement_id": "r_product", "asset_id": "product_anchor", "role": "product_identity", "required": true},
+        {"requirement_id": "r_look_stall", "asset_id": "palette_stall", "role": "style_reference", "required": true}
+      ],
+      "spec": {
+        "prompt": "16:9真人生活场景，中国城市深夜街边面摊，铁皮棚下两盏暖黄吊灯，桌外是青蓝夜色。全局：阿哲，28岁中国男性，近黑色短发、偏瘦结实、下巴淡青茬，深灰工装外套、黑色圆领T恤、深色工装裤，脚边黑色双肩包；同一人物、同一身衣服、同一张铁桌贯穿全段；一支原创透明矿泉水瓶，白色标签带、深蓝竖条、深蓝瓶盖（图1），桌角另有一只同款空瓶，包里那瓶结满水珠。机位：坐姿胸高、左前四分之三平视，固定机位全程极缓推近，轻微手持呼吸感，人脸与瓶保持清晰，浅景深但环境可读。光：棚顶暖黄钠灯从左上下来，青蓝夜街作背景，蒸汽与汗光可见，保留皮肤纹理、毛孔与汗珠，不打正面平光，不磨皮。表演顺序：0-5秒他坐下夹起一大筷红油面，没吹就塞进嘴，面条挂着红油；5-10秒辣劲上来，他停住咀嚼、眼眶发热、抬手扇嘴、低头咳两声，眼神去找水；10-14秒抓住桌角空瓶仰头倒，只滴下一滴，他把空瓶磕在铁桌上，瓶底滚半圈；14-18秒抹脸弯腰，右手伸进脚边背包，指尖碰到冰凉，抽出一瓶结满水珠的水，在灯下看一眼；18-24秒拧开盖子仰头喝下一大口，喉结滚动，把瓶底放稳在桌上，长呼一口气，自己笑一下，辣还在但人松下来；24-28秒拧紧瓶盖，水留在右手，起身把双肩包甩上左肩。声音：夜街环境声、筷子碰碗、吸面、呛咳、塑料瓶盖拧开、吞咽、瓶底落桌、拉链，保留原生现场声，无音乐、无对白、无字幕。连续性：空瓶与满瓶是两只不同的瓶；水珠只出现在包里取出那瓶；不出现第二个人、不出现文字、不切镜。",
+        "ratio": "16:9",
+        "duration_s": 28,
+        "reference_roles": ["图1为同一支瓶的外形与标签带参考", "图2只继承暖黄/青蓝的色彩与明暗关系，不出现色块或色卡排版"],
+        "local_beats": [
+          {"beat_id": "b1", "local_s": "0-5", "event": "坐下，大筷红油面入口，没吹"},
+          {"beat_id": "b2", "local_s": "5-10", "event": "辣劲上脸，扇嘴咳嗽，找水"},
+          {"beat_id": "b3", "local_s": "10-14", "event": "空瓶只倒出一滴，磕桌滚开"},
+          {"beat_id": "b4", "local_s": "14-18", "event": "弯腰从背包摸出结水珠的满瓶"},
+          {"beat_id": "b5", "local_s": "18-24", "event": "拧盖喝一大口，放稳，呼气，笑一下"},
+          {"beat_id": "b6", "local_s": "24-28", "event": "拧盖，水留右手，起身背包上肩"}
+        ],
+        "sound": "保留原生现场声；无音乐、无对白",
+        "exclusions": ["不切镜", "不出现第二个人", "不出现文字或字幕", "空瓶与满瓶不混成一只"]
+      }
+    },
+    {
+      "job_id": "code_pour",
+      "kind": "primary",
+      "method": "code_render",
+      "implementation": "blender_cycles",
+      "reason": "倒水、气泡、杯壁起雾与湿桌面反射需要真实折射与光路，用Cycles离线渲染做主叙事产品段",
+      "unit_reason": "倒水近景是一段连续光路与流体动作，单独一次Blender渲染，不与人物段混用",
+      "inputs": ["product_anchor", "palette_product"],
+      "outputs": ["pour_code"],
+      "depends_on": [],
+      "timeline_frames": {"start": 672, "end": 864},
+      "segments": [{"shot_id": "s_pour", "local_frames": {"start": 0, "end": 192}}],
+      "request_duration_s": 8,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "未执行示例；本job分辨率、实际引擎与样本耗时待正式制作测量"},
+      "references": [
+        {"requirement_id": "r_product", "asset_id": "product_anchor", "role": "product_identity", "required": true},
+        {"requirement_id": "r_look_product", "asset_id": "palette_product", "role": "style_reference", "required": true}
+      ],
+      "spec": {
+        "renderer": "blender_cycles",
+        "width": 1920,
+        "height": 1080,
+        "fps": "24/1",
+        "total_frames": 192,
+        "samples": 64,
+        "denoise": "OpenImageDenoise",
+        "background": "#0C2E39",
+        "lookdev": "透明杯壳与水体分离材质；杯玻璃IOR 1.5、roughness 0.02、壳厚约4mm；水IOR 1.333；冰为带倒角方块，内部细微气泡；湿铁桌roughness 0.22、带水膜与接地反射；后左冷白条灯(6500K)出杯壁亮边，右侧暖钠轮廓灯(2700K)延续场一方向，暗场背景竖直亮带供玻璃反射",
+        "objects": [
+          {"object_id": "bottle_bg", "role": "背景虚焦瓶，复用产品锚点形体", "position": "杯后1.2m，右后方"},
+          {"object_id": "glass", "role": "厚底玻璃杯，杯口直径约7cm", "position": "画面中下"},
+          {"object_id": "ice_a", "role": "倒角冰块，边长约2.2cm"},
+          {"object_id": "ice_b", "role": "倒角冰块，边长约2.0cm"},
+          {"object_id": "pour_stream", "role": "画面上方入杯的连续水流，直径约6mm，带轻微表面波纹"},
+          {"object_id": "water_body", "role": "杯内水体，液面随时间升高"},
+          {"object_id": "table", "role": "湿铁桌面，暗场接地"}
+        ],
+        "motion": [
+          {"frames": {"start": 0, "end": 96}, "action": "水流稳定落入空杯，气泡与细溅起，杯壁由下往上起雾"},
+          {"frames": {"start": 96, "end": 168}, "action": "液面升至杯口下约1.5cm，气泡上浮变慢，桌面水膜反射轻微晃动"},
+          {"frames": {"start": 168, "end": 192}, "action": "水流收细，镜头停稳，杯壁雾气与杯口高光保持"}
+        ],
+        "camera": "低机位近景，正侧略俯，焦距50mm，f/2.8，焦点在杯口与水面；全程缓慢推近约8%，停稳读杯壁雾气",
+        "key_frames": [0, 48, 96, 144, 191],
+        "visual_evidence": "首帧、96帧、144帧、191帧最终尺寸关键帧；实际打开检查杯壁厚度、水体与杯壳边界、冰的接地、桌面反射"
+      }
+    },
+    {
+      "job_id": "video_walk",
+      "kind": "primary",
+      "method": "video_generation",
+      "implementation": "seedance_genvideo",
+      "reason": "带走一瓶的结尾需要真人街景与真实路灯掠过的身体感；用背面跟拍避免跨段人脸再次生成",
+      "unit_reason": "换到面摊外的街道，空间变化独立成一次视频请求；背对镜头，不承担人脸连续性",
+      "inputs": ["product_anchor", "palette_stall"],
+      "outputs": ["h2_walk"],
+      "depends_on": [],
+      "timeline_frames": {"start": 864, "end": 1008},
+      "segments": [{"shot_id": "s_walk", "local_frames": {"start": 0, "end": 144}}],
+      "request_duration_s": 6,
+      "capability": {"level": "schema_declared", "runtime_ref": "GenVideo tool schema in this session", "evidence_ref": null, "scope": "当前工具声明4-30秒与16:9；未请求前不声称可产"},
+      "references": [
+        {"requirement_id": "r_product", "asset_id": "product_anchor", "role": "product_identity", "required": true},
+        {"requirement_id": "r_look_stall", "asset_id": "palette_stall", "role": "style_reference", "required": true}
+      ],
+      "spec": {
+        "prompt": "16:9真人夜景，中国城市窄街，深夜。同一位阿哲：28岁中国男性，近黑色短发，深灰工装外套、黑色圆领T恤、深色工装裤，黑色双肩包背在左肩。全段背对镜头，不露正脸。他右手握着那支原创透明矿泉水瓶，白色标签带、深蓝竖条、深蓝瓶盖（图1），瓶子垂在身侧随步子轻晃。动作：从街口向街深处走六到八步，肩膀随步子轻微起伏，路灯一盏盏从头顶过去，暖黄光扫过肩背与头发，水在手里保持稳定。机位：肩高、正后方略偏左，固定机位轻微手持，人物占画面中段，街道纵深在前方；不跟拍、不转正面。光：头顶暖黄路灯，街面与远处青蓝，人物边缘有暖轮廓，空气里有轻微夜雾。声音：夜街环境声、脚步、衣料摩擦，保留原生现场声，无音乐、无对白、无字幕。排除：不出现其他人、不出现文字、不回头、瓶子不换手、不变形。",
+        "ratio": "16:9",
+        "duration_s": 6,
+        "reference_roles": ["图1为同一支瓶的外形与标签带参考", "图2只继承暖黄/青蓝的色彩与明暗关系"],
+        "sound": "保留原生现场声；无音乐、无对白",
+        "exclusions": ["不露正脸", "不出现其他人", "瓶子不换手"]
+      }
+    },
+    {
+      "job_id": "code_hero",
+      "kind": "primary",
+      "method": "code_render",
+      "implementation": "blender_cycles",
+      "reason": "产品收尾需要真实玻璃厚度、折射、标签带与冷凝水珠，用Blender实体建模与Cycles光学材质完成",
+      "unit_reason": "产品近景与结尾字卡在同一机位与同一光路里连续完成，作为一次渲染输出；字卡文字另由透明层叠加，不烘进底片",
+      "inputs": ["product_anchor", "palette_product"],
+      "outputs": ["hero_code"],
+      "depends_on": [],
+      "timeline_frames": {"start": 1008, "end": 1440},
+      "segments": [
+        {"shot_id": "s_hero", "local_frames": {"start": 0, "end": 240}},
+        {"shot_id": "s_end", "local_frames": {"start": 240, "end": 432}}
+      ],
+      "request_duration_s": 18,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "未执行示例；本job分辨率、实际引擎与样本耗时待正式制作测量"},
+      "references": [
+        {"requirement_id": "r_product", "asset_id": "product_anchor", "role": "product_identity", "required": true},
+        {"requirement_id": "r_look_product", "asset_id": "palette_product", "role": "style_reference", "required": true}
+      ],
+      "spec": {
+        "renderer": "blender_cycles",
+        "width": 1920,
+        "height": 1080,
+        "fps": "24/1",
+        "total_frames": 432,
+        "samples": 64,
+        "denoise": "OpenImageDenoise",
+        "background": "#0C2E39",
+        "lookdev": "瓶身按产品锚点的比例建模：旋转截面瓶体、收腰、圆肩、短颈、深蓝旋盖、白色标签带与深蓝竖条；玻璃壳厚约1.5mm，IOR 1.45，roughness 0.03；瓶内水体独立闭合，液面约八成，IOR 1.333；标签为独立表面，避开最亮高光；冷凝水珠按当前高度外轮廓与法线贴壳放置并缓慢下滑；右侧玻璃杯虚焦，杯壁有雾；湿铁桌roughness 0.22，接地反射柔和不抢戏",
+        "objects": [
+          {"object_id": "bottle", "role": "主产品，占画面高约四分之三", "position": "画面左中"},
+          {"object_id": "label_band", "role": "白色标签带与深蓝竖条、小圆点，无可读文字"},
+          {"object_id": "cap", "role": "深蓝旋盖，盖侧细竖纹与倒角"},
+          {"object_id": "condensation", "role": "约120颗贴壳水珠，大小分层，3颗缓慢下滑"},
+          {"object_id": "glass_bg", "role": "右侧虚焦杯，杯壁有雾"},
+          {"object_id": "table", "role": "湿铁桌面"}
+        ],
+        "motion": [
+          {"frames": {"start": 0, "end": 120}, "action": "镜头横移约6度并推近4%，冷白高光沿瓶肩向标签面移动"},
+          {"frames": {"start": 120, "end": 240}, "action": "推近停稳，水珠下滑，右侧暖轮廓轻抬"},
+          {"frames": {"start": 240, "end": 360}, "action": "继续极缓推近2%，瓶身稳定，右侧留出文字安全区"},
+          {"frames": {"start": 360, "end": 432}, "action": "完全停稳，高光与轮廓保持，给文字层留读字时间"}
+        ],
+        "camera": "正面略偏三分之四，焦距85mm，f/4，焦点在标签面与瓶肩；横移与推近都由相机完成，产品仅微转，避免同时大幅绕圈",
+        "key_frames": [0, 120, 240, 360, 431],
+        "visual_evidence": "首帧、120帧、240帧、360帧、431帧最终尺寸关键帧；检查瓶肩比例、盖与瓶口接合、标签面高光、水珠贴壳、接地影"
+      }
+    },
+    {
+      "job_id": "voice_narration",
+      "kind": "audio",
+      "method": "tts",
+      "implementation": "doubao_tts2_http",
+      "reason": "七句独立旁白需要当前授权的自然中文声线；HTTP为MA中该模型可用的合法传输方式",
+      "unit_reason": "每句单独合成，便于按镜头窗口放置与单独改读法",
+      "inputs": [],
+      "outputs": ["voice_l1", "voice_l2", "voice_l3", "voice_l4", "voice_l5", "voice_l6", "voice_l7"],
+      "depends_on": [],
+      "timeline_frames": null,
+      "segments": [],
+      "request_duration_s": null,
+      "capability": {"level": "schema_declared", "runtime_ref": "doubao_tts2_http seed-tts-2.0", "evidence_ref": "/mnt/skills/a2v-neural-narration/references/doubao-tts2.md", "scope": "当前脚本与协议字段已知；未请求前不声称可产声"},
+      "audio_source": "tts",
+      "references": [],
+      "spec": {
+        "voice": "zh_female_xiaohe_uranus_bigtts",
+        "language": "zh-CN",
+        "base_delivery": "像熟悉的人在旁边轻声提醒，口语自然，轻重有变化，不喊口号，不播音腔",
+        "units": [
+          {"unit_id": "u1", "line_id": "l1", "text": "忙起来，最先被忘的，总是喝水。", "delivery": "轻声、克制；'喝水'是重心，句尾落下，不指责"},
+          {"unit_id": "u2", "line_id": "l2", "text": "等渴到冒火才想起来，就已经晚了半拍。", "delivery": "'冒火'稍重，'晚了半拍'放慢收住"},
+          {"unit_id": "u3", "line_id": "l3", "text": "它其实一直在手边。", "delivery": "带一点发现感，'手边'落下"},
+          {"unit_id": "u4", "line_id": "l4", "text": "凉下来，人才回得来。", "delivery": "'凉下来'轻，'回得来'放稳"},
+          {"unit_id": "u5", "line_id": "l5", "text": "别等渴透了，才想起它。", "delivery": "提醒，不喊；'渴透'与'想起它'是重心"},
+          {"unit_id": "u6", "line_id": "l6", "text": "带一瓶，走进夜里。", "delivery": "轻快一点，'夜里'收住"},
+          {"unit_id": "u7", "line_id": "l7", "text": "下次出门，记得也带上一瓶。", "delivery": "收束、明确；'带上一瓶'清楚落下"}
+        ]
+      }
+    },
+    {
+      "job_id": "text_tagline",
+      "kind": "overlay",
+      "method": "code_render",
+      "implementation": "browser_canvas",
+      "reason": "结尾准确中文必须由真实字体确定性排版，用Canvas输出带alpha的短文字层，不烘进底片",
+      "unit_reason": "文字层有独立局部时钟与透明通道，与产品底片分开生成、合成时叠加",
+      "inputs": ["palette_product"],
+      "outputs": ["tagline_layer"],
+      "depends_on": [],
+      "timeline_frames": {"start": 1248, "end": 1416},
+      "segments": [{"shot_id": "s_end", "local_frames": {"start": 0, "end": 168}}],
+      "request_duration_s": null,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "未执行示例；本层alpha与字形待正式制作测量"},
+      "references": [
+        {"requirement_id": "r_look_product", "asset_id": "palette_product", "role": "style_reference", "required": true}
+      ],
+      "spec": {
+        "width": 1920,
+        "height": 1080,
+        "fps": "24/1",
+        "total_frames": 168,
+        "alpha_mode": "straight",
+        "font": {"family": "Noto Sans CJK SC", "file": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "weight": "Bold"},
+        "lines": [
+          {"text": "手边常备一瓶", "size_px": 96, "weight": 0.7, "tracking_px": 4, "color": "#FFFFFF", "baseline_y": 470},
+          {"text": "澄 · 矿泉水", "size_px": 46, "weight": 0.5, "tracking_px": 10, "color": "#EAF7FA", "baseline_y": 560}
+        ],
+        "safe_area": "右侧 46% 宽度内，垂直居中偏上；不覆盖瓶身",
+        "motion": "0-24帧淡入并上移6px；24-144帧保持；144-168帧淡出",
+        "background": "transparent"
+      }
+    },
+    {
+      "job_id": "comp_final",
+      "kind": "composite",
+      "method": "composition",
+      "implementation": "ffmpeg",
+      "reason": "按目标帧把四段真实画面、旁白与透明文字层合成60秒成片，保原生声与准确全局时间",
+      "unit_reason": "全片一次合成，统一声音政策与字幕映射",
+      "inputs": ["h1_stall", "pour_code", "h2_walk", "hero_code", "voice_l1", "voice_l2", "voice_l3", "voice_l4", "voice_l5", "voice_l6", "voice_l7", "tagline_layer"],
+      "outputs": ["final_video"],
+      "depends_on": [],
+      "timeline_frames": {"start": 0, "end": 1440},
+      "segments": [],
+      "request_duration_s": 60,
+      "capability": {"level": "unknown", "runtime_ref": null, "evidence_ref": null, "scope": "未执行示例；本片音轨、帧数与完整解码待正式制作测量"},
+      "references": [],
+      "spec": {
+        "visual_concat": "h1_stall[0,672) + pour_code[0,192) + h2_walk[0,144) + hero_code[0,432)，1920x1080/24fps",
+        "audio": "人物段保留原生环境/动作声；产品段保留倒水与瓶体声；七段旁白按active_frames放置并混音；无音乐",
+        "subtitles": "按真实旁白对齐导出SRT，并在成片烧录；底边留安全区",
+        "output": {"codec": "libx264", "pix_fmt": "yuv420p", "crf": 18, "audio": "aac 48kHz"}
+      }
+    }
+  ],
+  "reference_requirements": [
+    {
+      "requirement_id": "r_product",
+      "role": "product",
+      "subject_ids": ["bottle"],
+      "shot_ids": [],
+      "provides": ["瓶身轮廓与收腰比例", "白色标签带、深蓝竖条、小圆点", "深蓝旋盖与短颈", "真人段与代码段共用同一外形"],
+      "does_not_provide": ["真实品牌、容量、成分、水源或认证", "严格逐帧外形一致保证"],
+      "resolution": "reference",
+      "asset_ids": ["product_anchor"],
+      "consumer_job_ids": [],
+      "reason": "产品在五个镜头里都要出现；先在参考图里定住形体与标签关系，再由真人视频与Blender分别消费"
+    },
+    {
+      "requirement_id": "r_character",
+      "role": "identity",
+      "subject_ids": ["azhe"],
+      "shot_ids": [],
+      "provides": ["28岁中国男性、短发、偏瘦结实的完整文字身份", "深灰工装外套、黑T恤、黑双肩包", "饿急了先吃、被辣到才停、喝完长呼气的动作习惯"],
+      "does_not_provide": ["跨段人脸逐帧一致保证", "演员照片或身份图"],
+      "resolution": "text_spec",
+      "asset_ids": [],
+      "consumer_job_ids": ["video_stall", "video_walk"],
+      "reason": "当前测试范围原创人物为text_only：用同一份完整文字规格进入两次视频请求，不生成人物图；实际人脸一致性输出后观察"
+    },
+    {
+      "requirement_id": "r_scene_stall",
+      "role": "scene_space",
+      "subject_ids": [],
+      "shot_ids": [],
+      "provides": ["街边面摊空间：铁皮棚、两盏暖黄吊灯、铁桌、后方青蓝夜街、脚边背包", "左前四分之三坐姿机位与桌面高度关系"],
+      "does_not_provide": ["真实地点或可核对的门店"],
+      "resolution": "text_spec",
+      "asset_ids": [],
+      "consumer_job_ids": ["video_stall"],
+      "reason": "单一封闭空间由完整文字规格与固定机位控制，无需额外场景图"
+    },
+    {
+      "requirement_id": "r_look_stall",
+      "role": "style",
+      "subject_ids": [],
+      "shot_ids": [],
+      "provides": ["暖黄钠灯对青蓝夜色的色相与光比", "红油前景与汗光暖白"],
+      "does_not_provide": ["生成片严格色差一致", "色块或色卡排版"],
+      "resolution": "reference",
+      "asset_ids": ["palette_stall"],
+      "consumer_job_ids": [],
+      "reason": "真人段两次生成需要同一套色彩与明暗方向；色卡作为风格参考实际附图，只继承色相与光比"
+    },
+    {
+      "requirement_id": "r_look_product",
+      "role": "style",
+      "subject_ids": [],
+      "shot_ids": [],
+      "provides": ["深水青/冰蓝/高光白/暖钠轮廓的色彩与明暗关系", "冷白条光对暖轮廓的方向"],
+      "does_not_provide": ["生成片严格色差一致", "把色卡贴成叙事画面"],
+      "resolution": "reference",
+      "asset_ids": ["palette_product"],
+      "consumer_job_ids": [],
+      "reason": "产品参考图、两段Blender渲染与文字层共用同一套色与光；代码段把hex落到真实材质与CSS"
+    },
+    {
+      "requirement_id": "r_typography_end",
+      "role": "typography",
+      "subject_ids": [],
+      "shot_ids": [],
+      "provides": ["准确字形'手边常备一瓶'与'澄 · 矿泉水'", "Noto Sans CJK SC Bold、96px/46px、字距、基线与右侧安全区"],
+      "does_not_provide": ["生成视频中字形正确", "字幕时间对齐"],
+      "resolution": "deterministic_spec",
+      "asset_ids": [],
+      "consumer_job_ids": ["text_tagline"],
+      "reason": "准确中文由Canvas按实际字体文件逐帧绘制，字体、字号、位置与alpha在text_tagline.spec定位"
+    }
+  ],
+  "audio_plan": {
+    "sound_required": true,
+    "speech_policy": "required",
+    "reason": "完整广告需要逐字说服语音；人物不设对白，由七句旁白串起处境、用途与下一步",
+    "lines": [
+      {"line_id": "l1", "kind": "narration", "speaker": "旁白", "text": "忙起来，最先被忘的，总是喝水。", "required": true, "active_frames": {"start": 24, "end": 125}, "delivery": "轻声、克制；'喝水'是重心，句尾落下，不指责", "source": {"kind": "tts", "asset_id": "voice_l1", "producer_job_id": null, "source_range": null}},
+      {"line_id": "l2", "kind": "narration", "speaker": "旁白", "text": "等渴到冒火才想起来，就已经晚了半拍。", "required": true, "active_frames": {"start": 158, "end": 264}, "delivery": "'冒火'稍重，'晚了半拍'放慢收住", "source": {"kind": "tts", "asset_id": "voice_l2", "producer_job_id": null, "source_range": null}},
+      {"line_id": "l3", "kind": "narration", "speaker": "旁白", "text": "它其实一直在手边。", "required": true, "active_frames": {"start": 413, "end": 485}, "delivery": "带一点发现感，'手边'落下", "source": {"kind": "tts", "asset_id": "voice_l3", "producer_job_id": null, "source_range": null}},
+      {"line_id": "l4", "kind": "narration", "speaker": "旁白", "text": "凉下来，人才回得来。", "required": true, "active_frames": {"start": 533, "end": 619}, "delivery": "'凉下来'轻，'回得来'放稳", "source": {"kind": "tts", "asset_id": "voice_l4", "producer_job_id": null, "source_range": null}},
+      {"line_id": "l5", "kind": "narration", "speaker": "旁白", "text": "别等渴透了，才想起它。", "required": true, "active_frames": {"start": 710, "end": 806}, "delivery": "提醒，不喊；'渴透'与'想起它'是重心", "source": {"kind": "tts", "asset_id": "voice_l5", "producer_job_id": null, "source_range": null}},
+      {"line_id": "l6", "kind": "narration", "speaker": "旁白", "text": "带一瓶，走进夜里。", "required": true, "active_frames": {"start": 893, "end": 974}, "delivery": "轻快一点，'夜里'收住", "source": {"kind": "tts", "asset_id": "voice_l6", "producer_job_id": null, "source_range": null}},
+      {"line_id": "l7", "kind": "narration", "speaker": "旁白", "text": "下次出门，记得也带上一瓶。", "required": true, "active_frames": {"start": 1280, "end": 1360}, "delivery": "收束、明确；'带上一瓶'清楚落下", "source": {"kind": "tts", "asset_id": "voice_l7", "producer_job_id": null, "source_range": null}}
+    ],
+    "music": {"mode": "none", "source": null, "active_frames": null, "notes": "无音乐；靠环境声与旁白撑起节奏"},
+    "sfx": [
+      {"sfx_id": "sfx_stall", "event": "夜街环境、筷子碰碗、吸面、呛咳、拧盖、吞咽、瓶底落桌、拉链", "active_frames": {"start": 0, "end": 672}, "required": true, "source": {"kind": "native_environment", "asset_id": "h1_stall", "producer_job_id": null, "source_range": null}},
+      {"sfx_id": "sfx_pour", "event": "水流入杯、气泡、杯壁细响", "active_frames": {"start": 672, "end": 864}, "required": true, "source": {"kind": "native_environment", "asset_id": "pour_code", "producer_job_id": null, "source_range": null}},
+      {"sfx_id": "sfx_walk", "event": "夜街环境、脚步、衣料摩擦", "active_frames": {"start": 864, "end": 1008}, "required": true, "source": {"kind": "native_environment", "asset_id": "h2_walk", "producer_job_id": null, "source_range": null}}
+    ]
+  },
+  "display_text": [
+    {
+      "text_id": "t_tagline",
+      "content": "手边常备一瓶\n澄 · 矿泉水",
+      "frames": {"start": 1248, "end": 1416},
+      "style": {"font_family": "Noto Sans CJK SC", "weight": "Bold", "color": "#FFFFFF", "secondary_color": "#EAF7FA", "align": "left", "safe_area": "右侧46%"},
+      "producer_job_id": "text_tagline",
+      "source_ref": "script:显示文字"
+    }
+  ],
+  "assembly": {
+    "job_id": "comp_final",
+    "visual_items": [
+      {"shot_id": "s_stall", "asset_id": "h1_stall", "source_use": {"local_frames": {"start": 0, "end": 672}, "fps": "24/1", "note": "整段28秒真人一镜，按设计与目标同长"}},
+      {"shot_id": "s_pour", "asset_id": "pour_code", "source_use": {"local_frames": {"start": 0, "end": 192}, "fps": "24/1", "note": "8秒倒水近景，整段使用"}},
+      {"shot_id": "s_walk", "asset_id": "h2_walk", "source_use": {"local_frames": {"start": 0, "end": 144}, "fps": "24/1", "note": "6秒背面跟拍，整段使用"}},
+      {"shot_id": "s_hero", "asset_id": "hero_code", "source_use": {"local_frames": {"start": 0, "end": 240}, "fps": "24/1", "note": "18秒产品段的第1个10秒"}},
+      {"shot_id": "s_end", "asset_id": "hero_code", "source_use": {"local_frames": {"start": 240, "end": 432}, "fps": "24/1", "note": "同一渲染的第2个8秒，接字卡"}}
+    ],
+    "layers": [
+      {"asset_id": "tagline_layer", "source_local_frames": {"start": 0, "end": 168}, "target_frames": {"start": 1248, "end": 1416}, "fps": "24/1", "z_order": 10, "alpha_mode": "straight", "audio_policy": "discard_layer_preserve_base"}
+    ],
+    "transitions": [
+      {"transition_id": "t1", "from_shot_id": "s_stall", "to_shot_id": "s_pour", "type": "cut", "cut_frame": 672, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "从面碗与空瓶的暖场切到冷光产品近景，方向都由左上来光", "audio_policy": "环境声收尾后进入冷场", "executor_job_id": "comp_final"},
+      {"transition_id": "t2", "from_shot_id": "s_pour", "to_shot_id": "s_walk", "type": "cut", "cut_frame": 864, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "杯满的水切到手里那瓶水，瓶子形体相接", "audio_policy": "倒水声收住，街声进入", "executor_job_id": "comp_final"},
+      {"transition_id": "t3", "from_shot_id": "s_walk", "to_shot_id": "s_hero", "type": "cut", "cut_frame": 1008, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "他在夜色里走远，切到同一瓶水在桌上的近景；暖轮廓方向延续", "audio_policy": "脚步远去，环境声压低，产品段安静", "executor_job_id": "comp_final"},
+      {"transition_id": "t4", "from_shot_id": "s_hero", "to_shot_id": "s_end", "type": "continuous", "cut_frame": 1248, "target_frames": null, "from_handle_frames": null, "to_handle_frames": null, "match": "同一机位同一光路继续推近，不切", "audio_policy": "保持安静，给文字层与最后一句旁白留空间", "executor_job_id": "comp_final"}
+    ],
+    "audio_policy": "七句旁白按各自窗口铺在真实环境声上；人物段保留原生环境/动作声，产品段保留倒水声并压低环境；文字层不带声；无音乐；最终mux必须有真实非静音音轨",
+    "subtitles": {"mode": "speech", "line_ids": ["l1", "l2", "l3", "l4", "l5", "l6", "l7"], "alignment_source": "actual_audio_pending"}
+  },
+  "unresolved": [
+    {"issue_id": "u1", "affects": ["video_stall", "video_walk"], "description": "真人段人脸跨镜一致性与瓶型还原只能在实际生成后观察；text_only范围内不生成人物图", "required_before": "production"},
+    {"issue_id": "u2", "affects": ["code_pour", "code_hero"], "description": "Blender 1080p/64样本的每帧耗时未测；若超预算需按内容调整产品段有效秒数，不静默缩帧或降尺寸", "required_before": "production"},
+    {"issue_id": "u3", "affects": ["voice_narration"], "description": "旁白自然表达与句界需真实合成后核听/对齐，计划不预填音长", "required_before": "composition"},
+    {"issue_id": "u4", "affects": ["comp_final"], "description": "最终字幕时间、字体与烧录须消费真实声音句界后导出，不能用计划帧猜", "required_before": "composition"}
+  ]
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>商品 GLB 转台</title>
+<style>body { margin: 0; overflow: hidden } canvas { display: block }</style>
+<script type="importmap">
+{
+    "imports": {
+        "three": "/_a2v_modules/three/build/three.module.js",
+        "three/addons/": "/_a2v_modules/three/examples/jsm/"
+    }
+}
+</script>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+// 本版镜头为 1920×1080、60fps、4秒；正式 job 整体改写完整版本。
+// 捕获的 --width/--height/--fps/--count 与本版 spec 一致。
+const spec = Object.freeze({width: 1920, height: 1080, fps: 60, frames: 240});
+const turnFrames = spec.frames;
+window.a2vReady = false;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x18212c);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.append(renderer.domElement);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const room = new RoomEnvironment();
+scene.environment = pmrem.fromScene(room, 0.04).texture;
+scene.environmentIntensity = 0.8;
+room.dispose();
+pmrem.dispose();
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x708092, 1.8));
+const key = new THREE.DirectionalLight(0xfff0dc, 3.0);
+key.position.set(4, 5, 3);
+scene.add(key);
+const subject = new THREE.Group();
+scene.add(subject);
+const loaded = new GLTFLoader().loadAsync('./assets/subject.glb').then(({ scene: model }) => {
+    const bounds = new THREE.Box3().setFromObject(model);
+    if (bounds.isEmpty()) throw new Error('GLB 没有可见几何');
+    const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+    if (!Number.isFinite(sphere.radius) || sphere.radius <= 0) throw new Error('GLB 尺寸无效');
+    // 保留模型与子物体的原始变换，仅通过外层分组归一化展示用相机尺度。
+    const centered = new THREE.Group();
+    centered.position.copy(sphere.center).negate();
+    centered.add(model);
+    subject.add(centered);
+    subject.scale.setScalar(1 / sphere.radius);
+});
+
+window.renderFrame = async (frame) => {
+    const width = spec.width;
+    const height = spec.height;
+    const aspect = width / height;
+    if (renderer.domElement.width !== width || renderer.domElement.height !== height) {
+        renderer.setSize(width, height, false);
+    }
+    camera.aspect = aspect;
+    const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+    const limitingFov = Math.min(halfFov, Math.atan(Math.tan(halfFov) * aspect));
+    camera.position.set(1, 0.43, 1.4).setLength(1.15 / Math.sin(limitingFov));
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+    subject.rotation.y = -0.45 + 1.4 * frame / turnFrames;
+    renderer.render(scene, camera);
+    window.a2vEvidence = {model: './assets/subject.glb', spec, turnFrames, lastRenderedFrame: frame};
+};
+await loaded;
+window.a2vExportGLB = async () => new GLTFExporter().parseAsync(subject, {binary: true});
+window.a2vReady = true;
+</script>
+</body>
+</html>

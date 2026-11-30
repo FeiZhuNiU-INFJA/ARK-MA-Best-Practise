@@ -1,0 +1,109 @@
+{
+  "name": "anything2video-ecommerce",
+  "display_name": "Anything2Video 通用视频制作",
+  "description": "把文字、图片、视频、音频输入转化为视频作品：按当前会话可用技能动态选择素材理解、内容策划、制作设计、片段生产、合成交付与文本审查能力。",
+  "model": {
+    "id": "deepseek-v4-1-flash-261017",
+    "service_tier": "default",
+    "thinking": "enabled",
+    "reasoning_effort": "high"
+  },
+  "tools": [
+    {
+      "type": "agent_toolset_20260916",
+      "configs": [
+        {
+          "name": "web_search",
+          "enabled": false
+        }
+      ],
+      "default_config": {
+        "enabled": true,
+        "permission_policy": {
+          "type": "always_allow"
+        }
+      }
+    },
+    {
+      "type": "agent_toolset_multimodal_20260825",
+      "configs": [
+        {
+          "name": "image_generate",
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          },
+          "models": [
+            {
+              "name": "doubao-seedream-5-5",
+              "id": "doubao-seedream-5-5-261028",
+              "default": true,
+              "version": "261028"
+            }
+          ]
+        },
+        {
+          "name": "video_generate",
+          "enabled": true,
+          "permission_policy": {
+            "type": "always_allow"
+          },
+          "models": [
+            {
+              "name": "doubao-seedance-2-5",
+              "id": "doubao-seedance-2-5-260628",
+              "default": true,
+              "version": "260628"
+            }
+          ]
+        },
+        {
+          "name": "visual_search",
+          "enabled": true
+        },
+        {
+          "name": "general_search",
+          "enabled": true
+        },
+        {
+          "name": "compose_video",
+          "enabled": true
+        },
+        {
+          "name": "todo_write",
+          "enabled": true
+        }
+      ],
+      "default_config": {
+        "enabled": false,
+        "permission_policy": {
+          "type": "always_allow"
+        }
+      }
+    }
+  ],
+  "base_agent": "ultra_vision_agent_preview",
+  "context_management": [
+    {
+      "type": "compaction",
+      "compact_threshold": 192000
+    }
+  ],
+  "metadata": {
+    "architecture": "dynamic-contracts-v2",
+    "config_revision": "61",
+    "default_canvas": "1920x1080",
+    "default_fps": "60",
+    "default_music": "none",
+    "director_schema_version": "a2v.director/2",
+    "language": "zh-CN",
+    "narration_provider": "doubao-tts2",
+    "palette_reference": "deterministic_png",
+    "project": "anything2video",
+    "skill_dispatch": "dynamic-capability",
+    "skills_root": "skills-new/skills/",
+    "source_revision": "flash-dialogue-captions-motion-surface-v008",
+    "system_prompt": "skills-new/system.md",
+    "version": "7.0"
+  }
+}

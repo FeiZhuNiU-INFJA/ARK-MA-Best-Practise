@@ -1,0 +1,79 @@
+{
+  "v005_revision": {
+    "read_again": ["screenwriting-skills/sw-scene-craft", "screenwriting-skills/sw-dialogue", "screenwriting-skills/sw-format-adaptation"],
+    "additional_git_source": {
+      "url": "https://github.com/zenstory-ai/drama-skills",
+      "files": [
+        {"path": "short-drama-develop/SKILL.md", "downloaded_source_sha256": "a78276cf1c0d3d3bc6f3223cdb34bd5c4a275a2406310ec2d1d9f068b465de18"},
+        {"path": "short-drama-write/SKILL.md", "downloaded_source_sha256": "4e9645e99e817b593871abaa6c05ef5e52064dced0afc12b0abd22126bee5f67"}
+      ],
+      "pinning": "本轮实际读取文件并保存字节哈希；不冒称取得commit固定版本",
+      "license": "MIT"
+    },
+    "adopted": ["专业场次标题与短动作段", "人物目标、对白策略及刺激后选择", "场末处境变化", "首拍强行动、同一问题升级与结尾回扣"],
+    "rejected": ["固定幕数、每场争吵、逆袭模板", "剧情概述代替剧本", "原句/桥段复制", "跨技能调用"],
+    "outputs": ["references/screenplay-page-and-rewrite.md", "examples/water-break-story.md"],
+    "authorship": "中文方法与一分钟品类广告完整成稿为原创；教学稿不声称媒体或投放验证"
+  },
+  "v004_revision": {
+    "source": "重新研读本文件已记录commit的coreyhaines31/marketingskills/skills/ad-creative/references/hook-system.md",
+    "adopted": ["具体使用动机先于钩子", "首幅动作和第一声共同启动问题", "开场承诺与正文/结尾一致", "真实口语与一项用途"],
+    "rejected": ["禁止字幕复述语音", "没有营销账户或客户语料就停工", "固定百分比阈值与保证效果", "跨技能调用"],
+    "authorship": "原创中文剧本方法与有声背包例，不使用skill-creator流程、不复制第三方原句",
+    "corrections": ["拿瓶不自动算吸引", "完整广告默认逐字说服语音", "声音反馈与可选意象", "实际script.md和source版本稿"],
+    "media_tests": "本轮未运行"
+  },
+  "purpose": "逐份本地研读与取舍，不是运行依赖或营销效果证据",
+  "authorship": "旧版经验与实际Git源码结合后的原创中文重写",
+  "old_sources": [
+    ".trae/skills/a2v-story-script/SKILL.md",
+    ".trae/skills/a2v-story-script/references/story-beats.md",
+    ".trae/skills/a2v-story-script/references/dialogue-and-evidence.md",
+    ".trae/skills/a2v-story-script/examples下三个JSON",
+    "skills-new旧checkpoint与story-craft"
+  ],
+  "git_sources": [
+    {
+      "url": "https://github.com/jtydhr88/screenwriting-skills",
+      "commit": "51115f18d160aa8b2ac5813e4432b6f0b425358f",
+      "files": [
+        {"path": "plugins/screenwriting/skills/sw-premise-theme/SKILL.md", "sha256": "1a715602130e43a14da78f700d4af757e856e4bd1466ae3d23ee7c91473259c5"},
+        {"path": "plugins/screenwriting/skills/sw-scene-craft/SKILL.md", "sha256": "8e17bd548c7b27e7c88d8bceb498cf7d61e545d567085efecb1e4818f4e0e902"},
+        {"path": "plugins/screenwriting/skills/sw-dialogue/SKILL.md", "sha256": "f7fd1ab1cdc78be10c7604e464d048072af873ec84f8b28654692be74448a3a1"}
+      ],
+      "additional_read": ["sw-character-conflict/SKILL.md", "sw-story-structure/SKILL.md"],
+      "standalone_round_read": [
+        {"path": "plugins/screenwriting/skills/sw-scene-craft/SKILL.md", "sections": "43–66、79–101、133–145"},
+        {"path": "plugins/screenwriting/skills/sw-dialogue/SKILL.md", "sections": "14–26、70–100"},
+        {"path": "plugins/screenwriting/skills/sw-format-adaptation/SKILL.md", "sha256": "8e5b3459cb6adab0da67284b5200ef58e8c447d516e1cc1bab37852e7ffe8911", "sections": "14–42、104–134、162–174"}
+      ],
+      "adopted": ["一句话行动目标", "场景前后变化", "目的、策略、反应", "道具承担情节", "对白潜台词与遮名检查", "晚进早出"],
+      "rejected": ["长片固定幕数", "所有场景必须争吵", "类型禁令与明星引用库", "跨技能读取"]
+    },
+    {
+      "url": "https://github.com/Shanyin-ai/shanyin-screenwriting-master",
+      "commit": "ca20ce245ae028e64418393d6cf4688b7dbe3d89",
+      "files": [
+        {"path": "山音超级编剧大师集成版（Gemini及其他AI工具通用）.md", "sha256": "c3ae879d47b8f95fa41e4bf2ab1b1c6740134b75e462155fa28872db39c6d0a2", "sections": "戏剧动作、视听化、节奏、概念规则推演、短片形式与陷阱"}
+      ],
+      "adopted": ["从事件已发生处入场", "规则展示、推演与回扣", "人物深度按内容需要缩放"],
+      "rejected": ["每步审批", "八步固定流程", "默认时长与百分比模板", "强制人物弧光"]
+    },
+    {
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "files": [
+        {"path": "skills/ad-creative/SKILL.md", "sha256": "3bbdaafe85e7be03eb8501919eafbc804dbf6052c1597d3afff7756c1d72667f"},
+        {"path": "skills/ad-creative/references/hook-system.md", "sha256": "2967ecbf32423bbb70ca9587b0af8d257466c852106fe909f6447bbab9a18002"},
+        {"path": "skills/ad-creative/references/short-form-video-specs.md", "sha256": "1aa1cc498e350ed00ec4783b60d2eddee5bc98f25750761f6086742d0758f953"}
+      ],
+      "adopted": ["情境、动机、形式再到钩子", "一个主张", "声画文字互补", "钩子须兑现", "效果数据只支持有据的变量修改"],
+      "rejected": ["未经本项目验证的高转化声称", "固定样本阈值和费用", "一律禁止字幕重复", "无营销账户资料就停工"]
+    }
+  ],
+  "local_readback": {
+    "scope": "本轮主文、两份独立Markdown剧本及三份场景对白/短广告/体裁reference已全文人工回读；导演和文本审查的MD衔接已对照",
+    "corrections": ["按用户要求剧本仅交Markdown", "删除story-plan/beat/intent_s/逐段时窗与机器句ID", "制作拆分与ID映射由导演首次建立", "场景目的、潜台词、可见行为、道具与反转为主体", "Git仅取方法，未复制第三方书籍/剧本引文"],
+    "runtime_tests": "未运行，等待全套本地确认后MA测试"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "session_id": "sesn-20261120033106-sljm1m5lz2",
+  "end_turn": true,
+  "bash_tool_seen": true,
+  "bash_marker_seen": true,
+  "model_errors": [],
+  "preview_types": [
+    "event_delta",
+    "event_start"
+  ],
+  "preview_text_rendered": true,
+  "card_tools": {
+    "call_4b84826fd65440b08ca28e04f836cb0d": {
+      "name": "Bash",
+      "status": "完成",
+      "detail": "Run the requested gateway smoke test"
+    }
+  },
+  "feishu_test": "authentication and WebSocket readiness passed",
+  "feishu_bot": "Anything2Video",
+  "feishu_auth": "ok",
+  "feishu_connection_ready": true,
+  "gateway_started_at": "2026-11-20T11:31:33+08:00",
+  "offline_tests_passed": 28,
+  "end_to_end_message_test": "real video/image/file replies completed in original topics",
+  "delivery_repaired_at": "2026-11-20T12:22:53.250579+08:00",
+  "delivery_recovery": [
+    {
+      "session_id": "sesn-20261120033751-p4w8asweme",
+      "topic_reply_root_is_message": true,
+      "media_delivered": [
+        "file-20261120120605-lzkj6:file",
+        "file-20261120120605-mltmz:file",
+        "file-20261120120605-fhbm8:file",
+        "file-20261120120605-kf4d5:image",
+        "file-20261120120605-5s8jp:image",
+        "file-20261120120605-zz785:video",
+        "file-20261120120606-mxhwt:file"
+      ],
+      "deferred_files": [],
+      "summary": "制作完成，交付验收通过"
+    },
+    {
+      "session_id": "sesn-20261120033830-r5pna96vgf",
+      "topic_reply_root_is_message": true,
+      "media_delivered": [
+        "file-20261120120908-w6j47:image",
+        "file-20261120120908-5q6db:image",
+        "file-20261120120908-qsgdd:video"
+      ],
+      "deferred_files": [
+        "file-20261120120908-62w6v"
+      ],
+      "summary": "制作完成，1 项大文件待下载"
+    }
+  ],
+  "delivery_readback": [
+    {
+      "reply_root": "om_x100b60c84c56b840c1f138f4caf7b9d",
+      "messages": [
+        {
+          "id": "om_x100b60c8fe14d0a0de31c43e81441f6",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c84c56b840c1f138f4caf7b9d"
+        },
+        {
+          "id": "om_x100b60c8fe04b504b0e003851d6a739",
+          "type": "image",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c84c56b840c1f138f4caf7b9d"
+        },
+        {
+          "id": "om_x100b60c8fe752ca4c08ffda206d4652",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c84c56b840c1f138f4caf7b9d"
+        },
+        {
+          "id": "om_x100b60c8e1b658a0ceffb3886f1f084",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c84c56b840c1f138f4caf7b9d"
+        },
+        {
+          "id": "om_x100b60c8e1a7e8acceb91c99a70a296",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c84c56b840c1f138f4caf7b9d"
+        },
+        {
+          "id": "om_x100b60c8e19e70a4dd1f24d40687d6e",
+          "type": "image",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c84c56b840c1f138f4caf7b9d"
+        },
+        {
+          "id": "om_x100b60c8e1f010b0ceaa7b1d671263c",
+          "type": "media",
+          "video_has_cover": true,
+          "root_id": "om_x100b60c84c56b840c1f138f4caf7b9d"
+        }
+      ]
+    },
+    {
+      "reply_root": "om_x100b60c845817ca0df4525fe28b8814",
+      "messages": [
+        {
+          "id": "om_x100b60c8ff055ca4ce90d9a42b63285",
+          "type": "image",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        },
+        {
+          "id": "om_x100b60c8ff7c70b4b49e8d70b070869",
+          "type": "image",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        },
+        {
+          "id": "om_x100b60c8ff53e0a8df255764b305d3f",
+          "type": "media",
+          "video_has_cover": true,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        },
+        {
+          "id": "om_x100b60c8cc14a0b0c0571a5d095c058",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        },
+        {
+          "id": "om_x100b60c8cc0b7480b37b9af1e199bb0",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        },
+        {
+          "id": "om_x100b60c8cc7ed0a0c062502cd21c39d",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        },
+        {
+          "id": "om_x100b60c8cc5354b4cec832eabbeb2fd",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        },
+        {
+          "id": "om_x100b60c8cf3b38a4b32e933e93882a6",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        },
+        {
+          "id": "om_x100b60c8cf2ea0a8c0a7ad20674e06c",
+          "type": "file",
+          "video_has_cover": null,
+          "root_id": "om_x100b60c845817ca0df4525fe28b8814"
+        }
+      ]
+    }
+  ],
+  "gateway_restarted_at": "2026-11-20T12:52:14+08:00",
+  "oversized_video_recovery": {
+    "at": "2026-11-20T12:42:24.727590+08:00",
+    "session_id": "sesn-20261120033725-v8m93566et",
+    "root_id": "om_x100b60c8498774a0cfef6cf70e9e075",
+    "message_id": "om_x100b60c8b43d00a0cfe56fea493dc8d",
+    "msg_type": "media",
+    "video_has_cover": true,
+    "original_hashes_preserved": true,
+    "exported_originals": 7,
+    "preview_bytes": 28363205,
+    "duration_s": 60.054,
+    "width": 720,
+    "height": 1280,
+    "fps": "24/1",
+    "audio_codec": "aac",
+    "deferred_originals": [
+      "file-20261120122809-j84r7",
+      "file-20261120122805-kl9qn"
+    ],
+    "summary": "制作完成，播放版已回传，2 项原文件待下载",
+    "full_video_audio_decode_passed": true
+  },
+  "restart_resume": {
+    "session_id": "sesn-20261120042701-bvx1s4u1qv",
+    "phase": "running",
+    "cloud_status": "running",
+    "same_session_preserved": true
+  },
+  "original_download_links": {
+    "storage": "Ark MA managed TOS",
+    "original_file_id": "file-20261120122805-kl9qn",
+    "download_http_status": 206,
+    "content_range": "bytes 0-31/35533054",
+    "original_sample_matches": true,
+    "link_expires_at": "2026-11-21T04:28:06+00:00",
+    "file_expires_at": "2026-11-27T04:28:05+00:00",
+    "messages": [
+      {
+        "file_id": "file-20261120122805-kl9qn",
+        "message_id": "om_x100b60c9571af4a8b0874aa034ddf40",
+        "root_id": "om_x100b60c8498774a0cfef6cf70e9e075",
+        "download_link_visible": true
+      },
+      {
+        "file_id": "file-20261120122809-j84r7",
+        "message_id": "om_x100b60c9572400a4cffb162961f7951",
+        "root_id": "om_x100b60c8498774a0cfef6cf70e9e075",
+        "download_link_visible": true
+      }
+    ]
+  },
+  "automatic_original_download_links_enabled": true
+}

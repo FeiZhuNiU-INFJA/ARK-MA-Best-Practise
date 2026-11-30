@@ -1,0 +1,45 @@
+{
+  "revision": "native-performance-video-effects-kimi",
+  "authorship": "独立中文方法与原创HTML工程；不加载、调用或嵌套第三方技能",
+  "sources": [
+    {
+      "repository": "CloudAI-X/threejs-skills",
+      "url": "https://github.com/CloudAI-X/threejs-skills",
+      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "license": "MIT",
+      "read_sections": {
+        "skills/threejs-materials/SKILL.md": ["PBR", "MeshPhysicalMaterial", "Environment Maps", "Runtime Changes"],
+        "skills/threejs-lighting/SKILL.md": ["RectAreaLight", "Shadows", "Environment Lighting"],
+        "skills/threejs-textures/SKILL.md": ["Color Space", "Transform", "Filtering", "Render Targets"],
+        "skills/threejs-animation/SKILL.md": ["AnimationMixer", "AnimationAction", "Fades and Crossfades", "Procedural Motion"],
+        "skills/threejs-shaders/SKILL.md": ["Uniforms", "Output Color and Tone Mapping", "Common Shader Patterns"],
+        "skills/threejs-postprocessing/SKILL.md": ["Pass Order", "Composer Setup", "Selective Bloom"]
+      },
+      "adopted": ["材料与纹理职责", "独立面积反射环境", "线性色与显示转换", "后处理目的与缓冲", "有状态动画改为绝对帧求值"],
+      "excluded": ["r186接口当当前MA版本", "自主动画循环与墙钟", "WebGPU/TSL当WebGL", "安装器", "See Also跨技能调用"],
+      "implementation": "three-craft-upgrade.md及three-sculpted-frame.html"
+    },
+    {
+      "repository": "gl-transitions/gl-transitions",
+      "url": "https://github.com/gl-transitions/gl-transitions",
+      "commit": "0d834855e43354127e176b2868014f42f04b737b",
+      "license": "MIT；所读五文件头均为MIT",
+      "read_full": ["transitions/Fade.glsl", "transitions/DirectionalWipe.glsl", "transitions/CircleOpen.glsl", "transitions/CrossWarp.glsl", "transitions/LumaWipe.glsl", "LICENSE"],
+      "adopted": ["方向和径向遮罩", "准确端点", "短源handle", "变焦与混合分工"],
+      "differences": ["真实双源逐帧输入", "sRGB线性混合", "宽高比修正", "soft_zoom小幅变形", "亮度从当前A帧求值而非外部mask"],
+      "implementation": "webgl-video-transition.html独立实现，未复制原shader"
+    },
+    {
+      "repository": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion/blob/main/packages/transitions/src/presentations/fade.tsx",
+      "pin_status": "本次读取main公开文件，未记录固定commit",
+      "read_full": ["packages/transitions/src/presentations/fade.tsx"],
+      "adopted": ["视觉透明交接与声音政策分开"],
+      "implementation": "方法研读；未复制源码或增加运行依赖"
+    }
+  ],
+  "new_original_examples": ["webgl-frame-accent.html", "three-sculpted-frame.html", "webgl-video-transition.html"],
+  "runtime_status": "pending_actual_MA_capture",
+  "visual_quality_status": "not_observed",
+  "audio_policy": "Seedance原生对白与现场声保留；独立旁白可混用；不自动程序拟音"
+}

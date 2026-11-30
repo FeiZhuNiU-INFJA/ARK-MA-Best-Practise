@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>真实双源视频帧转场</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<canvas id="stage"></canvas>
+<script type="module">
+window.a2vReady=false;
+const response=await fetch("transition.json");
+if(!response.ok)throw new Error("transition config HTTP "+response.status);
+const SPEC=await response.json();
+const modes=["crossfade","directional_wipe","radial_reveal","luma_wipe","soft_zoom",
+  "brush_reveal","bokeh_dissolve","bloom_dissolve","fade_in","fade_out",
+  "dip_color","match_push"];
+const needsFrom=SPEC.mode!=="fade_in", needsTo=SPEC.mode!=="fade_out";
+const validFrames=frames=>Array.isArray(frames)&&frames.length===SPEC.count
+  &&frames.every(url=>typeof url==="string"&&url.length>0);
+if(!Number.isInteger(SPEC.count)||SPEC.count<2||!Number.isInteger(SPEC.width)||SPEC.width<=0||
+  !Number.isInteger(SPEC.height)||SPEC.height<=0||typeof SPEC.fps!=="string"||
+  !modes.includes(SPEC.mode)||(needsFrom&&!validFrames(SPEC.from_frames))
+  ||(needsTo&&!validFrames(SPEC.to_frames))||(!needsFrom&&SPEC.from_frames!==undefined)
+  ||(!needsTo&&SPEC.to_frames!==undefined))
+  throw new Error("transition requires the correct complete source arrays");
+const easing=SPEC.easing??(modes.indexOf(SPEC.mode)>=8?"smooth":"linear");
+const curves={linear:t=>t,smooth:t=>t*t*(3-2*t),
+  ease_in:t=>t*t,ease_out:t=>1-(1-t)*(1-t)};
+if(!Object.hasOwn(curves,easing))throw new Error("invalid easing");
+const matte=SPEC.matte_srgb??[0,0,0];
+if(!Array.isArray(matte)||matte.length!==3||matte.some(v=>!Number.isFinite(v)||v<0||v>1))
+  throw new Error("invalid sRGB matte");
+const directions={left:[-1,0],right:[1,0],up:[0,1],down:[0,-1]};
+const direction=SPEC.direction??"left";
+if(!Object.hasOwn(directions,direction))throw new Error("invalid direction");
+const dipFrame=SPEC.dip_frame??Math.floor((SPEC.count-1)/2);
+if(SPEC.mode==="dip_color"&&(!Number.isInteger(dipFrame)||dipFrame<1||dipFrame>=SPEC.count-1))
+  throw new Error("dip requires an exact interior matte frame");
+window.a2vSpec={width:SPEC.width,height:SPEC.height,count:SPEC.count,fps:SPEC.fps};
+const canvas=document.getElementById("stage");canvas.width=SPEC.width;canvas.height=SPEC.height;
+canvas.style.width=SPEC.width+"px";canvas.style.height=SPEC.height+"px";
+const gl=canvas.getContext("webgl2",{alpha:true,premultipliedAlpha:false,
+  antialias:true,preserveDrawingBuffer:true});if(!gl)throw new Error("WebGL2 unavailable");
+const vertex=`#version 300 es
+in vec2 aPosition;out vec2 vUv;
+void main(){vUv=aPosition*.5+.5;gl_Position=vec4(aPosition,0.,1.);}`;
+const fragment=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 outColor;
+uniform sampler2D uFrom;uniform sampler2D uTo;
+uniform float uProgress;uniform int uMode;uniform vec2 uResolution;
+uniform vec3 uMatte;uniform vec2 uDirection;uniform int uDipSecond;
+vec3 linearize(vec3 c){
+  return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(vec3(.04045),c));
+}
+vec3 display(vec3 c){
+  return mix(12.92*c,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),c));
+}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  float a=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5453);
+  float b=fract(sin(dot(i+vec2(1,0),vec2(127.1,311.7)))*43758.5453);
+  float c=fract(sin(dot(i+vec2(0,1),vec2(127.1,311.7)))*43758.5453);
+  float d=fract(sin(dot(i+vec2(1,1),vec2(127.1,311.7)))*43758.5453);
+  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+}
+vec3 highlightGlow(sampler2D source,vec2 uv,float radius){
+  vec3 sum=vec3(0.);
+  for(int i=0;i<16;i++){
+    float angle=float(i)*2.39996323;
+    float distance=sqrt((float(i)+.5)/16.)*radius;
+    vec2 delta=vec2(cos(angle),sin(angle))*distance/uResolution;
+    vec3 colour=linearize(texture(source,clamp(uv+delta,0.,1.)).rgb);
+    float luminance=dot(colour,vec3(.2126,.7152,.0722));
+    sum+=colour*smoothstep(.65,.98,luminance);
+  }
+  return sum/16.;
+}
+vec3 bokehSample(sampler2D source,vec2 uv,float radius){
+  vec3 sum=vec3(0.);float total=0.;
+  for(int i=0;i<16;i++){
+    float a=float(i)*2.39996323;
+    float r=sqrt((float(i)+.5)/16.)*radius;
+    vec2 delta=vec2(cos(a),sin(a))*r/uResolution;
+    vec3 c=linearize(texture(source,clamp(uv+delta,0.,1.)).rgb);
+    float bright=smoothstep(.65,1.,dot(c,vec3(.2126,.7152,.0722)));
+    float weight=1.+bright*2.5;sum+=c*weight;total+=weight;
+  }
+  return sum/total;
+}
+void main(){
+  float p=uProgress;
+  if(uMode>=8&&uMode<=10){
+    bool second=uMode==8||(uMode==10&&uDipSecond==1);
+    vec3 source=second?texture(uTo,vUv).rgb:texture(uFrom,vUv).rgb;
+    float opacity=second?p:1.-p;
+    if(opacity<=0.){outColor=vec4(uMatte,1.);return;}
+    if(opacity>=1.){outColor=vec4(source,1.);return;}
+    outColor=vec4(display(mix(linearize(uMatte),linearize(source),opacity)),1.);
+    return;
+  }
+  if(p<=0.){outColor=vec4(texture(uFrom,vUv).rgb,1.);return;}
+  if(p>=1.){outColor=vec4(texture(uTo,vUv).rgb,1.);return;}
+  if(uMode==11){
+    vec2 uvA=vUv-uDirection*p;
+    vec2 uvB=vUv+uDirection*(1.-p);
+    float axis=dot(abs(uDirection),vUv);
+    float signOfMotion=uDirection.x+uDirection.y;
+    float seam=signOfMotion>0.?p:1.-p;
+    float halfPixel=.5/dot(abs(uDirection),uResolution);
+    float incoming=1.-smoothstep(seam-halfPixel,seam+halfPixel,axis);
+    if(signOfMotion<0.)incoming=1.-incoming;
+    vec3 a=linearize(texture(uFrom,clamp(uvA,0.,1.)).rgb);
+    vec3 b=linearize(texture(uTo,clamp(uvB,0.,1.)).rgb);
+    outColor=vec4(display(mix(a,b,incoming)),1.);return;
+  }
+  vec2 aUv=vUv,bUv=vUv;float weight=p;
+  float edge=2./uResolution.x;
+  if(uMode==1)weight=1.-smoothstep(p*(1.+2.*edge)-edge-edge,p*(1.+2.*edge),vUv.x);
+  if(uMode==2){
+    vec2 q=(vUv-.5)*vec2(uResolution.x/uResolution.y,1.);
+    float extent=length(vec2(.5*uResolution.x/uResolution.y,.5));
+    float radius=p*(extent+2.*edge);
+    weight=1.-smoothstep(radius-2.*edge,radius,length(q));
+  }
+  if(uMode==3){
+    vec3 a=linearize(texture(uFrom,vUv).rgb);
+    float luminance=dot(a,vec3(.2126,.7152,.0722));
+    float threshold=1.08-p*1.16;
+    weight=smoothstep(threshold-.04,threshold+.04,luminance);
+  }
+  if(uMode==4){
+    float pulse=sin(p*3.14159265)*.025;
+    aUv=(vUv-.5)/(1.+pulse)+.5;
+    bUv=(vUv-.5)/(1.+pulse*.4)+.5;
+    weight=p*p*(3.-2.*p);
+  }
+  if(uMode==5){
+    float ragged=noise(vec2(vUv.x*18.,vUv.y*44.))*.10;
+    float stroke=vUv.x+sin(vUv.y*9.)*.025+ragged;
+    weight=1.-smoothstep(p*1.25-.08-edge,p*1.25-.08+edge,stroke);
+  }
+  if(uMode==6){
+    weight=p*p*(3.-2.*p);
+  }
+  vec3 a=linearize(texture(uFrom,clamp(aUv,0.,1.)).rgb);
+  vec3 b=linearize(texture(uTo,clamp(bUv,0.,1.)).rgb);
+  if(uMode==6){
+    float radius=sin(p*3.14159265)*24.;
+    a=bokehSample(uFrom,aUv,radius);b=bokehSample(uTo,bUv,radius);
+  }
+  if(uMode==7){
+    float pulse=sin(p*3.14159265);
+    float luminance=dot(a,vec3(.2126,.7152,.0722));
+    // Bright regions reveal first; shadows keep their source colour until later.
+    // Glow comes only from real highlights, with no whole-frame white veil.
+    float threshold=mix(1.15,-.15,p);
+    weight=smoothstep(threshold-.12,threshold+.12,luminance);
+    a+=highlightGlow(uFrom,aUv,pulse*16.)*pulse*.12;
+    b+=highlightGlow(uTo,bUv,pulse*16.)*pulse*.12;
+  }
+  outColor=vec4(display(mix(a,b,weight)),1.);
+}`;
+function compile(type,source){
+  const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;
+}
+const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));
+gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+const positionAttribute=gl.getAttribLocation(program,"aPosition");gl.enableVertexAttribArray(positionAttribute);
+gl.vertexAttribPointer(positionAttribute,2,gl.FLOAT,false,0,0);
+gl.uniform1i(gl.getUniformLocation(program,"uFrom"),0);gl.uniform1i(gl.getUniformLocation(program,"uTo"),1);
+gl.uniform1i(gl.getUniformLocation(program,"uMode"),modes.indexOf(SPEC.mode));
+gl.uniform2f(gl.getUniformLocation(program,"uResolution"),SPEC.width,SPEC.height);
+gl.uniform3fv(gl.getUniformLocation(program,"uMatte"),matte);
+gl.uniform2fv(gl.getUniformLocation(program,"uDirection"),directions[direction]);
+const progressUniform=gl.getUniformLocation(program,"uProgress");
+const dipSecondUniform=gl.getUniformLocation(program,"uDipSecond");
+function texture(unit){
+  const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;
+}
+const fromTexture=texture(0),toTexture=texture(1);
+async function image(url){
+  const value=new Image();value.src=new URL(url,document.baseURI).href;await value.decode();
+  if(value.naturalWidth!==SPEC.width||value.naturalHeight!==SPEC.height)
+    throw new Error("source frame size mismatch: "+url);return value;
+}
+const fromImages=[];
+for(const url of SPEC.from_frames??[])fromImages.push(await image(url));
+const toImages=[];
+for(const url of SPEC.to_frames??[])toImages.push(await image(url));
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
+gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.viewport(0,0,SPEC.width,SPEC.height);
+window.renderFrame=function(frame){
+  if(!Number.isInteger(frame)||frame<0||frame>=SPEC.count)throw new RangeError("frame outside spec");
+  for(const [unit,textureValue,images] of [[0,fromTexture,fromImages],[1,toTexture,toImages]]){
+    gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,textureValue);
+    if(images.length)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,images[frame]);
+    else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+  }
+  const last=SPEC.count-1;
+  const second=SPEC.mode==="dip_color"&&frame>dipFrame;
+  const phase=SPEC.mode==="dip_color"
+    ?(second?(frame-dipFrame)/(last-dipFrame):frame/dipFrame):frame/last;
+  gl.uniform1i(dipSecondUniform,Number(second));
+  gl.uniform1f(progressUniform,curves[easing](phase));gl.drawArrays(gl.TRIANGLES,0,6);
+  const error=gl.getError();if(error!==gl.NO_ERROR)throw new Error("WebGL error "+error);
+};
+window.a2vEvidence={renderer:"native_webgl2",mode:SPEC.mode,example_only:false,
+  source_bindings:SPEC.source_bindings??[],colour:"sRGB to linear mix to sRGB once",
+  easing,direction:SPEC.mode==="match_push"?direction:null,
+  matte_srgb:modes.indexOf(SPEC.mode)>=8&&SPEC.mode!=="match_push"?matte:null,
+  dip_frame:SPEC.mode==="dip_color"?dipFrame:null,
+  source_frame_count:SPEC.count*(Number(needsFrom)+Number(needsTo)),audio_policy:"visual_only_preserve_explicit_base_audio",
+  visual_status:"not_observed"};
+window.a2vReady=true;
+</script></html>

@@ -1,0 +1,6 @@
+{
+  "model": "doubao-seed-2-1-lite-260915",
+  "sample_fps": 2,
+  "chunk_seconds": 30,
+  "max_chunks": 120
+}

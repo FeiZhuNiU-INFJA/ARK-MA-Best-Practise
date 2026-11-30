@@ -1,0 +1,43 @@
+{
+  "contract_version": "a2v.video/1",
+  "task_id": "pump_demo",
+  "result_version": "v001",
+  "status": "prepared",
+  "example_only": true,
+  "normalized_job": {
+    "job_id": "video_pump", "implementation": "seedance_genvideo",
+    "intent": "看清取液与放稳，然后听见人物给自己时间的回答",
+    "output_asset_id": "pump_video", "request_duration_s": 8,
+    "target_spec": {"width": 1080, "height": 1920, "fps": "60/1", "ratio": "9:16"},
+    "planned_use": {"source_local_frames": {"start": 0, "end": 480}, "target_frames": {"start": 0, "end": 480}, "fps": "60/1", "mapping": "目标CFR计划窗；输出后按真实源fps/PTS映射，不声称原生60fps"},
+    "state_in": "浴室镜前，原创成年女性头发已湿，右手握已解锁泵瓶，泵嘴朝左，左掌在嘴下",
+    "state_out": "瓶在右侧台面，人物双掌揉开液体，湿发状态未变",
+    "form": "edited_coverage",
+    "local_beats": [
+      {"beat_id": "p1", "local_s": {"start": 0, "end": 3}, "event": "手部近景，一次按泵、落液，右手放稳瓶再松开"},
+      {"beat_id": "p2", "local_s": {"start": 3, "end": 6}, "event": "切同侧上身，人物回看镜中并说原句"},
+      {"beat_id": "p3", "local_s": {"start": 6, "end": 8}, "event": "双掌揉开液体，保持结果，不再取瓶"}
+    ],
+    "dialogue": [{"line_id": "l1", "speaker": "人物A", "text": "今天先到这里。", "local_s": {"start": 3.2, "end": 5.7}, "delivery": "自然轻声，句尾落下", "required": true}],
+    "music": "none", "input_bindings": [],
+    "boundary": {"intent": "none", "source_asset_id": null, "strict_required": false},
+    "protected": ["一次按泵", "液体在下压后落掌", "瓶底放稳再松手", "原句", "真人质感"]
+  },
+  "prompt": "8秒竖屏真人生活场景，浴室镜前。原创成年女性头发已湿，右手握已解锁通用泵瓶，泵嘴朝左，左掌在嘴下；镜旁柔和灯使湿发束、皮肤细纹和棉布可读。0–3秒固定侧前手部近景，右拇指下压一次，液体随后落左掌；右手把瓶底放稳在右侧台面再松开。3–6秒切同侧上身，人物看回镜中，3.2–5.7秒自然轻声逐字说“今天先到这里。”句后留短反应。6–8秒双掌揉开液体，瓶留原处，不再取液。保持同侧方向与湿发状态。保留现场声和原生对白，不配音乐、旁白或画内字幕。",
+  "actual_call": null,
+  "attempts": [],
+  "source": {
+    "asset_id": "pump_video", "path": null,
+    "planned_path": "/mnt/session/storage/tasks/pump-demo/clips/pump.mp4",
+    "sha256": null, "bytes": null, "measurements": null, "technical_status": "not_run"
+  },
+  "planned_use": {"source_local_frames": {"start": 0, "end": 480}, "target_frames": {"start": 0, "end": 480}, "fps": "60/1", "mapping": "目标CFR计划窗；输出后按真实源fps/PTS映射，不声称原生60fps"},
+  "dialogue_evidence": [{"line_id": "l1", "expected_text": "今天先到这里。", "speech_status": "content_unverified", "transcript": null, "verification_ref": null}],
+  "requirements_state": "pending",
+  "errors": [],
+  "unresolved": [
+    {"description": "执行会话真实工具定义尚未读取，未提交请求", "affects": ["video_pump"], "required_before": "generation"},
+    {"description": "源时长、时基、解码及逐字原声待实际输出确认", "affects": ["pump_video", "l1"], "required_before": "completion"}
+  ],
+  "visual_review": "not_requested"
+}

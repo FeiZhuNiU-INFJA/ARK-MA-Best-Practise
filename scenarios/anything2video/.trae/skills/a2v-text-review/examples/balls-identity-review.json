@@ -1,0 +1,53 @@
+{
+  "contract_version": "a2v.review/1",
+  "task_id": "balls_demo",
+  "review_version": "v001",
+  "phase": "planning",
+  "job_id": null,
+  "status": "fail",
+  "example_only": true,
+  "reviewer": {"kind": "example", "model": null, "identity_note": "教材，不是真实模型审查回执"},
+  "reviewed_at": null,
+  "issued_at": null,
+  "scope": {"task_scope": "planning", "objective": "三球聚拢后按同一编号回原位", "required_roles": ["director-plan","director-table"]},
+  "requirements": [{
+    "requirement_id": "r_identity", "text": "三个小球编号1、2、3，全程跟随自己的小球",
+    "source_ref": "inline_material.user_requirement", "kind": "content", "required": true,
+    "proof": "对象ID与编号在整个运动规格中不改变"
+  }],
+  "coverage": [{
+    "requirement_id": "r_identity", "object_ids": ["ball_1","ball_3"],
+    "locations": ["inline_material.plan_excerpt"], "state": "contradicted"
+  }],
+  "bindings": [],
+  "checks": [
+    {
+      "check_id": "scope_fidelity", "layer": "semantic", "required": true, "applicability": "applicable",
+      "status": "fail", "performed": false, "method": "model_read",
+      "references": ["inline_material.user_requirement","inline_material.plan_excerpt"],
+      "evidence": "教材对照：要求编号跟随；计划让球3隐藏并让球1改标3，破坏对象身份。",
+      "finding_ids": ["f_identity"]
+    },
+    {
+      "check_id": "contract_structure", "layer": "structure", "required": true, "applicability": "applicable",
+      "status": "not_run", "performed": false, "method": null,
+      "references": [], "evidence": "只给计划片段，没有完整导演JSON和可读表。", "finding_ids": []
+    }
+  ],
+  "findings": [{
+    "finding_id": "f_identity", "rule_id": "OBJECT_IDENTITY_CONTRADICTION", "severity": "blocker",
+    "object_id": "ball_1,ball_3",
+    "locations": ["inline_material.user_requirement","inline_material.plan_excerpt"],
+    "expected": "三个小球一直保留各自编号，聚拢不改变数量和身份",
+    "observed": "聚拢时球3隐藏；散开后球1改标3",
+    "impact": "目标要求在制作规格中被改写，不能据此制作",
+    "required_fix": {
+      "artifact_role": "director-plan", "fields": ["jobs[].spec.objects","jobs[].spec.motion","shots[].visual.action"],
+      "action": "保ball_1/2/3全程存在，各标签1/2/3不变，只插值位置；同步可读表"
+    }
+  }],
+  "summary": {"structure_pass": null, "semantic_pass": false, "preflight_pass": null, "completion_pass": null},
+  "missing": ["完整当前导演JSON、可读表与实际输入指纹"],
+  "limitations": ["这是失败报告的形状教材，不是真实审查；没有检查完整DAG、时间线或运行能力"],
+  "recheck_targets": ["当前完整导演计划","对应可读表","对象数量与编号要求"]
+}

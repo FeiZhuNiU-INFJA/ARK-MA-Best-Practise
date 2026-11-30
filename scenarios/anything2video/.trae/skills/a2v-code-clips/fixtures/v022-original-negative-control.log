@@ -1,0 +1,14 @@
+Blender 4.5.16 LTS (hash 3f6797307da5 built 2026-11-10 01:31:21)
+Traceback (most recent call last):
+  File "/mnt/session/outputs/v022-blender-preview-probe/source/original.py", line 601, in <module>
+    main()
+  File "/mnt/session/outputs/v022-blender-preview-probe/source/original.py", line 597, in main
+    make_scene(args)
+  File "/mnt/session/outputs/v022-blender-preview-probe/source/original.py", line 527, in make_scene
+    camera = add_camera("CAM_Pour", (0.170, -0.600, 0.200), target, 62, 8.0)
+                                    ^^^^^^^^^^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'target' where it is not associated with a value
+
+Error: script failed, file: '/mnt/session/outputs/v022-blender-preview-probe/source/original.py', exiting.
+
+Blender quit

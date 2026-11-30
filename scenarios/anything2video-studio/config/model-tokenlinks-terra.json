@@ -1,0 +1,7 @@
+{
+  "provider": "openrouter",
+  "reasoning_effort": "high",
+  "id": "gpt-6.1-terra",
+  "base_url": "https://www.tokenlinks.ai/v1/responses",
+  "protocol": "openai_responses"
+}

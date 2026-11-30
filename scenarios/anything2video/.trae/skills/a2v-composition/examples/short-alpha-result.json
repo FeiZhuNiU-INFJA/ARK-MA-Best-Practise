@@ -1,0 +1,60 @@
+{
+  "contract_version": "a2v.composition/1",
+  "task_id": "short_alpha",
+  "result_version": "v001",
+  "status": "prepared",
+  "example_only": true,
+  "mode": "overlay_only",
+  "implementation": "ffmpeg",
+  "request_ref": null,
+  "plan_ref": null,
+  "video_spec": {"width": 1080, "height": 1920, "fps": "60/1", "total_frames": 1800, "color_policy": "SDR BT.709，RGBA sRGB按实际通路转换"},
+  "input_assets": [],
+  "visual_items": [{
+    "item_id": "v1", "asset_id": "base", "producer_job_id": null,
+    "source_range": {"clock": "frame", "start": 0, "end": 1800, "rate": "60/1", "time_base_ref": null},
+    "target_frames": {"start": 0, "end": 1800}, "rate": "1/1",
+    "transform": {"mode": "identity"}, "audio_policy": "native", "native_audio_stream_index": 0,
+    "mapping_state": "planned"
+  }],
+  "audio_map": [],
+  "layer_map": [{
+    "layer_id": "t_end", "asset_id": "end_text",
+    "source_local_frames": {"start": 0, "end": 120},
+    "target_frames": {"start": 600, "end": 720},
+    "fps": "60/1", "z_order": 10, "alpha_mode": "straight",
+    "rect": [0,0,1080,1920], "transform": {"mode": "identity"},
+    "audio_policy": "discard_layer_preserve_base",
+    "mapping_state": "planned", "execution_evidence_ref": null
+  }],
+  "captions": {
+    "mode": "none", "output": "sidecar", "assets": [], "map_ref": null,
+    "content_state": "not_applicable", "alignment_state": "not_applicable"
+  },
+  "outputs": [{
+    "asset_id": "overlay_result", "role": "overlay_result",
+    "path": null, "planned_path": "/mnt/session/storage/tasks/short-alpha/overlay.mp4",
+    "sha256": null, "bytes": null, "measurements": null
+  }],
+  "execution": {"command_ref": null, "log_ref": null, "exit_code": null, "status": "not_run"},
+  "checks": [
+    {"check_id": "current_inputs", "status": "not_run", "evidence_ref": null, "detail": "真实底片与120幅层图尚未交入"},
+    {"check_id": "required_text_and_structure", "status": "not_run", "evidence_ref": null, "detail": "实际输入、命令和绑定尚未检查"},
+    {"check_id": "frame_count_and_layer_interval", "status": "not_run", "evidence_ref": null, "detail": "预期1800帧；层仅600–720，尚未执行"},
+    {"check_id": "base_audio_preserved", "status": "not_run", "evidence_ref": null, "detail": "尚无真实流索引、时间戳或输出音轨"},
+    {"check_id": "source_package", "status": "not_run", "evidence_ref": null, "detail": "未产生源包"}
+  ],
+  "unresolved": [
+    {"description": "接收底片与图层、当前测量/哈希及来源", "affects": ["v1","t_end"], "required_before": "execute"},
+    {"description": "确认实际FFmpeg、alpha/色彩通路与原生音轨", "affects": ["overlay_result"], "required_before": "execute"},
+    {"description": "完成当前必需文本检查，再执行并测量全片", "affects": ["overlay_result"], "required_before": "complete"}
+  ],
+  "errors": [],
+  "delivery": {
+    "task_scope": "step",
+    "required_outputs": ["overlay.mp4","delivery.md","source/index.json","source/maps/layer-map.json","source/results/composition/composition-result.v001.json","source.zip"],
+    "actual_files": [], "source_archives": [],
+    "completeness": "partial", "blockers": ["真实输入与执行证据尚未就绪"]
+  },
+  "visual_review": "not_requested"
+}

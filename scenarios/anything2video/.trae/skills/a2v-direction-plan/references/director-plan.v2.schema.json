@@ -1,0 +1,1828 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:a2v:director:2",
+  "title": "Anything2Video 导演计划 v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "task_id",
+    "plan_version",
+    "example_only",
+    "task_type",
+    "deliverables",
+    "script_source",
+    "video_spec",
+    "creative_brief",
+    "subjects",
+    "assets",
+    "shots",
+    "jobs",
+    "reference_requirements",
+    "audio_plan",
+    "display_text",
+    "assembly",
+    "unresolved"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "a2v.director/2"
+    },
+    "task_id": {
+      "$ref": "#/$defs/id"
+    },
+    "plan_version": {
+      "type": "string",
+      "pattern": "^v[0-9]{3,}$"
+    },
+    "example_only": {
+      "type": "boolean"
+    },
+    "task_type": {
+      "enum": [
+        "advertisement",
+        "story",
+        "explainer",
+        "demo",
+        "step"
+      ]
+    },
+    "deliverables": {
+      "$ref": "#/$defs/strings"
+    },
+    "script_source": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/scriptSource"
+        }
+      ]
+    },
+    "script_map": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scriptMap"
+      }
+    },
+    "video_spec": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/videoSpec"
+        }
+      ]
+    },
+    "creative_brief": {
+      "$ref": "#/$defs/brief"
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/subject"
+      }
+    },
+    "visual_design": {
+      "$ref": "#/$defs/visualDesign"
+    },
+    "overlay_design": {
+      "type": "array",
+      "description": "历史v2可选。新完整视频逐镜按实际层目标窗检查：所有无层时段必须有本镜显式none和具体理由；连续有层时段可投影为精确活动子窗。",
+      "items": {
+        "$ref": "#/$defs/overlayDecision"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/job"
+      }
+    },
+    "reference_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/referenceRequirement"
+      }
+    },
+    "audio_plan": {
+      "$ref": "#/$defs/audio"
+    },
+    "display_text": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "assembly": {
+      "$ref": "#/$defs/assembly"
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "advertisement"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "visual_design"
+        ],
+        "properties": {
+          "video_spec": {
+            "$ref": "#/$defs/videoSpec"
+          },
+          "shots": {
+            "minItems": 1,
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/shot"
+                },
+                {
+                  "required": [
+                    "look_id"
+                  ]
+                }
+              ]
+            }
+          },
+          "creative_brief": {
+            "properties": {
+              "hook": {
+                "$ref": "#/$defs/hook"
+              }
+            }
+          },
+          "audio_plan": {
+            "if": {
+              "properties": {
+                "speech_policy": {
+                  "const": "required"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "lines": {
+                  "minItems": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "speech_policy": {
+                  "const": "user_silent"
+                },
+                "reason": {
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "strings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "nullableFrames": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/frames"
+        }
+      ]
+    },
+    "fps": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"
+    },
+    "scriptSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "version",
+        "sha256",
+        "contract_version"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "contract_version": {
+          "const": "a2v.script-md/1"
+        }
+      }
+    },
+    "scriptMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_locator",
+        "shot_ids",
+        "line_ids",
+        "text_ids"
+      ],
+      "properties": {
+        "source_locator": {
+          "$ref": "#/$defs/id"
+        },
+        "source_quote": {
+          "$ref": "#/$defs/id"
+        },
+        "shot_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "line_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "text_ids": {
+          "$ref": "#/$defs/strings"
+        }
+      }
+    },
+    "videoSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "total_frames",
+        "duration_s",
+        "duration_reason"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fps": {
+          "$ref": "#/$defs/fps"
+        },
+        "total_frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "duration_reason": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fact_id",
+        "text",
+        "basis_kind",
+        "source_ref"
+      ],
+      "properties": {
+        "fact_id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/id"
+        },
+        "basis_kind": {
+          "enum": [
+            "user_supplied",
+            "observed",
+            "category_common",
+            "fictional",
+            "unknown"
+          ]
+        },
+        "source_ref": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual_trigger",
+        "spoken_trigger",
+        "why_continue",
+        "payoff",
+        "proof_shot_ids",
+        "established_by_frame"
+      ],
+      "properties": {
+        "visual_trigger": {
+          "$ref": "#/$defs/id"
+        },
+        "spoken_trigger": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "why_continue": {
+          "$ref": "#/$defs/id"
+        },
+        "payoff": {
+          "$ref": "#/$defs/id"
+        },
+        "proof_shot_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "established_by_frame": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audience",
+        "objective",
+        "core_message",
+        "hook",
+        "constraints",
+        "facts"
+      ],
+      "properties": {
+        "audience": {
+          "$ref": "#/$defs/id"
+        },
+        "objective": {
+          "$ref": "#/$defs/id"
+        },
+        "core_message": {
+          "$ref": "#/$defs/id"
+        },
+        "hook": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/hook"
+            }
+          ]
+        },
+        "constraints": {
+          "$ref": "#/$defs/strings"
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fact"
+          }
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject_id",
+        "kind",
+        "description",
+        "basis_kind",
+        "identity_constraints"
+      ],
+      "properties": {
+        "subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "character",
+            "product",
+            "graphic",
+            "prop"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/id"
+        },
+        "basis_kind": {
+          "enum": [
+            "user_supplied",
+            "observed",
+            "category_common",
+            "fictional",
+            "unknown"
+          ]
+        },
+        "identity_constraints": {
+          "$ref": "#/$defs/strings"
+        }
+      }
+    },
+    "paletteColor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "hex",
+        "role",
+        "weight"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/id"
+        },
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "role": {
+          "$ref": "#/$defs/id"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "look": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "look_id",
+        "name",
+        "palette",
+        "lighting",
+        "contrast",
+        "skin_treatment",
+        "palette_asset_id",
+        "consumer_job_ids"
+      ],
+      "properties": {
+        "look_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/id"
+        },
+        "palette": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/paletteColor"
+          }
+        },
+        "lighting": {
+          "$ref": "#/$defs/id"
+        },
+        "contrast": {
+          "$ref": "#/$defs/id"
+        },
+        "skin_treatment": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "palette_asset_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "consumer_job_ids": {
+          "$ref": "#/$defs/strings"
+        }
+      }
+    },
+    "visualDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color_space",
+        "looks"
+      ],
+      "properties": {
+        "information_units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["unit_id", "screen_text_ids", "spoken_line_ids", "spoken_advance", "redundancy_reason"],
+            "properties": {
+              "unit_id": {"$ref": "#/$defs/id"},
+              "screen_text_ids": {"$ref": "#/$defs/strings"},
+              "spoken_line_ids": {"$ref": "#/$defs/strings"},
+              "spoken_advance": {"$ref": "#/$defs/id"},
+              "redundancy_reason": {"$ref": "#/$defs/id"}
+            }
+          }
+        },
+        "color_space": {
+          "const": "sRGB"
+        },
+        "looks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/look"
+          }
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "kind",
+        "source",
+        "path",
+        "planned_path",
+        "producer_job_id",
+        "known_duration_s"
+      ],
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "enum": [
+            "existing",
+            "planned"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "planned_path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "producer_job_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "known_duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "planned"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "type": "null"
+              },
+              "planned_path": {
+                "$ref": "#/$defs/id"
+              },
+              "producer_job_id": {
+                "$ref": "#/$defs/id"
+              },
+              "known_duration_s": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/id"
+              },
+              "producer_job_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene",
+        "subject_ids",
+        "action",
+        "state_in",
+        "state_out"
+      ],
+      "properties": {
+        "scene": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "action": {
+          "$ref": "#/$defs/id"
+        },
+        "state_in": {
+          "$ref": "#/$defs/id"
+        },
+        "state_out": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "view",
+        "movement",
+        "light",
+        "color"
+      ],
+      "properties": {
+        "size": {
+          "$ref": "#/$defs/id"
+        },
+        "view": {
+          "$ref": "#/$defs/id"
+        },
+        "movement": {
+          "$ref": "#/$defs/id"
+        },
+        "light": {
+          "$ref": "#/$defs/id"
+        },
+        "color": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot_id",
+        "frames",
+        "viewer_takeaway",
+        "visual",
+        "camera",
+        "primary_job_id",
+        "line_ids",
+        "text_ids",
+        "fact_ids"
+      ],
+      "properties": {
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "frames": {
+          "$ref": "#/$defs/frames"
+        },
+        "viewer_takeaway": {
+          "$ref": "#/$defs/id"
+        },
+        "look_id": {
+          "$ref": "#/$defs/id"
+        },
+        "visual": {
+          "$ref": "#/$defs/visual"
+        },
+        "camera": {
+          "$ref": "#/$defs/camera"
+        },
+        "primary_job_id": {
+          "$ref": "#/$defs/id"
+        },
+        "line_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "text_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "fact_ids": {
+          "$ref": "#/$defs/strings"
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "runtime_ref",
+        "evidence_ref",
+        "scope"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "unknown",
+            "schema_declared",
+            "toolchain_probe",
+            "request_accepted",
+            "output_measured"
+          ]
+        },
+        "runtime_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "scope": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "segment": {
+      "description": "local_frames使用目标fps，仅相对所属job.timeline_frames.start归零；全片窗=job.start+local，不能相对shot起点",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot_id",
+        "local_frames"
+      ],
+      "properties": {
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "local_frames": {
+          "$ref": "#/$defs/frames"
+        }
+      }
+    },
+    "referenceBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "asset_id",
+        "role",
+        "required"
+      ],
+      "properties": {
+        "requirement_id": {
+          "$ref": "#/$defs/id"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "$ref": "#/$defs/id"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_id",
+        "kind",
+        "method",
+        "implementation",
+        "reason",
+        "unit_reason",
+        "inputs",
+        "outputs",
+        "depends_on",
+        "timeline_frames",
+        "segments",
+        "request_duration_s",
+        "capability",
+        "references",
+        "spec"
+      ],
+      "properties": {
+        "job_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "primary",
+            "overlay",
+            "reference",
+            "derivation",
+            "audio",
+            "composite"
+          ]
+        },
+        "method": {
+          "enum": [
+            "existing",
+            "video_generation",
+            "code_render",
+            "image_generation",
+            "asset_derivation",
+            "tts",
+            "composition",
+            "audio_generation",
+            "mesh_generation"
+          ]
+        },
+        "implementation": {
+          "$ref": "#/$defs/id"
+        },
+        "reason": {
+          "$ref": "#/$defs/id"
+        },
+        "unit_reason": {
+          "$ref": "#/$defs/id"
+        },
+        "inputs": {
+          "$ref": "#/$defs/strings"
+        },
+        "outputs": {
+          "$ref": "#/$defs/strings"
+        },
+        "depends_on": {
+          "$ref": "#/$defs/strings"
+        },
+        "timeline_frames": {
+          "$ref": "#/$defs/nullableFrames"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "request_duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "capability": {
+          "$ref": "#/$defs/capability"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/referenceBinding"
+          }
+        },
+        "spec": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "tts"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "implementation": {
+                "enum": [
+                  "doubao_tts2_http",
+                  "doubao_tts2_ws"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "audio_generation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "audio"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "mesh_generation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "reference",
+                  "derivation"
+                ]
+              },
+              "implementation": {
+                "const": "seed3d_image_to_mesh"
+              },
+              "spec": {
+                "required": ["reference_image_asset_id", "model_id"],
+                "properties": {
+                  "reference_image_asset_id": {"$ref": "#/$defs/id"},
+                  "model_id": {"const": "doubao-seed3d-2-0-260328"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "implementation": {
+                "const": "palette_png"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "reference",
+                  "derivation"
+                ]
+              },
+              "method": {
+                "const": "asset_derivation"
+              },
+              "spec": {
+                "required": [
+                  "route",
+                  "purpose",
+                  "look_id",
+                  "name",
+                  "palette",
+                  "canvas_px"
+                ],
+                "properties": {
+                  "route": {
+                    "const": "deterministic_palette"
+                  },
+                  "purpose": {
+                    "const": "color_palette"
+                  },
+                  "look_id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "palette": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/paletteColor"
+                    },
+                    "minItems": 2,
+                    "maxItems": 8
+                  },
+                  "canvas_px": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "referenceRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "role",
+        "subject_ids",
+        "shot_ids",
+        "provides",
+        "does_not_provide",
+        "resolution",
+        "asset_ids",
+        "consumer_job_ids",
+        "reason"
+      ],
+      "properties": {
+        "requirement_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "identity",
+            "product",
+            "scene_space",
+            "motion",
+            "style",
+            "boundary",
+            "typography",
+            "sensory_scene"
+          ]
+        },
+        "subject_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "shot_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "provides": {
+          "$ref": "#/$defs/strings"
+        },
+        "does_not_provide": {
+          "$ref": "#/$defs/strings"
+        },
+        "resolution": {
+          "enum": [
+            "reference",
+            "text_spec",
+            "deterministic_spec"
+          ]
+        },
+        "asset_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "consumer_job_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "reason": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "resolution": {
+                "const": "reference"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "asset_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "asset_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "asset_id",
+        "producer_job_id",
+        "source_range"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "native_dialogue",
+            "tts",
+            "existing",
+            "native_environment",
+            "code_sfx",
+            "generated_audio"
+          ]
+        },
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "producer_job_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_range": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line_id",
+        "kind",
+        "speaker",
+        "text",
+        "required",
+        "active_frames",
+        "delivery",
+        "source"
+      ],
+      "properties": {
+        "line_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "dialogue",
+            "narration"
+          ]
+        },
+        "speaker": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/id"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "active_frames": {
+          "$ref": "#/$defs/nullableFrames"
+        },
+        "delivery": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/source",
+          "properties": {
+            "kind": {
+              "not": {
+                "const": "generated_audio"
+              }
+            }
+          }
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "source",
+        "active_frames",
+        "notes"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "none",
+            "continuous"
+          ]
+        },
+        "source": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/source",
+              "properties": {
+                "kind": {
+                  "not": {
+                    "const": "generated_audio"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "active_frames": {
+          "$ref": "#/$defs/nullableFrames"
+        },
+        "notes": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "sfx": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sfx_id",
+        "event",
+        "active_frames",
+        "required",
+        "source"
+      ],
+      "properties": {
+        "sfx_id": {
+          "$ref": "#/$defs/id"
+        },
+        "event": {
+          "$ref": "#/$defs/id"
+        },
+        "active_frames": {
+          "$ref": "#/$defs/frames"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sound_required",
+        "speech_policy",
+        "reason",
+        "lines",
+        "music",
+        "sfx"
+      ],
+      "properties": {
+        "sound_required": {
+          "type": "boolean"
+        },
+        "speech_policy": {
+          "enum": [
+            "required",
+            "optional",
+            "user_silent"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/id"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "music": {
+          "$ref": "#/$defs/music"
+        },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sfx"
+          }
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text_id",
+        "content",
+        "frames",
+        "style",
+        "producer_job_id",
+        "source_ref"
+      ],
+      "properties": {
+        "text_id": {
+          "$ref": "#/$defs/id"
+        },
+        "content": {
+          "$ref": "#/$defs/id"
+        },
+        "frames": {
+          "$ref": "#/$defs/frames"
+        },
+        "style": {
+          "type": "object"
+        },
+        "producer_job_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "sourceUse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_frames",
+        "fps",
+        "note"
+      ],
+      "properties": {
+        "local_frames": {
+          "$ref": "#/$defs/frames"
+        },
+        "fps": {
+          "$ref": "#/$defs/fps"
+        },
+        "note": {
+          "$ref": "#/$defs/id"
+        },
+        "rate": {
+          "$ref": "#/$defs/fps"
+        },
+        "clock": {
+          "enum": [
+            "planned_timeline",
+            "actual_source"
+          ],
+          "description": "planned_timeline是目标CFR计划坐标，不能直接作为真实源帧消费；actual_source须绑定真实生产测量。旧合同缺省仍按note与实际映射判断。"
+        },
+        "source_range": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/sourceRange"
+            }
+          ]
+        }
+      }
+    },
+    "sourceRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clock",
+        "start",
+        "end",
+        "rate",
+        "time_base_ref"
+      ],
+      "properties": {
+        "clock": {
+          "enum": [
+            "frame",
+            "pts",
+            "sample",
+            "second"
+          ]
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "rate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_base_ref": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "visualItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot_id",
+        "asset_id",
+        "source_use"
+      ],
+      "properties": {
+        "shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_use": {
+          "$ref": "#/$defs/sourceUse"
+        }
+      }
+    },
+    "overlayDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "frames",
+        "decision",
+        "reason",
+        "layer_ids"
+      ],
+      "properties": {
+        "decision_id": {
+          "$ref": "#/$defs/id"
+        },
+        "frames": {
+          "$ref": "#/$defs/frames"
+        },
+        "decision": {
+          "enum": [
+            "none",
+            "layers"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/id"
+        },
+        "layer_ids": {
+          "$ref": "#/$defs/strings"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "source_local_frames",
+        "target_frames",
+        "fps",
+        "z_order",
+        "alpha_mode",
+        "audio_policy"
+      ],
+      "properties": {
+        "asset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_local_frames": {
+          "$ref": "#/$defs/frames"
+        },
+        "target_frames": {
+          "$ref": "#/$defs/frames"
+        },
+        "fps": {
+          "$ref": "#/$defs/fps"
+        },
+        "z_order": {
+          "type": "integer"
+        },
+        "alpha_mode": {
+          "enum": [
+            "straight",
+            "premultiplied",
+            "none"
+          ]
+        },
+        "audio_policy": {
+          "enum": [
+            "discard_layer_preserve_base",
+            "explicit_events"
+          ]
+        },
+        "layer_id": {
+          "$ref": "#/$defs/id"
+        },
+        "purpose": {
+          "$ref": "#/$defs/id"
+        },
+        "coverage": {
+          "description": "时间覆盖：full_video必须是[0,total_frames)，局部全屏层仍为partial；铺满屏幕由rect_px表达",
+          "enum": [
+            "full_video",
+            "partial"
+          ]
+        },
+        "attachment": {
+          "enum": [
+            "screen",
+            "planned_path",
+            "tracked_point"
+          ]
+        },
+        "base_asset_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "trajectory_asset_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "blend_mode": {
+          "enum": [
+            "normal_over"
+          ]
+        },
+        "protected_regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rect_px",
+              "frames"
+            ],
+            "properties": {
+              "rect_px": {
+                "description": "左上/右下像素边界[x0,y0,x1,y1]，右下不包含；0≤x0<x1≤width、0≤y0<y1≤height",
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "frames": {
+                "description": "成片全局帧的start/end对象，例如{\"start\":2100,\"end\":2400}；[a,b)仅为区间记号，不能写成数组",
+                "$ref": "#/$defs/frames"
+              }
+            }
+          }
+        },
+        "source_kind": {
+          "enum": [
+            "rgba_sequence",
+            "video"
+          ]
+        },
+        "rect_px": {
+          "description": "左上/右下像素边界[x0,y0,x1,y1]，右下不包含；宽=x1-x0、高=y1-y0",
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "fit": {
+          "enum": [
+            "cover",
+            "contain"
+          ]
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fade_in_frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fade_out_frames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rate": {
+          "$ref": "#/$defs/fps"
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transition_id",
+        "from_shot_id",
+        "to_shot_id",
+        "type",
+        "cut_frame",
+        "target_frames",
+        "from_handle_frames",
+        "to_handle_frames",
+        "match",
+        "audio_policy",
+        "executor_job_id"
+      ],
+      "properties": {
+        "transition_id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "to_shot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "cut",
+            "internal_cut",
+            "dissolve",
+            "match_cut",
+            "wipe",
+            "continuous"
+          ]
+        },
+        "cut_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target_frames": {
+          "$ref": "#/$defs/nullableFrames"
+        },
+        "from_handle_frames": {
+          "$ref": "#/$defs/nullableFrames"
+        },
+        "to_handle_frames": {
+          "$ref": "#/$defs/nullableFrames"
+        },
+        "match": {
+          "$ref": "#/$defs/id"
+        },
+        "audio_policy": {
+          "$ref": "#/$defs/id"
+        },
+        "executor_job_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "subtitles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "line_ids",
+        "alignment_source"
+      ],
+      "properties": {
+        "dialogue_captions": {
+          "enum": ["code2video", "disabled_by_user"],
+          "default": "code2video",
+          "description": "人物对白默认由确定性后期逐句加字幕；仅本次用户原文明确关闭时记disabled_by_user。Seedance不生成字幕。"
+        },
+        "mode": {
+          "enum": [
+            "speech",
+            "none"
+          ]
+        },
+        "line_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "alignment_source": {
+          "enum": [
+            "actual_audio_pending",
+            "actual_audio_measured",
+            null
+          ],
+          "description": "真实音频待取得或已经取得；该状态不代替实际声音样本、服务时戳与字幕映射核验。"
+        },
+        "narration_captions": {
+          "enum": ["none", "explicit"],
+          "default": "none",
+          "description": "旁白默认不显示逐字字幕；本次用户明确要求才用explicit。声音映射仍保留。"
+        }
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_id",
+        "visual_items",
+        "layers",
+        "transitions",
+        "audio_policy",
+        "subtitles"
+      ],
+      "properties": {
+        "job_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "visual_items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visualItem"
+          }
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          }
+        },
+        "audio_policy": {
+          "$ref": "#/$defs/id"
+        },
+        "subtitles": {
+          "$ref": "#/$defs/subtitles"
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issue_id",
+        "affects",
+        "description",
+        "required_before"
+      ],
+      "properties": {
+        "issue_id": {
+          "$ref": "#/$defs/id"
+        },
+        "affects": {
+          "$ref": "#/$defs/strings"
+        },
+        "description": {
+          "$ref": "#/$defs/id"
+        },
+        "required_before": {
+          "enum": [
+            "production",
+            "composition",
+            "delivery"
+          ]
+        }
+      }
+    }
+  }
+}

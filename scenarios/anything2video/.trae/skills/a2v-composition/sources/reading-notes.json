@@ -1,0 +1,70 @@
+{
+  "v004_revision": {
+    "git_source": {
+      "url": "https://github.com/msitarzewski/agency-agents",
+      "commit": "42d4362c20bd434cd7990f7d2b2ef4c79706e306",
+      "file": "marketing/marketing-short-video-editing-coach.md",
+      "sha256": "4634520ab5e84b26bb6658f4f8c0f737ed7dd0b5c631b9211482a4cf4037ccbf",
+      "read_scope": "转场、声点、混音、字幕",
+      "adopted": ["有动机的视觉与声音连接", "少量事件声点", "主声优先与连续声床"],
+      "rejected": ["固定响度/滤波值", "默认花式转场", "无证据视觉通过"],
+      "license": "MIT"
+    },
+    "corrections": ["导演v2正常化", "最终mux另核主声与非静音", "字幕/图层改变后旧final失效", "根目录成品、机器记录source、唯一index"],
+    "authorship": "原创中文方法，无第三方执行代码复用",
+    "media_tests": "本轮未合成或运行媒体测试"
+  },
+  "old_source": {
+    "path": ".trae/skills/a2v-composition",
+    "read": ["SKILL.md", "references/timeline-and-compose-mapping.md", "references/audio-mixing.md", "references/subtitles-and-delivery.md"],
+    "draft_read": ["skills-new/skills/a2v-composition/SKILL.md", "references/editing.md", "skills-new/skills/a2v-postprocess/SKILL.md", "references/finishing.md"],
+    "keep": ["逐帧时间线", "唯一主声源", "真实声音字幕", "整线音乐", "真实源包"],
+    "change": ["将无必要的后处理拆分并回合成", "修shortest=1截短层", "不固化ComposeVideo schema", "VFR不能按平均fps裁", "原生视音不能分别归零", "不自动duck另一必说对白", "不强制cue0.8秒/1帧间隙", "删任务专属帧数与SSIM当入片证明"]
+  },
+  "sources": [
+    {
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "commit": "0d041c73778312b1c2d797196e43ff3fb9061d22", "license": "MIT",
+      "files": [
+        {"path": "SKILL.md", "sha256": "5a5a9c816f143318cd0ac8895149b556aa4786e0145144be2caa1d033e43f874"},
+        {"path": "references/gotchas.md", "sha256": "91b1988620e07b53ca2c744bee33b6369b20fe76d305f3420bc1384a6fe33751", "read_scope": "29–83、91–140、164–209、329–341"},
+        {"path": "references/timestamps.md", "sha256": "8262bf607daf68524fc7cdcd73bec24fb3c07a61a74a0dc519b90c17fc0238b5"},
+        {"path": "scripts/overlay.py", "sha256": "ae5c22782025a3808258cff0d4940acc768e5b4f419f1d1377a682aa6d174b35", "read_scope": "659–694，短层放置和结束"},
+        {"path": "scripts/join.py", "sha256": "5028666839865997f4fcd6df655ec8be18dc4ac36dd31f0ae16f883d4c444ad2", "read_scope": "879–893、980–1036，累计帧/样本与共同音画起点"}
+      ],
+      "adopt": ["真实PTS裁切", "共同origin", "全局累计样本", "转场重叠", "eof pass", "改标签不是色彩转换", "先目标尺寸再字幕", "字体字形实证"],
+      "reject": ["本地FFmpeg执行限制", "禁止原命令", "默认平台参数/阈值", "静默补hold或假声轨", "强制看图审核", "自动延长字幕", "部分产出仍只叫Done"],
+      "reuse": "原创中文制作方法、合同与命令教材；没有复制其客户端脚本"
+    },
+    {
+      "url": "https://github.com/remotion-dev/skills",
+      "commit": "6f55706d1069e512430582ad86e4e57dc07afe1b",
+      "license": "license_not_provided_in_checked_tree",
+      "files": [
+        {"path": "skills/remotion-captions/SKILL.md", "sha256": "382825ad28db84215ca424fd947528cd45dc893578572845da61cef73e0c67c9"},
+        {"path": "skills/remotion-captions/transcribe-captions.md", "sha256": "0830184ed1f634a6912536768a3aabc0092313db22796c4455e8b46dad874803"},
+        {"path": "skills/remotion-captions/display-captions.md", "sha256": "6acb392ab757ec620602a8f520a737e312d52093decfcdcf98228cbb321c6df0"},
+        {"path": "skills/remotion-captions/import-srt-captions.md", "sha256": "e328b6845babd08ed2a747f82c59796fd1d7b85140c8eb4d36e41639779473ad"},
+        {"path": "skills/remotion-render/transparent-videos.md", "sha256": "394ccda476e084522d544471fee92d7c65672e2cbaf2201a785c3dd5c74f31a4"}
+      ],
+      "adopt": ["原始源转写时钟", "媒体与字幕同一裁切/变速关系", "confidence/timestamp可null", "字词与句级证据分开", "透明编码实际匹配"],
+      "reject": ["4.0.545作为已安装API", "WebGPU必可用", "强制Studio/跨技能调用", "远程组件源直接复制", "VP9教材中defaultCodec vp8的不一致"],
+      "reuse": "只原创方法说明，没有复制组件/API实现"
+    }
+  ],
+  "standalone_review": {
+    "method": "model_read",
+    "references": ["references/editing-and-sound-recipes.md"],
+    "scope": "全文、单步输入、prepared完整结果、声画共同起点、J/L-cut、叠化、真实字幕、短alpha",
+    "corrections": ["纯sidecar字幕不要求画幅/fps/字体", "字幕源或剪辑目标零点有明确映射", "本项目MA约束与独立调用者环境分开"]
+  },
+  "local_review": "正文、单步输入、prepared完整结果与消费说明模型回读",
+  "functional_v010_revision": {
+    "evidence_session": "sesn-20261122180427-if4vrhwbcc",
+    "error": "make_subtitles改时间精度只转caption.global_s，漏audio.global_speech_s，Fraction不可JSON序列化",
+    "corrections": ["自带真实样本句界SRT/ASS与映射导出脚本", "内部Fraction与机器JSON时间类型分开", "完整payload预序列化", "不以同Session自行改码后成片覆盖非零退出事件"],
+    "authorship": "原创独立Python脚本，来源于真实合同和错误证据，无第三方代码复用",
+    "cloud_validation": "pending_new_session"
+  },
+  "runtime_validation": "v009_6s_final_produced_after_self_repair_not_single_run_pass_v010_pending"
+}

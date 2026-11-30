@@ -1,0 +1,96 @@
+{
+  "checked_on": "2026-11-21",
+  "method": "Source reading of fixed HEAD; no upstream runtime tests",
+  "repositories": [
+    {
+      "repository": "FireRedTeam/FireRed-OpenStoryline",
+      "commit": "c9e945215586f45c12a61c1951ee9a8e9c43a027",
+      "url": "https://github.com/FireRedTeam/FireRed-OpenStoryline"
+    },
+    {
+      "repository": "LudwigKienle/ai-video-production-editor",
+      "commit": "ecef50e164fb0c9b58f73babe01ea3a5dacbde02",
+      "url": "https://github.com/LudwigKienle/ai-video-production-editor"
+    },
+    {
+      "repository": "ThinkFlowLab/OpenDirector",
+      "commit": "bf47361486398905bec3f0cb019bd2ba7555b340",
+      "url": "https://github.com/ThinkFlowLab/OpenDirector"
+    },
+    {
+      "repository": "Vincentwei1021/video-shotcraft",
+      "commit": "075b548c2405a07b77129eb448b0b504fc60dea3",
+      "url": "https://github.com/Vincentwei1021/video-shotcraft"
+    },
+    {
+      "repository": "Zulko/moviepy",
+      "commit": "211e4b15f6ce4f34a6a9efbfff40590e43a68f77",
+      "url": "https://github.com/Zulko/moviepy"
+    },
+    {
+      "repository": "adityapratap0077-cloud/ai-video-studio",
+      "commit": "75325616aa7a17251c76a33b20dae49c327bee37",
+      "url": "https://github.com/adityapratap0077-cloud/ai-video-studio"
+    },
+    {
+      "repository": "ahujasid/blender-mcp",
+      "commit": "a5a8acf2c6ae44a73670e0caf34663f16456d645",
+      "url": "https://github.com/ahujasid/blender-mcp"
+    },
+    {
+      "repository": "alibaba/lumenx",
+      "commit": "f2a02e23171447c939e7d8e1386b24d17049bbf1",
+      "url": "https://github.com/alibaba/lumenx"
+    },
+    {
+      "repository": "aroga2/toon-studio",
+      "commit": "38734fa8fdbc05fae343654a275639957ac83923",
+      "url": "https://github.com/aroga2/toon-studio"
+    },
+    {
+      "repository": "charliewwdev/OpenMontage",
+      "commit": "481aeca47491b095274bb93ad96b9e82d1b8a19e",
+      "url": "https://github.com/charliewwdev/OpenMontage"
+    },
+    {
+      "repository": "heygen-com/hyperframes",
+      "commit": "2f23fbd3649c4adc5e29fb82c0ceadfd0b3587f0",
+      "url": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "repository": "nodetool-ai/nodetool",
+      "commit": "48b371b8695052506ec25f0e7102cb5ba19d979e",
+      "url": "https://github.com/nodetool-ai/nodetool"
+    },
+    {
+      "repository": "openfilm/openfilm",
+      "commit": "a1b8d751f8979f0175902ddf113e5e14c5ea71c8",
+      "url": "https://github.com/openfilm/openfilm"
+    },
+    {
+      "repository": "remotion-dev/skills",
+      "commit": "6f55706d1069e512430582ad86e4e57dc07afe1b",
+      "url": "https://github.com/remotion-dev/skills"
+    },
+    {
+      "repository": "sb-dev/video-production-skills",
+      "commit": "5e82bb9a188d3cfc83cae0979cc39737011411b9",
+      "url": "https://github.com/sb-dev/video-production-skills"
+    },
+    {
+      "repository": "scenario-labs/skills",
+      "commit": "76cbc0b314b8baeea180bb2193f6ee44a415b49b",
+      "url": "https://github.com/scenario-labs/skills"
+    },
+    {
+      "repository": "seme-org/open-director",
+      "commit": "16922ab34c905b6c2983fbb844fc62c9cc3ed2c9",
+      "url": "https://github.com/seme-org/open-director"
+    },
+    {
+      "repository": "shuffleo/production-crew",
+      "commit": "4660d354082c69a6c88aad96d1b8e5a8bfc565d3",
+      "url": "https://github.com/shuffleo/production-crew"
+    }
+  ]
+}

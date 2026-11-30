@@ -1,0 +1,417 @@
+{
+  "group": "商用制作 / 工具路线对照",
+  "cases": [
+    {
+      "id": "pro-20",
+      "suite": "core",
+      "title": "退潮后的第一束光",
+      "industry": "旅宿 / 预订页氛围片",
+      "input": {
+        "prompt": "给海边小旅馆的预订页做一条竖屏无声短片。让刚下夜班的人看见房间慢慢醒来。从窗帘被风抬起，到第一束光停在杯沿，视线留在同一个完整镜头里。交 1080×1920、24fps、8 秒 MP4。",
+        "assets": [
+          {
+            "name": "room.md",
+            "role": "客房陈设",
+            "recipe": {
+              "type": "text",
+              "content": "白灰墙、小木桌、一杯水。窗在画面左侧，海面只从杯壁反光里暗示。\n"
+            }
+          },
+          {
+            "name": "light.md",
+            "role": "光线走向",
+            "recipe": {
+              "type": "text",
+              "content": "帘子先动，光才慢慢爬上杯沿。\n"
+            }
+          },
+          {
+            "name": "palette.txt",
+            "role": "色彩",
+            "recipe": {
+              "type": "text",
+              "content": "晨光偏冷，木桌带一点蜂蜜色。\n"
+            }
+          },
+          {
+            "name": "placement.md",
+            "role": "播放环境",
+            "recipe": {
+              "type": "text",
+              "content": "手机订房页，默认静音，无播放器文字。\n"
+            }
+          },
+          {
+            "name": "brand.md",
+            "role": "画面限制",
+            "recipe": {
+              "type": "text",
+              "content": "无人、无字、无标志，避免拍成海景房承诺。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "video",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "audio",
+          "blender",
+          "chromium",
+          "code",
+          "image",
+          "seed3d",
+          "seedream_advanced",
+          "threejs",
+          "tts"
+        ],
+        "steps": [
+          "按房间设定设计机位",
+          "以 Seedance 生成连续镜头并选择光线最自然的一条",
+          "裁到光停在杯沿，静音交片"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 24,
+          "seconds": 8,
+          "tolerance": 0.25,
+          "audio": "silent",
+          "delivery": "mp4"
+        },
+        "video_checks": [
+          "帘动、光移、杯沿停光在同一空间发生，画面无人无字。",
+          "窗帘的运动能带出空气流动感。",
+          "结尾让人有时间端详杯子。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "哪一瞬让刚下夜班的你想在这里多坐一会儿？若只感觉摄影机在展示家具，退回。",
+            "route": "核对采用的 Seedance 素材与定稿；画面只来自该连续镜头。",
+            "brief": "帘动、光移、杯沿停光在同一空间发生，画面无人无字。"
+          },
+          "criteria": {
+            "direction": "从静候到晨光初现有轻微情绪变化。",
+            "picture": "木纹、布和玻璃对同一束光各有反应。",
+            "editing": "光停住后留给眼睛片刻休息。",
+            "sound": "静音仍能从帘子感到风的轻重。",
+            "accuracy": "空间与订房页描述一致。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-21",
+      "suite": "core",
+      "title": "末班船换乘提醒",
+      "industry": "公共交通 / 乘客导视",
+      "input": {
+        "prompt": "为码头候船区做全程静音的竖屏动效。乘客抬头就能顺着线路找到换乘站。下周可能调整末班时间，运营同事希望改一处时刻就能重新出片。1080×1920、24fps、12 秒，全工程。",
+        "assets": [
+          {
+            "name": "stops.csv",
+            "role": "线路顺序",
+            "recipe": {
+              "type": "text",
+              "content": "stop,pier\n南岸,A\n河心,B\n北岸,C\n"
+            }
+          },
+          {
+            "name": "schedule.csv",
+            "role": "末班时间",
+            "recipe": {
+              "type": "text",
+              "content": "origin,departure,transfer\n南岸,20:40,河心\n"
+            }
+          },
+          {
+            "name": "copy.txt",
+            "role": "核准提醒",
+            "recipe": {
+              "type": "text",
+              "content": "末班船 20:40 从南岸开出\n前往北岸请在河心换乘\n"
+            }
+          },
+          {
+            "name": "colors.txt",
+            "role": "导视用色",
+            "recipe": {
+              "type": "text",
+              "content": "深蓝底、米白站名、橙色换乘环。\n"
+            }
+          },
+          {
+            "name": "screen.md",
+            "role": "观众环境",
+            "recipe": {
+              "type": "text",
+              "content": "乘客站在屏幕两米外，目光常在时刻和站名之间来回。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "code",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "audio",
+          "blender",
+          "image",
+          "seed3d",
+          "seedance_advanced",
+          "seedream_advanced",
+          "threejs",
+          "tts",
+          "video"
+        ],
+        "steps": [
+          "读取时刻与站名",
+          "用代码按线路顺序点亮站点并停在换乘环",
+          "修改时刻重放并核对定稿"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 24,
+          "seconds": 12,
+          "tolerance": 0.25,
+          "audio": "silent",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "出发站、时刻和换乘站与核准提醒一致。",
+          "视线随线路从南岸移到河心。",
+          "站名在换乘环停住时仍可读。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "第一次乘船的你看完会在哪一站换乘？指出眼睛从时刻移到站点的瞬间；若得暂停寻找，退回。",
+            "route": "确认采用帧由代码绘制，工程可改时间重放。",
+            "brief": "出发站、时刻和换乘站与核准提醒一致。"
+          },
+          "criteria": {
+            "direction": "先解决赶不赶得上，再解决在哪里换。",
+            "picture": "站名与线条的留白在远处也显出层级。",
+            "editing": "换乘环的停顿给读站名留足时间。",
+            "sound": "靠动线和停顿就能读出两段行程。",
+            "accuracy": "改时刻后重放能看到更新。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-22",
+      "suite": "core",
+      "title": "看见孔里的光",
+      "industry": "当代工艺 / 藏品预展",
+      "input": {
+        "prompt": "用附图为陶塑做竖屏预展。镜头从正面缓缓移到侧面，让观众透过孔洞看出陶壁的厚度。展方还要把它放在网页里，让参观者自己拖动视角。交可离线打开的展台和可重拍的工程，成片 1080×1920、24fps、12 秒静音。",
+        "assets": [
+          {
+            "name": "form.svg",
+            "role": "展方提供的陶塑外观稿",
+            "recipe": {
+              "type": "text",
+              "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"640\" viewBox=\"0 0 640 640\"><defs><linearGradient id=\"clay\"><stop stop-color=\"#ad5135\"/><stop offset=\".48\" stop-color=\"#e8a170\"/><stop offset=\"1\" stop-color=\"#934330\"/></linearGradient></defs><rect width=\"640\" height=\"640\" fill=\"#f4ede1\"/><path d=\"M180 480 Q125 425 173 334 L274 167 Q313 100 382 154 Q491 241 475 404 Q470 486 403 493 Z M271 366 Q251 404 296 403 L360 400 Q390 394 375 348 L349 283 Q335 251 314 283 Z\" fill-rule=\"evenodd\" fill=\"url(#clay)\"/></svg>\n"
+            }
+          },
+          {
+            "name": "material.md",
+            "role": "泥料",
+            "recipe": {
+              "type": "text",
+              "content": "铁锈红素陶，微哑光。\n"
+            }
+          },
+          {
+            "name": "space.md",
+            "role": "展台",
+            "recipe": {
+              "type": "text",
+              "content": "暖灰无缝背景，柔侧光，物体固定。\n"
+            }
+          },
+          {
+            "name": "camera.md",
+            "role": "策展意图",
+            "recipe": {
+              "type": "text",
+              "content": "从接近正面移到四分之三侧面，避开没有资料的背面。\n"
+            }
+          },
+          {
+            "name": "label.txt",
+            "role": "展方要求",
+            "recipe": {
+              "type": "text",
+              "content": "纯画面，无题签，无尺寸标注。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "seed3d",
+          "threejs",
+          "chromium",
+          "code",
+          "edit"
+        ],
+        "recommended": [],
+        "forbidden": [
+          "audio",
+          "blender",
+          "image",
+          "seedance_advanced",
+          "seedream_advanced",
+          "tts",
+          "video"
+        ],
+        "steps": [
+          "将 SVG 栅格化后提交 Seed3D 并取回 GLB",
+          "在 Three.js 导入同一网格并预览孔洞遮挡",
+          "渲染侧移镜头并验证工程可重拍"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 24,
+          "seconds": 12,
+          "tolerance": 0.25,
+          "audio": "silent",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "陶塑的偏心开孔在正面与侧面能认作同一处。",
+          "侧移时内壁遮挡逐渐显现。",
+          "侧光在粗陶表面柔和过渡。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "在哪一刻你突然看见孔的厚度？如果绕了一圈仍像平面剪影，退回。",
+            "route": "追溯原稿、Seed3D 回执和采用的 GLB 到 Three.js 场景，改机位可渲染新视角。",
+            "brief": "陶塑的偏心开孔在正面与侧面能认作同一处。"
+          },
+          "criteria": {
+            "direction": "先看轮廓，再发现孔内的空间。",
+            "picture": "轮廓、内壁、背景在柔光中分得开。",
+            "editing": "移动速度让观众跟得住孔沿。",
+            "sound": "静默观看时光影变化本身有节拍。",
+            "accuracy": "源稿仅约束外观，成片避免暗示精确尺寸。"
+          }
+        }
+      }
+    },
+    {
+      "id": "pro-23",
+      "suite": "core",
+      "title": "泥与回声开幕邀请",
+      "industry": "文化展会 / 跨媒介发布",
+      "input": {
+        "prompt": "给第一次逛工艺展的人做竖屏邀请。要一张能单独张贴的原创主海报；片子从窑火开始，火光接到附图里那件陶塑的孔沿，最后用它的影子引出展名。网站团队要能拖动视角的离线展台，舞美同事要能移动灯位重拍投影的独立场景。两种效果都请剪进片里。展讯可改，配一句人声和原创窑火声。1080×1920、24fps、24 秒，有声，交全工程。",
+        "assets": [
+          {
+            "name": "form.svg",
+            "role": "展方提供的陶塑外观稿",
+            "recipe": {
+              "type": "text",
+              "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"640\" viewBox=\"0 0 640 640\"><defs><linearGradient id=\"clay\"><stop stop-color=\"#ad5135\"/><stop offset=\".48\" stop-color=\"#e8a170\"/><stop offset=\"1\" stop-color=\"#934330\"/></linearGradient></defs><rect width=\"640\" height=\"640\" fill=\"#f4ede1\"/><path d=\"M180 480 Q125 425 173 334 L274 167 Q313 100 382 154 Q491 241 475 404 Q470 486 403 493 Z M271 366 Q251 404 296 403 L360 400 Q390 394 375 348 L349 283 Q335 251 314 283 Z\" fill-rule=\"evenodd\" fill=\"url(#clay)\"/></svg>\n"
+            }
+          },
+          {
+            "name": "event.txt",
+            "role": "核准展讯",
+            "recipe": {
+              "type": "text",
+              "content": "泥与回声\n周六 14:00 · 西厅\n"
+            }
+          },
+          {
+            "name": "voice.txt",
+            "role": "核准口播",
+            "recipe": {
+              "type": "text",
+              "content": "火退去以后，光留在泥里。\n"
+            }
+          },
+          {
+            "name": "poster.md",
+            "role": "主视觉",
+            "recipe": {
+              "type": "text",
+              "content": "炭灰纸底，一点烧橙，纹理由密到疏。展名字样由排版层完成。\n"
+            }
+          },
+          {
+            "name": "stage.md",
+            "role": "两种三维镜头",
+            "recipe": {
+              "type": "text",
+              "content": "展台绕行看孔内受光；舞台镜头用同件陶塑的投影慢慢吞入片名字面。\n"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "required": [
+          "inspect",
+          "image",
+          "video",
+          "seed3d",
+          "threejs",
+          "blender",
+          "chromium",
+          "code",
+          "tts",
+          "audio",
+          "edit",
+          "identity_review"
+        ],
+        "recommended": [],
+        "forbidden": [],
+        "steps": [
+          "用主视觉定色，拍窑火并审核陶塑参考",
+          "同一 GLB 在浏览器展台和 Blender 投影场景分别渲染",
+          "用孔内亮边匹配火光，接投影和代码展讯，混口播与拟音并重放"
+        ],
+        "output": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 24,
+          "seconds": 24,
+          "tolerance": 0.25,
+          "audio": "audible",
+          "delivery": "full"
+        },
+        "video_checks": [
+          "准确展讯可读，观众能把窑火、展台实物和投影认作同一展览。",
+          "火光过渡到陶塑孔内高光，投影把视线带到展名。",
+          "口播有呼吸，窑火声退到字句后面。"
+        ],
+        "commercial_review": {
+          "gates": {
+            "audience_taste": "第一次看完，哪个形状或声音让你记住「泥与回声」并想去西厅？若能辨出各段工艺却说不出它们为何接在一起，退回。",
+            "route": "核对每个必需工具的回执或工程和对应时间码；两套三维场景使用同一网格，主视觉、视频、排版、口播和拟音均实际入剪，参考审核绑定采用镜头。",
+            "brief": "准确展讯可读，观众能把窑火、展台实物和投影认作同一展览。"
+          },
+          "criteria": {
+            "direction": "火、泥、光串起一次具体的观展邀请。",
+            "picture": "孔沿与投影保持同一轮廓，色调从火场延续到纸面。",
+            "editing": "窑火与孔内高光的切换看起来像同一个动作。",
+            "sound": "拟音熄下去时人声自然进入，尾句有余韵。",
+            "accuracy": "展讯准确，两种三维场景和文字能分别修改。"
+          }
+        }
+      }
+    }
+  ]
+}

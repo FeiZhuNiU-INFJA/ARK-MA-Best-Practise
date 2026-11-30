@@ -1,0 +1,51 @@
+{
+  "name": "anything2video-studio-general-8x-20261121",
+  "description": "General film sandbox for native generation, deterministic media composition and verification.",
+  "config": {
+    "type": "cloud",
+    "template_id": "base",
+    "spec": "8x",
+    "tos": {
+      "bucket": "agent-fileservice",
+      "prefix": "anything2video-studio/"
+    },
+    "networking": {
+      "type": "unrestricted"
+    },
+    "packages": {
+      "apt": [
+        "blender",
+        "python3-numpy",
+        "ffmpeg",
+        "fonts-noto-cjk",
+        "fonts-dejavu-core",
+        "nodejs",
+        "npm",
+        "libatk1.0-0",
+        "libatk-bridge2.0-0",
+        "libxcomposite1",
+        "libxdamage1",
+        "libatspi2.0-0"
+      ],
+      "pip": [
+        "Pillow",
+        "numpy",
+        "opencv-python-headless",
+        "playwright==1.61.0"
+      ]
+    },
+    "setup_script": "mkdir -p \"$A2V_OUTPUT_DIR\" \"$A2V_WORK_DIR\" \"$PLAYWRIGHT_BROWSERS_PATH\"\npython3 -m playwright install chromium",
+    "env": {
+      "A2V_OUTPUT_DIR": "/mnt/session/outputs",
+      "A2V_WORK_DIR": "/workspace/anything2video-studio",
+      "A2V_UPLOAD_DIR": "/mnt/session/uploads",
+      "A2V_IMAGE_MODEL": "doubao-seedream-5-5-261028",
+      "A2V_VIDEO_MODEL": "doubao-seedance-2-5-260628",
+      "OMP_NUM_THREADS": "16",
+      "PLAYWRIGHT_BROWSERS_PATH": "/workspace/anything2video-studio/.browser-cache"
+    }
+  },
+  "metadata": {
+    "project": "anything2video-studio"
+  }
+}

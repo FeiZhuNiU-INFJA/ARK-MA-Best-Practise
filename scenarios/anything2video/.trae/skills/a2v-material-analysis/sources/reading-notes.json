@@ -1,0 +1,48 @@
+{
+  "purpose": "素材分析旧版与实际Git源码的逐份研读记录",
+  "authorship": "原创中文方法与合同，不绑定来源包的CLI，不复制未验证脚本",
+  "old_sources": [
+    ".trae/skills/a2v-material-analysis/SKILL.md及两份references、三个examples",
+    "skills-new旧checkpoint及evidence.md"
+  ],
+  "git_sources": [
+    {
+      "url": "https://github.com/kajisho5/media-analysis-skill",
+      "commit": "a11b408f9a9232aa891fe3cd3095955c2c2af2b8",
+      "files": [
+        {"path":"SKILL.md","sha256":"ac983ee5fab0ff37f9eea0ebef3e86fe1b1a5bedb8d11e2f0141ef7b14299389"},
+        {"path":"docs/observation.md","sha256":"44f4223c0c880e3b731f6a9a97de2ae693a7bb513954e7cf593f28a1f0d39d63"},
+        {"path":"src/media_analysis/timebase.py","sha256":"eeda2340555094a4831a60d3cca18364ce69d915c9351ff194e35ad5dcee9e84"},
+        {"path":"src/media_analysis/analyzers/timing.py","sha256":"46dde97f2ec9d2342fc514b2e9717f5407871c33b8bc879d0782c2bd287f6b7f"},
+        {"path":"src/media_analysis/analyzers/scenes.py","sha256":"d24e7ca03eeb21563cd118f242b65c1836f1b1bc8caf0affda235a1b56f940f4"},
+        {"path":"src/media_analysis/probe.py","sha256":"117e0dbf95ab1f68f080cb6e36b44d2dc1e528a1e8f3c7bd77ea532b7ffb41b1"}
+      ],
+      "adopted": ["元数据与观察分开", "文件存在与解码成功分开", "切点候选不等于语义镜头", "真实PTS与AV偏移", "测量参数随结果保存"],
+      "rejected": ["来源CLI与全量doctor框架", "固定阈值", "全部模型依赖和conformance测试", "把来源能力当本项目已安装能力"]
+    },
+    {
+      "url": "https://github.com/khou/watch-video",
+      "commit": "ff5938aef1c235b45f9b867ab79ddcc996446622",
+      "files": [
+        {"path":"SKILL.md","sha256":"b2fd06ad43c3e7268da9e1dc33128db6da8d13037ce66771f7331c6690ed6bc7"},
+        {"path":"scripts/frames.py","sha256":"ca53ed103c6a55b2054c350a8b83c1ad37fdc028382a11856fe6015d9ad60620"}
+      ],
+      "additional_read": ["scripts/watch.py", "scripts/transcribe.py", "scripts/captions.py"],
+      "adopted": ["按问题选视觉与声音证据", "先概览再定点", "小字使用原始清晰裁切", "字幕与声音证据来源明确"],
+      "rejected": ["固定截图数量", "少量帧代表完整无遗漏", "字幕代替核听", "本机自动装环境", "删除中间证据"],
+      "observed_source_issue": "_hms截整数秒及start_s+i/fps推算采样时码不能作为精确源PTS；本技能明确保存实际抽中源定位"
+    }
+  ],
+  "standalone_review": {
+    "method": "model_read",
+    "references": ["references/deep-observation.md"],
+    "scope": "全文、单图与两镜教材、Git观察方法、整片/节奏/状态/声音证据",
+    "corrections": ["纯文字可用text与空input_paths独立分析", "媒体缺失与纯文字范围分开"],
+    "runtime_validation": "not_run"
+  },
+  "local_readback": {
+    "scope": "五种问题路径、覆盖、CFR/VFR、硬切、动作反馈、音轨、OCR和完整示例",
+    "corrections": ["补纯文本保存字段", "补SAR/DAR与显示转换", "补无语义音轨记录和range形状", "教材明确example_only，无虚假解码、哈希或工具证据"],
+    "runtime_tests": "未运行，按用户要求本地全套确认后再MA测试"
+  }
+}

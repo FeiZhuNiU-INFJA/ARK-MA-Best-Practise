@@ -1,6 +1,6 @@
 ---
 name: volc-docs-sync
-description: 同步火山方舟（Volcengine Ark）文档中心的一段连续页面为单个 Markdown 合集文件。通过文档中心 getDocDetail 接口抓取每页自带的「复制 Markdown」原文，做链接归一化并用 Prettier 统一格式，幂等生成/更新合集。当用户要求更新 common/docs/火山方舟_ManagedAgents_docs.md，或按 DocumentID 区间从 docs.volcengine.com 抓取拼接文档合集时使用。
+description: 同步火山方舟（Volcengine Ark）文档中心的一段连续页面为单个 Markdown 合集文件。通过文档中心 getDocDetail 接口抓取每页自带的「复制 Markdown」原文，做链接归一化并用 Prettier 统一格式，幂等生成/更新合集。当用户要求更新 common/docs/MA/火山方舟_ManagedAgents_docs.md，或按 DocumentID 区间从 docs.volcengine.com 抓取拼接文档合集时使用。
 ---
 
 # volc-docs-sync：火山方舟文档合集同步
@@ -8,12 +8,12 @@ description: 同步火山方舟（Volcengine Ark）文档中心的一段连续�
 把火山方舟文档中心（`docs.volcengine.com/docs/{library}/{doc_id}`）一段
 **连续 DocumentID 区间**的页面，抓取拼接成一个 Markdown 合集文件。
 
-本仓库默认目标：`common/docs/火山方舟_ManagedAgents_docs.md`
+本仓库默认目标：`common/docs/MA/火山方舟_ManagedAgents_docs.md`
 （Managed Agents 文档，DocumentID `2553713..2553731`，共 19 页）。
 
 ## 何时使用
 
-- 用户说「更新 `common/docs/火山方舟_ManagedAgents_docs.md`」/「同步方舟 MA 文档」。
+- 用户说「更新 `common/docs/MA/火山方舟_ManagedAgents_docs.md`」/「同步方舟 MA 文档」。
 - 用户给出 `docs.volcengine.com/.../{start}..{end}` 形式的区间，要求抓取拼接。
 - 需要按 DocumentID 区间从火山方舟文档中心导出「复制 Markdown」原文合集。
 
@@ -44,7 +44,7 @@ description: 同步火山方舟（Volcengine Ark）文档中心的一段连续�
 ## 用法
 
 ```bash
-# 默认：更新本仓库的方舟 MA 合集（2553713..2553731 -> common/docs/火山方舟_ManagedAgents_docs.md）
+# 默认：更新本仓库的方舟 MA 合集（2553713..2553731 -> common/docs/MA/火山方舟_ManagedAgents_docs.md）
 python3 common/skills/volc-docs-sync/update_docs.py
 
 # 只抓取并打印诊断（每页标题 / MDContent 长度 / 最近更新时间），不写文件
@@ -53,14 +53,14 @@ python3 common/skills/volc-docs-sync/update_docs.py --dry-run
 # 自定义区间与输出路径（复用到其它文档合集）
 python3 common/skills/volc-docs-sync/update_docs.py \
     --start 2553713 --end 2553731 \
-    --out common/docs/火山方舟_ManagedAgents_docs.md
+    --out common/docs/MA/火山方舟_ManagedAgents_docs.md
 
 # 跳过 Prettier（环境无 npx 时；输出为拼接原文，可能有格式抖动）
 python3 common/skills/volc-docs-sync/update_docs.py --no-format
 ```
 
 参数：`--start/--end`（闭区间 DocumentID）、`--out`（输出路径，默认基于脚本位置
-自适配到 `common/docs/`）、`--no-format`、`--dry-run`、`--sleep`（请求间隔秒）、
+自适配到 `common/docs/MA/`）、`--no-format`、`--dry-run`、`--sleep`（请求间隔秒）、
 `--probe-radius`（边界探测半径，默认 5；0 跳过）。
 
 ## DocumentID 边界与自适应
@@ -85,17 +85,17 @@ python3 common/skills/volc-docs-sync/update_docs.py --no-format
 
 ```bash
 # 结构完整性：以下三项都应为区间页数（默认 19）
-grep -cE '<a id="doc-[0-9]+"></a>' common/docs/火山方舟_ManagedAgents_docs.md
-grep -cE '^\- \[.*\]\(#doc-[0-9]+\)'  common/docs/火山方舟_ManagedAgents_docs.md
-grep -c   '来源：\[https'             common/docs/火山方舟_ManagedAgents_docs.md
+grep -cE '<a id="doc-[0-9]+"></a>' common/docs/MA/火山方舟_ManagedAgents_docs.md
+grep -cE '^\- \[.*\]\(#doc-[0-9]+\)'  common/docs/MA/火山方舟_ManagedAgents_docs.md
+grep -c   '来源：\[https'             common/docs/MA/火山方舟_ManagedAgents_docs.md
 # 正文不应残留 docs.volcengine.com/docs（应为 0）
-grep '来源：' -v common/docs/火山方舟_ManagedAgents_docs.md | grep -c 'docs.volcengine.com/docs'
+grep '来源：' -v common/docs/MA/火山方舟_ManagedAgents_docs.md | grep -c 'docs.volcengine.com/docs'
 ```
 
 ## 下游联动检查
 
-更新 `common/docs/火山方舟_ManagedAgents_docs.md` 之后，**必须同步评估**是否需要
-更新 `common/docs/managed-agents-architecture-atlas.html`（基于合集提炼的架构图/能力
+更新 `common/docs/MA/火山方舟_ManagedAgents_docs.md` 之后，**必须同步评估**是否需要
+更新 `common/docs/MA/managed-agents-architecture-atlas.html`（基于合集提炼的架构图/能力
 清单，与 Markdown 合集同源）。脚本运行结束会打印一条提示作为兜底提醒。
 
 联动触发条件（任一满足即需人工审阅 atlas 是否过期）：
@@ -111,6 +111,6 @@ grep '来源：' -v common/docs/火山方舟_ManagedAgents_docs.md | grep -c 'do
 
 ```bash
 # atlas 文件最后修改时间
-stat -f '%Sm' common/docs/managed-agents-architecture-atlas.html
+stat -f '%Sm' common/docs/MA/managed-agents-architecture-atlas.html
 # 对比脚本输出里每页的 updated 时间，判断是否有页面比 atlas 新
 ```

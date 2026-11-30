@@ -1,0 +1,11 @@
+{
+  "revision": "scene-adapted-transitions-20261125",
+  "repository": "gl-transitions/gl-transitions",
+  "commit": "a450cb351445cf293ec0cc21f46607a15c8ca6bb",
+  "read_full": ["transitions/BloomDissolve.glsl", "transitions/BokehDissolve.glsl"],
+  "license": "两个文件头部为MIT；仓库总体NOASSERTION，未直接复制正文",
+  "implementation": "独立原生WebGL，固定空间噪声短刷揭、亮部加权圆盘散焦、受控亮部扩散；sRGB转线性混合再显示；准确双源端点",
+  "not_adopted": ["强闪白遮住内容", "额外运行框架/安装", "他人样片效果证明本次改善"],
+  "formal_capture": "当前任务width/height/fps/count与完整真实双方帧；不继承教学规格",
+  "runtime_evidence": "pending_MA"
+}

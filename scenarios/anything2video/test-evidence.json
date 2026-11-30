@@ -1,0 +1,250 @@
+{
+  "checked_at": "2026-11-19",
+  "scope": "Model authentication and MA tool loop; not a new complete video production test",
+  "sessions": [
+    {
+      "session_id": "sesn-20261119142648-efnm7j4ahw",
+      "status": "idle",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "provider": "openrouter",
+        "reasoning_effort": "high",
+        "base_url": "https://www.tokenlinks.ai/v1/responses",
+        "protocol": "openai_responses"
+      },
+      "events": [
+        {
+          "id": "sevt-20261119142729-nfhj625298",
+          "type": "session.status_idle",
+          "stop_reason": {
+            "type": "end_turn"
+          },
+          "processed_at": "2026-11-19T22:27:29.390994212+08:00",
+          "created_at": "2026-11-19T14:27:29.481Z"
+        },
+        {
+          "id": "sevt-20261119142727-u7m51n1n92",
+          "type": "agent.message",
+          "content": [
+            {
+              "type": "text",
+              "text": "TOKENLINKS_STUDIO_OK"
+            }
+          ],
+          "processed_at": "2026-11-19T22:27:29.372302342+08:00",
+          "session_thread_id": "sthr-20261119142648-efnm7j4ahw",
+          "created_at": "2026-11-19T14:27:29.379Z"
+        },
+        {
+          "id": "sevt-20261119142724-pulyl8apuo",
+          "type": "agent.tool_result",
+          "tool_use_id": "call_d215b817dcc3478dbd58d0d199c9eb7f",
+          "processed_at": "2026-11-19T22:27:24.303375786+08:00",
+          "content": [
+            {
+              "type": "text",
+              "text": "exit_code: 0\n--- stdout ---\nTOKENLINKS_STUDIO_OK\n--- stderr ---\n"
+            }
+          ],
+          "is_error": false,
+          "session_thread_id": "sthr-20261119142648-efnm7j4ahw",
+          "created_at": "2026-11-19T14:27:24.31Z"
+        },
+        {
+          "id": "call_d215b817dcc3478dbd58d0d199c9eb7f",
+          "type": "agent.tool_use",
+          "name": "Bash",
+          "processed_at": "2026-11-19T22:26:52.500531676+08:00",
+          "evaluated_permission": "allow",
+          "session_thread_id": "sthr-20261119142648-efnm7j4ahw",
+          "created_at": "2026-11-19T14:26:52.507Z",
+          "input": {
+            "command": "printf TOKENLINKS_STUDIO_OK",
+            "description": "Print the exact connection verification token"
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "sesn-20261119114100-ffanpgcqx6",
+      "status": "idle",
+      "model": {
+        "id": "gpt-6.2-sol",
+        "provider": "openrouter",
+        "reasoning_effort": "high",
+        "base_url": "https://www.tokenlinks.ai/v1/responses",
+        "protocol": "openai_responses"
+      },
+      "events": [
+        {
+          "id": "sevt-20261119142600-bxhsb4auoi",
+          "type": "session.status_idle",
+          "stop_reason": {
+            "type": "end_turn"
+          },
+          "processed_at": "2026-11-19T22:26:00.610976228+08:00",
+          "created_at": "2026-11-19T14:26:00.636Z"
+        },
+        {
+          "id": "sevt-20261119142558-71na1rzhpz",
+          "type": "agent.message",
+          "content": [
+            {
+              "type": "text",
+              "text": "SANDBOX_OPENROUTER_HTTP 200"
+            }
+          ],
+          "processed_at": "2026-11-19T22:26:00.589084872+08:00",
+          "session_thread_id": "sthr-20261119114100-ffanpgcqx6",
+          "created_at": "2026-11-19T14:26:00.596Z"
+        },
+        {
+          "id": "sevt-20261119142553-9tfyy1wg2n",
+          "type": "agent.tool_result",
+          "tool_use_id": "call_74d3e77076e24dc59b264b115f83acc7",
+          "processed_at": "2026-11-19T22:25:53.864120399+08:00",
+          "content": [
+            {
+              "type": "text",
+              "text": "exit_code: 0\n--- stdout ---\nSANDBOX_OPENROUTER_HTTP 200\n\n--- stderr ---\n"
+            }
+          ],
+          "is_error": false,
+          "session_thread_id": "sthr-20261119114100-ffanpgcqx6",
+          "created_at": "2026-11-19T14:25:53.871Z"
+        },
+        {
+          "id": "call_74d3e77076e24dc59b264b115f83acc7",
+          "type": "agent.tool_use",
+          "name": "Bash",
+          "processed_at": "2026-11-19T22:25:05.181054227+08:00",
+          "evaluated_permission": "allow",
+          "session_thread_id": "sthr-20261119114100-ffanpgcqx6",
+          "created_at": "2026-11-19T14:25:05.189Z",
+          "input": {
+            "command": "python3 -c 'import urllib.request; r=urllib.request.urlopen(\"https://openrouter.ai/api/v1/models\",timeout=15); print(\"SANDBOX_OPENROUTER_HTTP\",r.status)'",
+            "description": "Check the OpenRouter endpoint HTTP status"
+          }
+        },
+        {
+          "id": "sevt-20261119142502-eopu8erh5p",
+          "type": "agent.message",
+          "content": [
+            {
+              "type": "text",
+              "text": "I’ll run the OpenRouter connection check and report its output."
+            }
+          ],
+          "processed_at": "2026-11-19T22:25:05.180803023+08:00",
+          "session_thread_id": "sthr-20261119114100-ffanpgcqx6",
+          "created_at": "2026-11-19T14:25:05.188Z"
+        },
+        {
+          "id": "sevt-20261119114105-hwaldh1wck",
+          "type": "session.status_idle",
+          "stop_reason": {
+            "type": "retries_exhausted"
+          },
+          "processed_at": "2026-11-19T19:41:05.985814391+08:00",
+          "created_at": "2026-11-19T11:41:05.991Z"
+        },
+        {
+          "id": "sevt-20261119114105-hwaldh1wci",
+          "type": "session.error",
+          "error": {
+            "type": "model_request_failed_error",
+            "message": "{\"error\":{\"message\":\"预扣费额度失败, 用户剩余额度: ＄0.197372, 需要预扣费额度: ＄0.208288 (request id: 202611191141059470506523a8cafe0vmDZSftD)\",\"type\":\"omnigate_error\",\"param\":\"\",\"code\":\"insufficient_user_quota\"}}",
+            "retry_status": {
+              "type": "exhausted"
+            },
+            "code": "model_request_failed_error"
+          },
+          "processed_at": "2026-11-19T19:41:05.983140807+08:00",
+          "created_at": "2026-11-19T11:41:05.99Z"
+        }
+      ]
+    },
+    {
+      "session_id": "sesn-20261119110630-j58edbkz1q",
+      "status": "idle",
+      "model": {
+        "id": "openai/gpt-6.2-sol",
+        "provider": "openrouter",
+        "reasoning_effort": "high",
+        "base_url": "https://openrouter.ai/api/v1/responses",
+        "protocol": "openai_responses"
+      },
+      "events": [
+        {
+          "id": "sevt-20261119142437-2uqmjdm4fq",
+          "type": "session.status_idle",
+          "stop_reason": {
+            "type": "retries_exhausted"
+          },
+          "processed_at": "2026-11-19T22:24:37.100239454+08:00",
+          "created_at": "2026-11-19T14:24:37.21Z"
+        },
+        {
+          "id": "sevt-20261119142437-2uqmjdm4fm",
+          "type": "session.error",
+          "error": {
+            "type": "model_request_failed_error",
+            "message": "Model request failed due to a provider issue.",
+            "retry_status": {
+              "type": "exhausted"
+            },
+            "code": "model_request_failed_error"
+          },
+          "processed_at": "2026-11-19T22:24:37.094700796+08:00",
+          "created_at": "2026-11-19T14:24:37.102Z"
+        },
+        {
+          "id": "sevt-20261119111755-0e3ovyscpm",
+          "type": "session.status_idle",
+          "stop_reason": {
+            "type": "retries_exhausted"
+          },
+          "processed_at": "2026-11-19T19:17:55.190605665+08:00",
+          "created_at": "2026-11-19T11:17:55.195Z"
+        },
+        {
+          "id": "sevt-20261119111755-0e3ovyscpi",
+          "type": "session.error",
+          "error": {
+            "type": "model_request_failed_error",
+            "message": "Model request failed due to a provider issue.",
+            "retry_status": {
+              "type": "exhausted"
+            },
+            "code": "model_request_failed_error"
+          },
+          "processed_at": "2026-11-19T19:17:55.187371698+08:00",
+          "created_at": "2026-11-19T11:17:55.194Z"
+        },
+        {
+          "id": "sevt-20261119110714-z2gbilhtu3",
+          "type": "session.status_idle",
+          "stop_reason": {
+            "type": "retries_exhausted"
+          },
+          "processed_at": "2026-11-19T19:07:14.561302355+08:00",
+          "created_at": "2026-11-19T11:07:14.564Z"
+        },
+        {
+          "id": "sevt-20261119110714-z2gbilhtty",
+          "type": "session.error",
+          "error": {
+            "type": "model_request_failed_error",
+            "message": "Model request failed due to a provider issue.",
+            "retry_status": {
+              "type": "exhausted"
+            },
+            "code": "model_request_failed_error"
+          },
+          "processed_at": "2026-11-19T19:07:14.556697021+08:00",
+          "created_at": "2026-11-19T11:07:14.564Z"
+        }
+      ]
+    }
+  ]
+}
