@@ -4,7 +4,7 @@ import re
 import subprocess
 import urllib.parse
 import zipfile
-from contract import plan_issues
+from contract import plan_issues, submission_manifest
 from production_contract import identity_refs, reference_signature, selection_issues
 
 
@@ -142,6 +142,7 @@ def action_response(event, plan, client=None, session=None):
                     except (ValueError, OSError):
                         artifact_issue = ("计划文件尚未登记、内容无法读取或 SHA-256 不匹配。"
                                           "请用新文件名登记当前 JSON，或直接提交内联 manifest。")
+            candidate = submission_manifest(candidate)
             issues = [artifact_issue] if artifact_issue else plan_issues(candidate)
             required_presentation = bool(plan and plan.get("presentation_version") == 1)
             if sandbox:

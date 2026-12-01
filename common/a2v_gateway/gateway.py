@@ -66,7 +66,7 @@ def turn_outputs(job):
 
 def redact_secrets(value):
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
-    for key in ("ARK_API_KEY", "TOKENLINKS_API_KEY", "OPENROUTER_API_KEY",
+    for key in ("ARK_API_KEY", "ARK_API_KEY_INTERNAL", "TOKENLINKS_API_KEY", "OPENROUTER_API_KEY",
                 "FEISHU_APP_SECRET", "DOUBAO_TTS_API_KEY", "DOUBAO_VOICE_API_KEY"):
         secret = os.environ.get(key)
         if secret:

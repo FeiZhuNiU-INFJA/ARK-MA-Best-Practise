@@ -1,0 +1,7 @@
+{
+  "id": "ep-20261130140740-zcs9l",
+  "provider": "openrouter",
+  "protocol": "openai_responses",
+  "base_url": "https://ark-cn-beijing.bytedance.net/api/v3/responses",
+  "reasoning_effort": "high"
+}

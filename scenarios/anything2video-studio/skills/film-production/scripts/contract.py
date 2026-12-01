@@ -4,12 +4,22 @@ import argparse
 import json
 
 
+SCHEMA_VERSION = "2"
+
+
+def submission_manifest(plan):
+    """Supply the current format only when a submitted draft omits it."""
+    if isinstance(plan, dict) and "schema_version" not in plan:
+        return dict(plan, schema_version=SCHEMA_VERSION)
+    return plan
+
+
 def manifest_issues(manifest):
     if not isinstance(manifest, dict):
         return ["manifest must be an object"]
     issues = []
-    if str(manifest.get("schema_version")) != "2":
-        issues.append("schema_version must be '2'")
+    if str(manifest.get("schema_version")) != SCHEMA_VERSION:
+        issues.append(f"schema_version must be '{SCHEMA_VERSION}'")
     if not isinstance(manifest.get("brief"), dict):
         issues.append("brief must be an object")
     canvas = manifest.get("canvas")
@@ -58,7 +68,7 @@ def manifest_issues(manifest):
 def plan_issues(plan):
     if not isinstance(plan, dict):
         return ["manifest must be an object"]
-    issues = manifest_issues(plan)
+    issues = manifest_issues(submission_manifest(plan))
     brief = plan.get("brief", {})
     if not isinstance(brief, dict):
         return issues + ["brief must be an object"]

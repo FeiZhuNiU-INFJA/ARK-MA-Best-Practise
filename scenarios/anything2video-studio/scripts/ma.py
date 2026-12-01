@@ -56,6 +56,7 @@ class Client:
     def __init__(self, model_config=None):
         stored = load(PRIVATE / "credentials.json", {})
         self.ark = os.environ.get("ARK_API_KEY") or stored.get("ark_api_key")
+        self.internal_key = os.environ.get("ARK_API_KEY_INTERNAL")
         self.tokenlinks_key = os.environ.get("TOKENLINKS_API_KEY") or stored.get("model_api_key")
         self.openrouter_key = os.environ.get("OPENROUTER_API_KEY") or stored.get("openrouter_api_key")
         self.voice_key = os.environ.get("DOUBAO_VOICE_API_KEY")
@@ -68,6 +69,11 @@ class Client:
     def model_key(self, model, required=True):
         if not external_model(model):
             return None
+        if model.get("base_url") in ("https://ark-cn-beijing.bytedance.net/api/v3/responses",
+                                     "https://ark-cn-beijing.bytedance.net/api/v3/chat/completions"):
+            if required and not self.internal_key:
+                raise ValueError("Missing ARK_API_KEY_INTERNAL for the employee Ark endpoint.")
+            return self.internal_key
         host = urllib.parse.urlparse(model.get("base_url", "")).hostname
         official = host in (None, "openrouter.ai")
         if host and host not in ("openrouter.ai", "www.tokenlinks.ai", "tokenlinks.ai"):
@@ -86,7 +92,7 @@ class Client:
                 return [redact(val) for val in item]
             if not isinstance(item, str):
                 return item
-            for secret in (self.ark, self.tokenlinks_key, self.openrouter_key, self.voice_key):
+            for secret in (self.ark, self.internal_key, self.tokenlinks_key, self.openrouter_key, self.voice_key):
                 if secret:
                     item = item.replace(secret, "[REDACTED]")
             return re.sub(r'https://[^\s"<>\\]*[?][^\s"<>\\]*', "[SIGNED_URL]", item)

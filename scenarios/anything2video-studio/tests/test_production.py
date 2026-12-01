@@ -62,6 +62,27 @@ class ProductionTests(unittest.TestCase):
             "duration": 3, "output_path": "assets/source.mp4", "ref_images": ["assets/subject.png"]}}
         self.assertEqual(action_response(event, old)[0]["result"], "deny")
 
+    def test_submitted_plan_defaults_only_an_absent_format_version(self):
+        draft = plan()
+        del draft["schema_version"]
+        self.assertEqual(plan_issues(draft), [])
+        event = {"type": "agent.custom_tool_use", "name": "submit_production_plan", "id": "plan",
+                 "input": {"manifest": draft, "expected_revision": 0}}
+        reply, accepted = action_response(event, None)
+        self.assertFalse(reply["is_error"])
+        self.assertEqual(accepted["schema_version"], "2")
+        draft["revision"] = 2
+        event["input"]["expected_revision"] = 1
+        for unsupported in (None, "", "3"):
+            draft["schema_version"] = unsupported
+            reply, retained = action_response(event, accepted)
+            self.assertTrue(reply["is_error"])
+            self.assertEqual(retained, accepted)
+        del draft["schema_version"]
+        reply, revised = action_response(event, accepted)
+        self.assertFalse(reply["is_error"])
+        self.assertEqual((revised["schema_version"], revised["revision"]), ("2", 2))
+
     def test_ad_structure_is_opt_in(self):
         self.assertEqual(plan_issues(plan()), [])
         ad = plan("advertisement")

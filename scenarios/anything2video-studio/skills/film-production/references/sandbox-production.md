@@ -1,5 +1,7 @@
 # 在方舟沙箱制作和审查
 
+从运行时挂载定位 Skill，用 Bash 检查 Python、FFmpeg 及所选渲染依赖。读取实际的 `A2V_WORK_DIR`（新会话为 `/mnt/session/storage`），每个工程使用独立子目录，源帧、中间音视频、运行记录和审查证据留在工程内。输入目录读 `A2V_UPLOAD_DIR`（默认 `/mnt/session/uploads`），交付目录读 `A2V_OUTPUT_DIR`（默认 `/mnt/session/outputs`）。方舟与豆包凭据由 Vault 在出站时注入。工具参数以实际接口为准，记录服务返回的模型和任务 ID，缺失值写 null。
+
 所有命令使用同一个工程根目录。命令的最后一个参数是工程内的本地 JSON 文件，正文描述之外的参数以实际文件为准。
 
 ```bash

@@ -1,6 +1,8 @@
 # 制作契约
 
-制作计划使用 `schema_version="2"`。类型和默认策略服从用户。已有素材或纯代码任务可无需生成图片。没有题材白名单或子 Agent 要求。
+制作计划草稿可省略 `schema_version`，提交时 Studio 自动补为 `"2"`。显式填写的版本须受支持。完整工程交付的 manifest.json 使用已受理计划（沙箱内为 `.studio/plan.json`）中的格式版本。类型和默认策略服从用户。已有素材或纯代码任务可无需生成图片。没有题材白名单或子 Agent 要求。
+
+在工程保存 `runtime.json` 与 `manifest.json`，计划使用 `presentation_version=1`。逐字保留用户的强制要求，事实性陈述核实来源，虚构内容记录假设；按任务填写 `audio.mode`（required、optional 或 silent）。
 
 沿用 canvas、fps、total_frames、brief、shots、assets。首份计划的 revision=1，首次调用的 expected_revision=0。每次被接受的变更递增一次版本，后续传当前 expected_revision。在工程保存 JSON，用 `studio.py submit_production_plan` 传内联 manifest 和 expected_revision。以返回 revision 为准，保留校验器管理的内部字段。生成任务的实际调用和结果随工程记录。
 
