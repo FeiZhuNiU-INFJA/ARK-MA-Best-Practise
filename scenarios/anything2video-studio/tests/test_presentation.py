@@ -13,9 +13,12 @@ class PresentationTests(unittest.TestCase):
         assets = [{"id": i, "path": i+".json", "status": "accepted", "sha256": str(n)*64} for n, i in enumerate(("script", "voice", "captions", "receipt"), 1)]
         return {"presentation_version": 1, "brief": {"task_type": "explainer", "original_request": "介绍这个项目"}, "audio": {"mode": "required"}, "fps": 24, "assets": assets, "presentation": {"format": "narrated_explainer", "narration": {"mode": "required", "source": "tts", "provider": "microsoft_edge_tts", "script_asset_id": "script", "speech_asset_ids": ["voice"], "captions_asset_ids": ["captions"], "receipt_asset_ids": ["receipt"]}, "renderer": {"backend": "reuse", "reason": "User supplied adequate scene footage"}}}
 
-    def test_explanatory_default_and_actual_user_opt_out(self):
-        p = self.plan(); p["presentation"]["narration"] = {"mode": "none", "reason": "Music is easier"}
+    def test_visual_explanation_and_optional_user_quote(self):
+        p = self.plan()
+        p["presentation"]["narration"] = {"mode": "none"}
         self.assertTrue(presentation_issues(p))
+        p["presentation"]["narration"]["reason"] = "录屏展示每次操作，标注指出设置生效的位置。"
+        self.assertEqual(presentation_issues(p), [])
         p["brief"]["original_request"] = "介绍这个项目，但不要旁白"
         p["presentation"]["narration"]["user_opt_out_quote"] = "不要旁白"
         self.assertEqual(presentation_issues(p), [])

@@ -60,7 +60,7 @@ Gateway 的 `Progress` 将 MA 事件投影为飞书原生 JSON 2.0 卡片，最�
 | 最新进度、最近三条更新 | `agent.message.content` 中的文本；直接保留公开回复，不再额外调用模型概括 |
 | 流式预览 | `event_start` / `event_delta`；首个文本片段到来前保留已有进度，完整消息按事件 ID 替换预览 |
 | 正在进行 | 未结束的工具调用，优先用 `input.description`，缺失时用中文用途标签 |
-| 工具详情 | 最近 12 次调用及匹配结果；使用默认折叠的 `collapsible_panel`，不展示原始命令、输入或结果正文 |
+| 工具详情 | 最近 12 次调用及匹配结果；使用默认折叠的 `collapsible_panel`，展开后可见 Bash 命令、Read 和 Write 文件路径及 Read 的读取范围。参数值超过 400 字符时截断，写入正文和工具结果正文省略 |
 | 分析、工具计数 | 去重后的 `agent.thinking` / 工具调用 ID；思考事件只计数，不展示正文 |
 | 状态与时长 | MA 制作状态事件和 Gateway 的文件回传状态；线上时长为本次 Gateway 观察的墙钟时间，不是 MA 累计 `active_seconds` |
 

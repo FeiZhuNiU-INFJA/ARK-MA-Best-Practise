@@ -1,6 +1,6 @@
 # 火山 Managed Agent BYOK 模型接入指南（对客版）
 
-> 核对日期：2026-11-27。Agent / Session 通用流程对照公开 API；BYOK 的 Provider 注册、
+> 核对日期：2026-12-01。Agent / Session 通用流程对照公开 API；BYOK 的 Provider 注册、
 > Direct 模型字段与凭证透传规则沿用已确认的邀测接入口径，具体可用范围以接入阶段约定为准。
 
 ## 1. 需要准备什么
@@ -90,13 +90,17 @@ export AGENT_ID="<上一步返回的 agent id>"
 
 ### 2.2 步骤 2：创建 Session
 
-先在控制台创建可用的 Environment，操作见 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment)，保存其 ID：
+可直接使用方舟预置的代码执行场景模板，无需先创建 Environment：
 
 ```bash
-export ENVIRONMENT_ID="<your-environment-id>"
+export ENVIRONMENT_ID="env_preset_code-runner"
 ```
 
-创建会话时同时绑定 Agent 与 Environment。当前公开接口使用 `agent` 引用字段：
+需要自定义依赖、网络或产物存储时，先按 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment)
+创建 Environment，再将上述变量替换为其 ID。`environment_id` 同时接受用户 Environment ID
+和预置场景模板 ID，创建 Session 时冻结实际版本与配置；预置 ID 不能写进 `config.template_id`。
+
+创建会话时引用 Agent，并选择运行环境。当前公开接口使用 `agent` 引用字段：
 
 ```bash
 curl --silent --show-error \

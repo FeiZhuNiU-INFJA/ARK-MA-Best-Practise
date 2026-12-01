@@ -76,7 +76,7 @@ def plan_issues(plan):
             if not isinstance(claim, dict) or not claim.get("text") or not claim.get("source"):
                 issues.append("claims need text and an authoritative source")
     shots = plan.get("shots", [])
-    if brief.get("task_type") == "advertisement" and brief.get("use_ad_structure", True) and isinstance(shots, list) and shots:
+    if brief.get("task_type") == "advertisement" and brief.get("use_ad_structure") is True and isinstance(shots, list) and shots:
         roles = {s.get("ad_role") for s in shots if isinstance(s, dict)}
         if not {"hook", "benefit", "cta"} <= roles:
             issues.append("timeline needs hook, benefit and cta shots")

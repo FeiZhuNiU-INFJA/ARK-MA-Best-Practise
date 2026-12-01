@@ -22,6 +22,8 @@
 }
 ```
 
+把观看意图写进已有字段。例如无对白的售票窗短片，brief.objective 可以写“让观众先以为她在等人，放票后才发现窗内无人”。关键镜头的 purpose 写“纸票触盘后才露出空椅，让停顿成为回应”；cut_motivation 据此决定何时切进去。有锁画或局部修订时，围绕允许改动的段落填写。选样片见[镜头选型](routes.md#为尚未确定的制作决定选试片)。
+
 首个镜头从 0 开始，后一个镜头的 `start_frame` 等于前一个的 `end_frame`，最后一个 `end_frame` 等于顶层 `total_frames`。按 `fps` 把秒数计算成整数帧，提交前检查首尾和逐个镜头的字段。旁白、字幕和渲染入口按[传播契约](narration-frontend.md#传播契约)登记。
 
 发布前用 `python3 "$SKILL_DIR/scripts/contract.py" --plan plan.json` 本地检查。通过后用 `studio.py submit_production_plan` 核对版本、实际文件和方案。

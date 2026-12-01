@@ -19,12 +19,11 @@ def presentation_issues(plan):
     assets = {a.get("id"): a for a in plan.get("assets", []) if isinstance(a, dict)}
     if not p.get("format") or not isinstance(n, dict) or n.get("mode") not in ("required", "none"):
         return ["Declare presentation.format and narration.mode=required/none"]
-    explanatory = plan.get("brief", {}).get("task_type") in ("explainer", "project_introduction", "tutorial") or p["format"] == "narrated_explainer"
     if n["mode"] == "none":
         quote = n.get("user_opt_out_quote")
-        if explanatory and (not isinstance(quote, str) or not quote.strip() or quote not in plan.get("brief", {}).get("original_request", "")):
-            issues.append("Explanatory films need narration unless an exact user opt-out quote is recorded")
-        if not n.get("reason"):
+        if "user_opt_out_quote" in n and (not isinstance(quote, str) or not quote.strip() or quote not in plan.get("brief", {}).get("original_request", "")):
+            issues.append("user_opt_out_quote must quote the original request exactly")
+        if not isinstance(n.get("reason"), str) or not n["reason"].strip():
             issues.append("Record the task-specific reason for no narration")
     else:
         if plan.get("audio", {}).get("mode") != "required":

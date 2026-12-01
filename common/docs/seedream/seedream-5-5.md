@@ -17,11 +17,11 @@ Seedream 5.5 的特色能力如下。
 
 | 特色能力 | 能力介绍 | 效果预览 |
 | --- | --- | --- |
-| [多轮编辑一致性](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#consistent-editing) | * 支持基于同一主体进行连续编辑，在多轮修改中保持主体特征、画面结构和视觉风格的一致性。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-multi-round-editing-demo.mp4) | \
+| [多轮编辑一致性](#consistent-editing) | * 支持基于同一主体进行连续编辑，在多轮修改中保持主体特征、画面结构和视觉风格的一致性。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-multi-round-editing-demo.mp4) | \
 |  |  |  |
-| [原生 RGBA 图片](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#native-rgba) | * 支持文生图和图生图直接生成带透明通道的原生 RGBA 图片，适用于贴纸、图标、商品素材等需要透明通道的场景。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-rgba-demo-cn.mp4) | \
+| [原生 RGBA 图片](#native-rgba) | * 支持文生图和图生图直接生成带透明通道的原生 RGBA 图片，适用于贴纸、图标、商品素材等需要透明通道的场景。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-rgba-demo-cn.mp4) | \
 |  |  |  |
-| [更精细的图层拆分](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#fine-layer-decomposition) 及 [富文本 OCR](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#rich-text-ocr) | * 支持将单张图片拆分为 1 张底图和最多 99 个可独立编辑的图层，并支持设置最大输出图片数。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-ocr-demo-cn.mp4) | \
+| [更精细的图层拆分](#fine-layer-decomposition) 及 [富文本 OCR](#rich-text-ocr) | * 支持将单张图片拆分为 1 张底图和最多 99 个可独立编辑的图层，并支持设置最大输出图片数。 | [视频](https://arkdocs.tos-cn-beijing.volces.com/videos/image-generation/seedream-5-5-ocr-demo-cn.mp4) | \
 |  | * 模型为规整文字图层返回文字内容、位置和近似样式等富文本 OCR 信息，供设计工具或应用完成文字图层的二次编辑与合成。 |  |
 
 <span id="capability-overview"></span>
@@ -36,11 +36,11 @@ Seedream 5.5 在 Seedream 5.0 pro / flash 的图片生成和图层拆分能力�
 | [单图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#8bc49063) || ● | ● | ● |
 | [多参考图生图](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-tutorial#4a35e28f) || ●，最多输入 10 张参考图 | ●，最多输入 10 张参考图 | ●，最多输入 10 张参考图 |
 | 图层拆分|| ●，1 张底图 + 最多 99 个图层 | ●，1 张底图 + 最多 16 个图层 | ●，1 张底图 + 最多 16 个图层 |
-| [原生 RGBA 图片](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#native-rgba) | 文生图 | ● | — | — |
+| [原生 RGBA 图片](#native-rgba) | 文生图 | ● | — | — |
 | ^^ |  |  |  |  | \
 |  | 图生图 | ●，最多输入 10 张参考图，输入图无需带透明通道 | ●，仅支持输入 1 张带透明通道的 PNG 参考图 | ●，仅支持输入 1 张带透明通道的 PNG 参考图 |
 | 设置最大输出图片数<blockquote>图层拆分</blockquote> || ●，支持指定 2–100 张，包含底图和图层 | — | — |
-| [富文本 OCR](https://ark.volcengine.com/region:cn-beijing/docs/seedream-5-5#rich-text-ocr) || ● | — | — |
+| [富文本 OCR](#rich-text-ocr) || ● | — | — |
 | 模型参数 | 分辨率<blockquote>图片生成</blockquote> | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | * 方式 1：指定分辨率档位：`1K`、`1.5K`、`2K` | \
 |  |  | * 方式 2：指定宽高像素值：[`1280x720`, `2880x2880`] | * 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] | * 方式 2：指定宽高像素值：[`1280x720`, `2048x2048x1.1025`] |
 | ^^ |  |  |  |  | \
@@ -1190,6 +1190,7 @@ for item in response.data:
 **方式 2：指定宽高像素值（`宽x高`）**
 
 * **总像素取值范围**：[`1280x720`（921600）, `2880x2880`（8294400）]
+  > 16:9 比例下最高生成规格为 3840 × 2160，符合 4K UHD-1 标准
 * **宽高比取值范围**：[1/16, 16]
 
 > **说明：宽高像素值使用说明**

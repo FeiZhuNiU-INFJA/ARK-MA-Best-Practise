@@ -62,9 +62,15 @@ class ProductionTests(unittest.TestCase):
             "duration": 3, "output_path": "assets/source.mp4", "ref_images": ["assets/subject.png"]}}
         self.assertEqual(action_response(event, old)[0]["result"], "deny")
 
-    def test_general_story_does_not_require_advertising(self):
+    def test_ad_structure_is_opt_in(self):
         self.assertEqual(plan_issues(plan()), [])
-        self.assertTrue(any("hook" in i for i in plan_issues(plan("advertisement"))))
+        ad = plan("advertisement")
+        self.assertEqual(plan_issues(ad), [])
+        ad["brief"]["use_ad_structure"] = False
+        self.assertEqual(plan_issues(ad), [])
+        ad["brief"]["use_ad_structure"] = True
+        self.assertIn("first shot must be hook", plan_issues(ad))
+        self.assertIn("last shot must be cta", plan_issues(ad))
 
     def test_video_gate_requires_review_references_and_records_calls(self):
         state = plan()

@@ -23,9 +23,21 @@ class FocusedReviewTests(unittest.TestCase):
         self.source = self.root / "source.wav"
         subprocess.run([os.environ["FFMPEG_BINARY"], "-v", "error", "-f", "lavfi", "-i",
                         "sine=frequency=480:duration=2", str(self.source)], check=True)
-        self.track = dict(id="reply", role="dialogue", required=True, path=self.source.name,
+        self.track = dict(id="reply", role="dialogue", mouth_visibility="off_screen", required=True, path=self.source.name,
                           speech_interval=[0.1, 1.95], frames=48, expected_ending="结束")
         self.edit = dict(fps=24, shots=[dict(shot_id="s", frames=48)], audio_tracks=[self.track])
+
+    def test_visible_dialogue_requires_correct_speaker_and_visual_landmarks(self):
+        from focused_review import lip_review_passed
+        intent = dict(visibility="visible", speaker="guest", frames=[12, 36])
+        seen = dict(mouth_result="aligned", speaker="guest", landmarks=[
+            dict(frame=14, heard="永", mouth="开始张口"),
+            dict(frame=32, heard="陆", mouth="口形收窄后停止")])
+        self.assertTrue(lip_review_passed(intent, seen))
+        for wrong in (dict(speaker="host"), dict(mouth_result="off_screen"),
+                      dict(landmarks=seen["landmarks"][:1]), dict(landmarks=None),
+                      dict(landmarks=[dict(frame=11,heard="永",mouth="开口"),seen["landmarks"][1]])):
+            self.assertFalse(lip_review_passed(intent, {**seen, **wrong}))
 
     def test_soft_and_hard_duration_and_music(self):
         self.edit["shots"][0]["frames"] = 60
@@ -81,6 +93,15 @@ class FocusedReviewTests(unittest.TestCase):
                 folder = self.root/"focused-review"
                 report = json.loads((folder/"binding.json").read_text())
                 report["observations"] = {"speech/reply":dict(heard_ending="结束", finding="test fixture", **{"pass":True})}
+                (folder/"observations.json").write_text(json.dumps(report))
+                self.assertNotIn("lip/reply", result["checks"])
+                self.assertTrue(measure(video, plan, quick=True)["quick_check_pass"])
+                self.track["lip_review"] = True
+                (self.root/"edit.json").write_text(json.dumps(self.edit))
+                marked = measure(video, plan, quick=True)
+                self.assertFalse(marked["checks"]["lip/reply"])
+                report.update(json.loads((folder/"binding.json").read_text()))
+                report["observations"]["lip/reply"] = dict(mouth_result="off_screen", finding="no face in frame", **{"pass":True})
                 (folder/"observations.json").write_text(json.dumps(report))
                 self.assertTrue(measure(video, plan, quick=True)["quick_check_pass"])
                 report["observations"]["speech/reply"]["heard_ending"] = "结"

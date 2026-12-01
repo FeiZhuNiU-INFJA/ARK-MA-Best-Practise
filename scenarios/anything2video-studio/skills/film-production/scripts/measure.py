@@ -68,7 +68,9 @@ def measure(video, manifest, sheet=None, *, quick=False, project=None, edit_path
     edit_path = Path(edit_path or project / "edit.json")
     focused = []
     required = manifest.get("presentation", {}).get("narration", {}).get("mode") == "required"
-    if edit_path.exists() or required or manifest.get("continuity_events") or manifest.get("material_proofs"):
+    from shot_inspection import needs_shot_review
+    if (edit_path.exists() or required or manifest.get("continuity_events") or manifest.get("material_proofs")
+            or any(needs_shot_review(s) for s in manifest.get("shots", []))):
         from focused_review import review
         try:
             edit = json.loads(edit_path.read_text())

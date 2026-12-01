@@ -22,7 +22,7 @@ Doubao Seedance 2.5 系列（下文简称 Seedance 2.5 系列）包含 Seedance 
 
 > **警告**
 >
-> Seedance 2.5 系列模型在视频编辑、首帧/首尾帧、视频延长任务下存在特殊限制，如不遵循将触发 [报错](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_error_handling)。
+> Seedance 2.5 系列模型在视频编辑、首帧/首尾帧、视频延长任务下存在特殊限制，如不遵循将触发 [报错](#2.5_error_handling)。
 >
 > **请务必在调用模型前仔细阅读下文，确保任务类型、提示词意图和参数配置一致。**
 
@@ -59,7 +59,7 @@ Seedance 2.5 系列模型会根据输入素材和提示词意图判断任务类�
 
 > **说明**
 >
-> `omni_reference_task_type` 设置为 `auto` 时，模型根据提示词意图，可能将任务判定为参考生视频、视频编辑、视频延长任务。其中视频编辑、视频延长任务对配置参数有特殊限制。**按推荐方式配置，可以兼容这些限制，减少任务创建后触发 [异步报错](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_async_error)**。
+> `omni_reference_task_type` 设置为 `auto` 时，模型根据提示词意图，可能将任务判定为参考生视频、视频编辑、视频延长任务。其中视频编辑、视频延长任务对配置参数有特殊限制。**按推荐方式配置，可以兼容这些限制，减少任务创建后触发 [异步报错](#2.5_async_error)**。
 
 ### 视频编辑
 > 对原视频的画面或音频进行编辑操作，如替换视频主体、增删视频中对象、局部画面重绘或修复等
@@ -69,7 +69,8 @@ Seedance 2.5 系列模型会根据输入素材和提示词意图判断任务类�
 2. `content` 中至少包含一个 `role` 为 `reference_video` 的参考视频。
 3. `ratio` 必须为 `adaptive`；`duration` 必须为 `-1`；参考视频时长必须为 4–30 秒。
 4. 提示词中需包含至少一个关键词：编辑视频、增加/加上、删除/去掉、修改/替换/改成。
-> 提示词示例：@video1 中加一些小动物；把 @video1 的人物修改为 @image1；删掉 @video1 的背景音乐
+
+   > 提示词示例：@video1 中加一些小动物；把 @video1 的人物修改为 @image1；删掉 @video1 的背景音乐
 
 ### 视频延长
 > 对原视频进行向前或向后延长
@@ -79,7 +80,8 @@ Seedance 2.5 系列模型会根据输入素材和提示词意图判断任务类�
 2. `content` 中至少包含一个 `role` 为 `reference_video` 的参考视频。
 3. `ratio` 必须为 `adaptive`。
 4. 提示词中需包含至少一个关键词：向前/向后延长、延续、续写。
-> 提示词示例：向后延长 @video1，@image1 的角色从天而降...；续写 @video1 前 5s，@video2 女人入画说...
+
+   > 提示词示例：向后延长 @video1，@image1 的角色从天而降...；续写 @video1 前 5s，@video2 女人入画说...
 
 ### 首帧/首尾帧生视频
 > 输入 1 张图作为首帧生成视频，或输入 2 张图分别作为首帧和尾帧生成视频
@@ -182,7 +184,7 @@ Seedance 2.5 系列模型存在以下两种参数校验与报错机制。
 
 <div style="min-height: 260px;">
 
-**[生成视频时长翻倍](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_30s_video)**
+**[生成视频时长翻倍](#2.5_30s_video)**
 
 * 生成视频时长上限由 15 秒延长至 30 秒。
 
@@ -190,7 +192,7 @@ Seedance 2.5 系列模型存在以下两种参数校验与报错机制。
 
 <div style="min-height: 260px;">
 
-**[参考素材数量增加](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_50_reference)**
+**[参考素材数量增加](#2.5_50_reference)**
 
 * 参考图片数量上限由 9 张增至 30 张（Seedance 2.5）/ 10 张（Seedance 2.5 flash）
 * 参考音频、视频数量上限由 3 个增至 10 个（Seedance 2.5）/ 5 个（Seedance 2.5 flash）
@@ -200,7 +202,7 @@ Seedance 2.5 系列模型存在以下两种参数校验与报错机制。
 
 <div style="min-height: 260px;">
 
-**[更智能的宽高比/时长控制](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_smart_ratio_duration)**
+**[更智能的宽高比/时长控制](#2.5_smart_ratio_duration)**
 
 * 视频编辑任务，自动保持输出视频的宽高比、时长和输入视频一致。
 * 视频延长、首帧/首尾帧任务，自动保持输出视频的宽高比和输入视频一致。
@@ -209,7 +211,7 @@ Seedance 2.5 系列模型存在以下两种参数校验与报错机制。
 
 <div style="min-height: 140px;">
 
-**[新增 mov 输出格式](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_output_format)**
+**[新增 mov 输出格式](#2.5_output_format)**
 
 * 输出视频新增 mov 格式（H.264 视频编码 + yuv444p 色度采样 + PCM 音频编码），提升视频编辑和视频延长场景下的色彩保真度与声画一致性。
 
@@ -217,7 +219,7 @@ Seedance 2.5 系列模型存在以下两种参数校验与报错机制。
 
 <div style="min-height: 140px;">
 
-**[原生多语言](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_multi_language)**
+**[原生多语言](#2.5_multi_language)**
 
 * 支持中文、英语、西班牙语、印度尼西亚语、马来语、泰语、阿拉伯语、葡萄牙语、越南语、日语、韩语等 11 种语言。
 
@@ -232,7 +234,7 @@ Seedance 2.5 系列模型存在以下两种参数校验与报错机制。
 |[文生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#4e74bcee) | |● |● |● |● |● |
 |[首帧生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#979b2d28) | |● |● |● |● |● |
 |[首尾帧生视频](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#0d55ca07) | |● |● |● |● |● |
-|[全模态参考](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_50_reference) |图片参考 |● |● |● |● |● |
+|[全模态参考](#2.5_50_reference) |图片参考 |● |● |● |● |● |
 |^^| | | | | | | \
 | |视频参考 |● |● |● |● |● |
 |^^| | | | | | | \
@@ -244,21 +246,21 @@ Seedance 2.5 系列模型存在以下两种参数校验与报错机制。
 | |* 图片 + 视频 | | | | | | \
 | |* 视频 + 音频 | | | | | | \
 | |* 图片 + 视频 + 音频 | | | | | |
-|[编辑视频](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_edit) | |● |● |● |● |● |
-|[延长视频](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_extend) | |● |● |● |● |● |
-|[生成有声视频](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_multi_language) | |● |● |● |● |● |
+|[编辑视频](#2.5_edit) | |● |● |● |● |● |
+|[延长视频](#2.5_extend) | |● |● |● |● |● |
+|[生成有声视频](#2.5_multi_language) | |● |● |● |● |● |
 |参考素材数量上限 | |50（30张图+10个视频+10个音频） |20（10张图+5个视频+5个音频） |15（9张图+3个视频+3个音频） |15（9张图+3个视频+3个音频） |15（9张图+3个视频+3个音频） |
 |[联网搜索工具](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0#c40ed3ef) | |● |● |● |● |● |
-|[样片模式](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_draft_mode) | |● |— |— |— |— |
+|[样片模式](#2.5_draft_mode) | |● |— |— |— |— |
 |[返回尾帧](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#141cf7fa) | |● |● |● |● |● |
-|[输出视频规格](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_video_output_specs) |[输出分辨率](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_resolution) |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） | \
+|[输出视频规格](#2.5_video_output_specs) |[输出分辨率](#2.5_resolution) |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） |* 480p（8bit 位深） | \
 | | |* 720p（8bit 位深） |* 720p（8bit 位深） |* 720p（8bit 位深） |* 720p（8bit 位深） |* 720p（8bit 位深） | \
 | | |* 1080p（10bit 位深） | |* 1080p（8bit 位深） | | | \
 | | |* 4K（10bit 位深） | |* 4K（10bit 位深） | | |
-|^^ |[输出宽高比](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_ratio) |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, | \
+|^^ |[输出宽高比](#2.5_ratio) |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, |21:9, 16:9, 4:3, | \
 | | | 1:1, 3:4, 9:16, adaptive | 1:1, 3:4, 9:16, adaptive | 1:1, 3:4, 9:16, adaptive | 1:1, 3:4, 9:16, adaptive | 1:1, 3:4, 9:16, adaptive |
-|^^ |[输出时长](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_duration) |4~30 秒；-1（在有效时长内由模型自动选择最佳时长） |4~30 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |
-|^^ |[输出视频格式](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_output_format) |mp4, mov |mp4, mov |mp4 |mp4 |mp4 |
+|^^ |[输出时长](#2.5_duration) |4~30 秒；-1（在有效时长内由模型自动选择最佳时长） |4~30 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |4~15 秒；-1（在有效时长内由模型自动选择最佳时长） |
+|^^ |[输出视频格式](#2.5_output_format) |mp4, mov |mp4, mov |mp4 |mp4 |mp4 |
 |离线推理 | |— |— |— |— |— |
 
 <span id="2.5_featured_capabilities"></span>
@@ -2715,9 +2717,9 @@ func pollTaskStatus(ctx context.Context, client *arkruntime.Client, taskID strin
 Seedance 2.5 系列同样支持以下基础能力，详细使用方式和代码示例请参考对应链接：
 
 - [**文生视频**](https://ark.volcengine.com/region:cn-beijing/docs/video-generation-tutorial#4e74bcee)：输入文本提示词生成一段视频。
-- **[4K 视频生成](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_resolution)**（仅 Seedance 2.5 支持）：将 `resolution` 设置为 `4k`，生成 10bit 位深的 4K 视频。
+- **[4K 视频生成](#2.5_resolution)**（仅 Seedance 2.5 支持）：将 `resolution` 设置为 `4k`，生成 10bit 位深的 4K 视频。
 - [**使用联网搜索**](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-0#c40ed3ef)：根据提示词自主判断是否搜索互联网内容（如商品、天气等）。提升生成视频的时效性。
-- [**样片模式**](https://ark.volcengine.com/region:cn-beijing/docs/seedance-2-5#2.5_draft_mode)（仅 Seedance 2.5 支持）：先生成 480p Draft 视频验证效果，再基于 Draft 视频生成高质量成片。
+- [**样片模式**](#2.5_draft_mode)（仅 Seedance 2.5 支持）：先生成 480p Draft 视频验证效果，再基于 Draft 视频生成高质量成片。
 
 <span id="2.5_draft_mode"></span>
 ## 样片模式支持

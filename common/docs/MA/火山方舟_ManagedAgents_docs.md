@@ -37,7 +37,7 @@
 
 基于模型 API 构建一个可用的 Agent，需要自行实现 AgentLoop、工具调用、上下文管理、沙箱调度、断点续跑与权限隔离等通用组件。建设周期通常需要 4 至 8 周，且需随模型迭代持续适配。方舟 Managed Agents 提供 Agent 层的完整基础设施，你只需定义 Agent 行为、发送用户事件并订阅结果流。
 
-> 方舟目前提供两种基于豆包大模型的构建方式：需对 Agent 循环进行细粒度控制时，选用 **模型 API**；需将完整 Agent 交由平台托管、聚焦业务逻辑时，选用 **Managed Agents**。两者的详细差异参见下文 [与模型 API 对比](https://ark.volcengine.com/region:cn-beijing/docs/overview#vs_model_api)。
+> 方舟目前提供两种基于豆包大模型的构建方式：需对 Agent 循环进行细粒度控制时，选用 **模型 API**；需将完整 Agent 交由平台托管、聚焦业务逻辑时，选用 **Managed Agents**。两者的详细差异参见下文 [与模型 API 对比](https://www.volcengine.com/docs/82379/2553713#vs_model_api)。
 
 **快速入门**
 
@@ -984,7 +984,7 @@ Session 是一次独立的 Agent 任务运行会话，包含从发起、执行�
 
 2. 在 **Session 详情** 页面调试会话：
 
-   - **发起**：在 **会话面板** 输入自然语言指令，或上传附件（表格、文档、代码、图片等）作为任务输入。
+   - **发起**：在 **会话面板** 输入自然语言指令，或上传附件（表格、文档、代码、图片等）作为任务输入；也可以在创建 Session 时填写初始信息，直接带着第一个任务开始。
 
    - **观察**：**事件时间轴（Trace）** 实时呈现 Agent 的思考过程、工具调用、代码执行、错误重试等全链路节点。
 
@@ -1665,19 +1665,19 @@ Vaults 的创建方法、`mcp_oauth` / `static_bearer` 等凭据类型，以及�
 
 ## 相关文档
 
-[Agent](https://ark.volcengine.com/region:cn-beijing/docs/define-agent)
+**Agent**
 
 Agent 是包含基本信息、System Prompt、扩展能力的配置模板。
 
-[Skills](https://ark.volcengine.com/region:cn-beijing/docs/skills)
+**Skills**
 
 Skills 用于给 Agent 补充领域知识、操作流程和最佳实践。
 
-[Tools](https://ark.volcengine.com/region:cn-beijing/docs/tools)
+**Tools**
 
 Tools 决定 Agent 在 Session 中能主动调用哪些执行能力。
 
-[工具权限策略](https://ark.volcengine.com/region:cn-beijing/docs/tool-permission-policy)
+**工具权限策略**
 
 工具权限策略用于控制 Agent 发起工具调用时，是自动执行，还是暂停等待业务应用确认。
 
@@ -1830,7 +1830,7 @@ printf 'Agent ID: %s\n' "$AGENT_ID"
 
 > **注意**
 
-> 不要通过省略 `tools`、传入空数组 `[]`，或只配置 MCP、自定义工具等其他工具来关闭主 Agent 的基础工具。主 Agent 在未找到基础工具集配置时会回退为启用全部基础工具，并使用 `always_allow`；如需限制工具范围，请显式配置 `agent_toolset_20260916`，将 `default_config.enabled` 设为 `false`，再逐项启用必要工具。详细行为请参见 [核对默认工具范围](https://ark.volcengine.com/region:cn-beijing/docs/tools#tool-defaults-and-boundaries) 。
+> 不要通过省略 `tools`、传入空数组 `[]`，或只配置 MCP、自定义工具等其他工具来关闭主 Agent 的基础工具。主 Agent 在未找到基础工具集配置时会回退为启用全部基础工具，并使用 `always_allow`；如需限制工具范围，请显式配置 `agent_toolset_20260916`，将 `default_config.enabled` 设为 `false`，再逐项启用必要工具。详细行为请参见 [核对默认工具范围](https://www.volcengine.com/docs/82379/2553719#tool-defaults-and-boundaries) 。
 
 ### 启用全部基础工具
 
@@ -2404,7 +2404,7 @@ Tools 决定 Agent 在 Session 中能主动调用哪些执行能力。
 
 > 来源：[https://docs.volcengine.com/docs/82379/2553721?lang=zh](https://docs.volcengine.com/docs/82379/2553721?lang=zh)
 
-本文介绍如何为方舟 Managed Agents 创建和管理云端沙箱环境，包括环境模板、资源规格、出网策略、预构建脚本、环境变量、启动脚本和产物存储。
+本文介绍如何为方舟 Managed Agents 创建和管理云端沙箱环境，包括镜像类别、预置场景模板、沙箱规格、出网策略、构建脚本、环境变量、启动脚本和产物存储。
 
 **Environment** 描述 Agent 运行时使用的沙箱模板。一个 Environment 可以被多个 Session 复用，但每个 Session 会启动独立的沙箱实例，文件系统状态彼此隔离。
 
@@ -2416,19 +2416,29 @@ Managed Agents 同时支持云环境和自托管环境。本页只介绍由方�
 
 在控制台单击 **创建 Environment**，按需配置以下内容：
 
-- **类型**：选择云托管环境。
+- **运行方式**：选择云托管环境。
 
-- **环境模板**：选择基础模板。`base` 适合常规命令行、代码执行和文件处理任务；`browser` 适合需要浏览器运行依赖的网页访问、页面解析或自动化任务。
+- **预置场景模板**（可选）：选择一套场景模板快速填充配置。方舟当前预置模板见下表，可在控制台或通过 [查询基础模板列表](https://ark.volcengine.com/region:cn-beijing/docs/list-base-templates-api) 查看。
 
-- **资源规格**：选择云沙箱的 CPU 和内存规格。未选择时默认使用 `1x`。
+| 模板 ID                    | 用途             | 说明                                                                 |
+| -------------------------- | ---------------- | -------------------------------------------------------------------- |
+| `env_preset_code-runner`   | 代码执行         | 预装 Python、Node.js、Go 等运行时，适合命令执行、脚本运行和代码调试  |
+| `env_preset_browser-ops`   | 浏览器操作       | 预装 Chromium 及浏览器自动化依赖，适合网页访问、页面解析和自动化任务 |
+| `env_preset_media-studio`  | 多媒体处理       | 预装 FFmpeg、图像处理库等，适合音视频转换、图像处理                  |
+| `env_preset_data-analysis` | 数据分析         | 预装 pandas、numpy、matplotlib 等数据科学库，适合数据处理和可视化    |
+| `env_preset_feishu-office` | 通用办公（飞书） | 预装飞书文档处理相关依赖，适合文档生成和办公自动化                   |
+
+预置场景模板是完整配置的目录，每个模板包含镜像类别（`config.template_id` 为 `base` 或 `browser`）、规格、预装包和网络等字段。选择模板后，这些配置会作为当前 Environment 的初始配置，保存后即为你自己的一份 Environment 配置；`config.template_id` 仍然只会是 `base` 或 `browser`，不会取 `env_preset_` 开头的模板 ID。模板版本只读，创建实例时可指定 `template_version` 固定版本，省略时冻结当前最新版本。
+
+- **沙箱规格**：选择云沙箱的 CPU 和内存规格。未选择时默认使用 `1x`。
 
 - **预装包**：配置预构建阶段安装的系统包和语言依赖。
 
-- **预构建脚本**：配置依赖安装后执行的构建脚本。
+- **构建脚本**：配置依赖安装后执行的脚本。
 
 - **环境变量**：配置注入沙箱进程的非敏感键值对。
 
-- **初始化脚本**：设置每个 Session 启动时执行的初始化命令，例如创建目录或拉取本次任务所需的数据。
+- **启动脚本**：设置每个 Session 启动时执行的命令，例如创建目录或拉取本次任务所需的数据。
 
 - **产物存储**：可选。需要长期保留 Agent 产物时，选择自己的 TOS 目录；不选择时使用方舟公共 TOS。
 
@@ -2436,7 +2446,16 @@ Managed Agents 同时支持云环境和自托管环境。本页只介绍由方�
 
 > 创建 Environment 时使用清晰且唯一的名称，便于区分开发、测试和生产等不同用途。
 
-参考以下示例代码，使用 API 创建环境：
+### 使用 API 创建环境
+
+创建 Environment 有两种方式：
+
+| 方式             | 适用场景                           | 关键差异                                        |
+| ---------------- | ---------------------------------- | ----------------------------------------------- |
+| 直接指定配置     | 从零配置镜像类别、规格、依赖和网络 | `config` 全部由你填写                           |
+| 基于预置场景模板 | 以预置场景模板为起点               | 查询模板并复用其 `data.config` 创建 Environment |
+
+**方式一：直接指定配置**
 
 ```bash
 environment=$(
@@ -2473,7 +2492,41 @@ ENVIRONMENT_ID=$(jq -er '.id' <<<"$environment")
 echo "Environment ID: $ENVIRONMENT_ID"
 ```
 
-主要配置项：
+**方式二：基于预置场景模板**
+
+先查询预置场景模板，把返回中的 `data.config` 作为创建 Environment 的 `config` 提交：
+
+```bash
+template=$(
+  curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/base_templates/env_preset_code-runner" \
+    -H "Authorization: Bearer $ARK_API_KEY"
+)
+
+# 直接复用模板的 config
+config=$(jq -c '.data.config' <<<"$template")
+
+body=$(
+  jq -nc \
+    --arg name "<ENVIRONMENT_NAME>" \
+    --argjson config "$config" \
+    '{name: $name, description: "Created from env_preset_code-runner", config: $config}'
+)
+
+environment=$(
+  curl -sS --fail-with-body "https://ark.cn-beijing.volces.com/api/v3/environments" \
+    -H "Authorization: Bearer $ARK_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d "$body"
+)
+
+ENVIRONMENT_ID=$(jq -er '.id' <<<"$environment")
+
+echo "Environment ID: $ENVIRONMENT_ID"
+```
+
+如果不需要自定义配置，创建 Session 或沙箱实例时可以直接传 `env_preset_` 开头的模板 ID，无需先创建 Environment。
+
+两种方式的 `config` 字段含义相同，主要配置项如下：
 
 - **`name`**：Environment 名称，在当前项目内需要唯一。
 
@@ -2483,9 +2536,9 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 - **`config.networking.type`**：沙箱的出站网络访问策略。`unrestricted` 不限制访问目标，但仍受平台通用安全拦截策略约束；`limited` 只允许访问显式配置的域名和平台运行必需的网络规则。
 
-- **`config.template_id`**：云环境模板。`base` 为默认模板，适合常规命令行和代码执行任务；`browser` 预置浏览器运行依赖，适合需要访问网页或执行浏览器自动化的任务。模板能力差异，详情请参见 [环境模板](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference#environment-templates)。
+- **`config.template_id`**：云环境的镜像类别（不是预置场景模板 ID）。`base` 为默认镜像，适合常规命令行和代码执行任务；`browser` 预置浏览器运行依赖，适合需要访问网页或执行浏览器自动化的任务。模板能力差异，详情请参见 [环境模板](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference#environment-templates)。
 
-- **`config.spec`**：云沙箱资源规格。未配置时默认使用 `1x`。`1x`、`2x`、`4x`、`8x` 分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。可选规格与资源映射，详情请参见 [沙箱规格](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference#sandbox-specs)。
+- **`config.spec`**：云沙箱规格。未配置时默认使用 `1x`。`1x`、`2x`、`4x`、`8x` 分别对应 2、4、8、16 vCPU，每个 vCPU 搭配 2 GiB 内存。可选规格与资源映射，详情请参见 [沙箱规格](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference#sandbox-specs)。
 
 - **`config.packages`**：在预构建阶段安装系统包和语言依赖。配置后，使用该 Environment 的 Session 可以直接使用这些依赖，无需重复安装。依赖版本可以显式锁定，未指定版本时安装最新版本。
 
@@ -2502,7 +2555,7 @@ echo "Environment ID: $ENVIRONMENT_ID"
 
 - **`config.build_script`**：在 `config.packages` 安装完成后执行，用于提前下载依赖、编译项目或生成后续 Session 可复用的文件。
 
-- **`config.setup_script`**：每个 Session 沙箱启动阶段执行的初始化脚本。需要为本次 Session 准备目录、拉取运行时数据，或者读取环境变量和 Session 文件时配置。
+- **`config.setup_script`**：每个 Session 沙箱启动阶段执行的启动脚本。需要为本次 Session 准备目录、拉取运行时数据，或者读取环境变量和 Session 文件时配置。
 
 - **`config.tos`**：Agent 最终产物的 TOS 存储位置。需要长期保留 Agent 生成的报告、文件或代码时配置；不配置时产物使用方舟公共 TOS。
 
@@ -2759,6 +2812,36 @@ curl -sS --fail-with-body -X DELETE \
 
 云沙箱默认包含常见语言运行时、数据库和工具。需要确认具体内置版本、目录用途或完整清单时，详情请参见 [云沙箱参考](https://ark.volcengine.com/region:cn-beijing/docs/cloud-sandbox-reference)。
 
+## 环境构建
+
+`config.packages` 中配置的依赖包和 `config.build_script` 中的构建脚本，都会在预构建阶段执行并生成沙箱**快照**。后续创建沙箱实例时直接基于快照启动（热启动），避免每次启动都重复安装依赖。
+
+> 快照是一种预先构建好的沙箱镜像，用于加速沙箱实例的启动。平台根据快照内容的稳定性，自动决定快照的有效期：
+
+- **静态快照**：仅包含固定版本依赖（如 `pandas==2.2.0`）、未配置 `config.build_script`。此类快照内容稳定，有效期为**最后一次使用时间 + 120 小时**。
+
+- **动态快照**：包含 `latest` 版本依赖或配置了 `config.build_script`。此类快照**创建后 24 小时自动过期**，到期后下一个实例首次创建时为冷启动，平台自动生成新快照。
+
+执行异步构建时，传入 Environment ID 或已发布模板 ID：
+
+```bash
+curl -sS -X POST "https://ark.cn-beijing.volces.com/api/v3/environments/$ENVIRONMENT_ID/builds" \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Idempotency-Key: $(uuidgen)"
+```
+
+受理后通过 [查询构建历史](https://ark.volcengine.com/region:cn-beijing/docs/list-environment-builds-api) 跟踪进度，直到状态变为 `succeeded` 或 `failed`。失败不会撤销此前成功的构建结果。
+
+构建成功后，后续创建实例时传入相同的 `environment_id`，平台自动使用构建好的镜像。
+
+> **注意**
+
+> 出网策略为 `limited` 时可能导致构建失败——`config.packages` 和 `config.build_script` 依赖的外部域名必须加入 `allowed_hosts` 或开启 `allow_package_managers`，否则无法拉取依赖。受限网络环境无法预构建时返回 400 `InvalidParameter.LimitedNetworkSnapshotUnsupported`。
+
+## 下一步
+
+环境配好后，可以创建沙箱实例来跑代码。详见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。
+
 <a id="doc-2553722"></a>
 
 ---
@@ -2775,7 +2858,7 @@ curl -sS --fail-with-body -X DELETE \
 
 ## 环境模板
 
-创建云环境时，可以通过 `config.template_id` 选择环境模板。未配置时默认使用 `base`。
+创建云环境时，可以通过 `config.template_id` 选择镜像类别（`base` 或 `browser`），未配置时默认使用 `base`。这里的取值是镜像类别，不是预置场景模板 ID；预置场景模板的选择见 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment#create-environment)。
 
 | 用户场景                                                 | 推荐模板  | 模板说明                                                                                                |
 | -------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------- |
@@ -2958,6 +3041,12 @@ Agent 在沙箱中读写文件时应遵循以下规则，避免误改只读资�
 
 - **产物路径回报**：如生成了最终交付文件，在最终响应中告知用户对应的文件路径。
 
+## 下一步
+
+- **预置模板**：可直接用于创建沙箱实例的预置模板，见 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment) 中的预置模板列表。
+
+- **沙箱实例使用**：创建和管理沙箱实例，见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。
+
 <a id="doc-2553723"></a>
 
 ---
@@ -2973,6 +3062,8 @@ Session 是托管 Agent 在某个 Environment 中跑某个 Agent 的一次实例
 1. **先创建，再发送首个事件**：创建 Session 时配置沙箱、绑定 Agent 与 Environment，此时 Agent **不**开始任何工作；随后通过 `user.message` 事件把任务交给 Agent，Session 进入 `running` 状态开始执行。
 
 2. **创建时一并发送初始事件**：在创建请求中传入 `initial_events`，服务端在创建完成后按顺序投递事件并启动 Agent，无需再次调用发送事件接口。
+
+创建 Session 时，Agent 和 Environment 都可以引用已有资源、引用并覆写，或直接内联创建（零资源创建）；Agent 和 Environment 的输入方式互不影响。
 
 ## 准备工作
 
@@ -2990,11 +3081,19 @@ Session 是托管 Agent 在某个 Environment 中跑某个 Agent 的一次实例
 
 ## 创建 Session
 
-创建 Session 必需两个上游资源 ID：
+创建 Session 时，Agent 和 Environment 可分别选择以下输入方式，Agent 和 Environment 的输入方式互不影响：
 
-- **Agent ID**：由 [定义 Agent](https://ark.volcengine.com/region:cn-beijing/docs/define-agent) 创建后获得，形如 `agent-20260701120000-xxxxx`。
+| 输入方式                        | 常用场景                                            | 说明                                                                                         |
+| ------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| 引用已有 Agent 和 Environment   | 已有可复用的 Agent 和 Environment，常规创建 Session | 直接使用已有资源，不修改原资源                                                               |
+| 引用并覆写 Agent 和 Environment | 单次任务需要不同的模型、系统提示词、工具或环境依赖  | 以已有资源为基础，只修改本次 Session 的配置，不改原资源                                      |
+| 内联创建 Agent 和 Environment   | 首次接入、动态创建 Agent，或暂无可用资源            | 随本次 Session 新建 Agent 和 Environment，删除 Session 不会删除新创建的 Agent 和 Environment |
 
-- **Environment ID**：由 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment) 创建后获得，形如 `env-20260701120000-xxxxx`。
+Agent 可引用 [定义 Agent](https://ark.volcengine.com/region:cn-beijing/docs/define-agent) 创建的 Agent ID，形如 `agent-20260701120000-xxxxx`。运行环境可按以下任一方式指定：
+
+- **Environment ID**：可传 [配置云环境](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment) 创建后的 Environment ID，形如 `env-20260701120000-xxxxx`；也可传预置场景模板 ID，形如 `env_preset_code-runner`。两者都通过请求体的 `environment_id` 传入，后端先按用户 Environment 查找，找不到再按共享预置模板解析。
+
+- **独立沙箱实例 ID**：如需绑定已创建的独立沙箱实例，通过请求体的 `sandbox.sandbox_id` 传入；此时不能再传 `environment_id`、`environment` 或 `resources`。详见 [绑定到 Session](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview#bind-to-session)。
 
 ### 使用 Agent 最新版本（推荐入门）
 
@@ -3051,6 +3150,79 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions \
 ```
 
 固定版本后，即使该 Agent 后续发布了新版本，本 Session 仍按 `version: 1` 的行为运行。这让你可以分阶段灰度推出新版本，而不影响存量 Session 的行为一致性。
+
+## 零资源创建 Session（可选）
+
+账号下还没有可复用的 Agent 或 Environment，或本次调用希望一次创建可长期复用的 Agent 和 Environment 时，可以使用零资源创建：在[创建会话请求](https://ark.volcengine.com/region:cn-beijing/docs/create-session-api)中直接提交 Agent 和 Environment 的创建配置。
+
+服务端先创建这两个资源，再用它们创建 Session，并在响应中通过 `created_resources` 返回本次新建的资源 ID。
+
+以下示例同时内联创建 Agent 和 Environment：
+
+**Curl**
+
+```Bash
+curl https://ark.cn-beijing.volces.com/api/v3/sessions \
+  -H "Authorization: Bearer $ARK_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent": {
+      "name": "repo-reviewer",
+      "model": {
+        "id": "<MODEL_ID>"
+      },
+      "system": "Review the repository and report correctness risks."
+    },
+    "environment": {
+      "name": "repo-review-runtime",
+      "config": {
+        "type": "cloud",
+        "networking": {
+          "type": "unrestricted"
+        }
+      }
+    }
+  }'
+```
+
+响应中的关键字段如下：
+
+```json
+{
+  "id": "sesn-20260715083012-xxxxx",
+  "type": "session",
+  "status": "idle",
+  "agent": {
+    "id": "agent-20260715083012-xxxxx",
+    "type": "agent",
+    "version": 1
+  },
+  "environment_id": "env-20260715083012-xxxxx",
+  "created_resources": {
+    "agent": {
+      "id": "agent-20260715083012-xxxxx",
+      "version": 1
+    },
+    "environment": {
+      "id": "env-20260715083012-xxxxx"
+    }
+  }
+}
+```
+
+内联创建遵循以下规则：
+
+- **不要传引用字段**：内联创建的 `agent` 对象只包含创建配置，不传 `id`、`version`、`agent_id`、`agent_version` 或任何 `type` 字段；内联创建的 `environment` 对象只包含 `name` 和 `config`，不能同时传 `environment_id`。混用时请求会失败，具体错误码以服务端返回为准。
+
+- **可以只创建一种资源**：Agent 和 Environment 可以分别选择内联创建、引用或覆写。只内联创建其中一种时，`created_resources` 只返回实际创建的子项。
+
+- **常用可选字段**：`name` 和 `model` 必填；`system`、`tools`、`mcp_servers`、`skills` 可选。省略 `tools` 时，新 Agent 默认启用工具集 `agent_toolset_20260701`；传入 `[]` 时不启用任何工具。
+
+- **新创建的 Agent 和 Environment 可长期复用**：可以在控制台、Agent 列表和 Environment 列表中查询，也可以用于创建其他 Session。删除本 Session 不会删除它们。
+
+- **失败处理**：参数、权限、配额或 `initial_events` 校验失败时不会创建任何资源；创建过程中失败时，服务端会清理本次请求已创建的资源。非空 `initial_events` 已受理并启动智能体循环后，后续运行失败不会删除已创建的 Agent 和 Environment。
+
+内联创建可以和 `initial_events` 组合，在一次请求中完成资源创建和任务提交。
 
 ## 创建时发送初始事件（可选）
 
@@ -3860,6 +4032,8 @@ curl "https://ark.cn-beijing.volces.com/api/v3/sessions?agent_id=agent-202607011
 
 归档前，确保 Session 处于 `idle`。如果 Session 正在运行，先发送中断事件，并等待当前任务结束。即使 Session 已经空闲，服务端检测到状态为 `queued`（排队中）或 `running`（运行中）的工具任务时，也会拒绝归档；请等待工具任务结束或取消工具任务后重试。
 
+如果 Session 绑定了独立沙箱实例，归档时须在请求体的 `sandbox.sandbox_id` 中传入当前绑定的实例 ID。以下示例适用于未绑定独立沙箱实例的 Session。
+
 ```Bash
 curl -sS --fail-with-body \
   "https://ark.cn-beijing.volces.com/api/v3/sessions/<SESSION_ID>/archive" \
@@ -3878,7 +4052,9 @@ curl -sS --fail-with-body \
 
 > **注意**
 
-> **删除 Session 操作不可逆。** 删除会永久移除 Session 记录、所有事件和关联沙箱。`status` 为 `idle`（空闲）或 `terminated`（已终止）的 Session 可以直接删除。其他状态会返回 `InvalidAction`。如果 `status` 为 `running`（运行中），先发送 [中断事件](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream)，等待 `status` 恢复为 `idle` 后再删除。
+> **删除 Session 操作不可逆。** 删除会永久移除 Session 记录、所有事件和 Session 内置沙箱。如果 Session 绑定了独立沙箱实例，删除 Session 只会解除绑定，不会删除实例。
+
+> `status` 为 `idle`（空闲）或 `terminated`（已终止）的 Session 可以直接删除。其他状态会返回 `InvalidAction`。如果 `status` 为 `running`（运行中），先发送 [中断事件](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream)，等待 `status` 恢复为 `idle` 后再删除。
 
 **Curl**
 
@@ -3892,13 +4068,14 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions/sesn-20260701120100-klmno
 
 Session 资源记录、完整事件、Trace 记录、图片和视频等媒体数据、沙箱状态以及 Agent 产物使用独立的保留策略。归档只改变 Session 的可用性和运行资源状态，不会统一延长这些数据的保留期：
 
-| 对象                             | 默认保留与恢复规则                                                                                                                        | 归档 Session 后                                                      | 删除 Session 后                                                               |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Session 资源记录                 | 除非显式删除，否则持续保留                                                                                                                | Session 配置记录仍可查询                                             | 资源记录不可再查询                                                            |
-| Session 事件历史                 | 每条已持久化的完整事件默认保留 6 个月；`event_start` 和 `event_delta` 预览帧不写入历史                                                    | 继续按原保留期保存，不因归档延长                                     | 该 Session 的事件全部删除                                                     |
-| Trace 记录和图片、视频等媒体数据 | 分别遵循对应功能的保留期限                                                                                                                | 继续按各自保留期限处理，归档不会将这些数据改为永久保留               | 删除 Session 不表示外部存储中的相关数据会立即清理，仍以对应功能的保留规则为准 |
-| 沙箱状态                         | Session 处于 `idle` 且尚未终止时，可以恢复文件系统、已安装软件包和沙箱中的临时文件。Session 连续处于 `idle` 达到 21 天后进入 `terminated` | Session 进入 `terminated`，平台开始回收运行资源                      | 关联沙箱及其中的临时状态被清理                                                |
-| Agent 产物                       | 方舟默认存储只用于临时保存关联产物；写入自有 TOS Bucket 的对象遵循你配置的 Bucket 生命周期                                                | 默认存储中的关联产物随运行资源回收；自有 TOS Bucket 中的对象不受影响 | 默认存储中的关联产物被清理；自有 TOS Bucket 中的对象不受影响                  |
+| 对象                             | 默认保留与恢复规则                                                                                                                                                                         | 归档 Session 后                                                      | 删除 Session 后                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Session 资源记录                 | 除非显式删除，否则持续保留                                                                                                                                                                 | Session 配置记录仍可查询                                             | 资源记录不可再查询                                                            |
+| Session 事件历史                 | 每条已持久化的完整事件默认保留 6 个月；`event_start` 和 `event_delta` 预览帧不写入历史                                                                                                     | 继续按原保留期保存，不因归档延长                                     | 该 Session 的事件全部删除                                                     |
+| Trace 记录和图片、视频等媒体数据 | 分别遵循对应功能的保留期限                                                                                                                                                                 | 继续按各自保留期限处理，归档不会将这些数据改为永久保留               | 删除 Session 不表示外部存储中的相关数据会立即清理，仍以对应功能的保留规则为准 |
+| Session 内置沙箱                 | Session 处于 `idle` 且尚未终止时，可以恢复文件系统、已安装软件包和沙箱中的临时文件。Session 连续处于 `idle` 达到 21 天后进入 `terminated`                                                  | Session 进入 `terminated`，平台开始回收运行资源                      | 内置沙箱及其中的临时状态被清理                                                |
+| 独立沙箱实例                     | 实例按自己的到期设置（`ttl_seconds` 或 `expires_at`）和 `expiration_policy` 管理。详情请参见 [配置沙箱实例](https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview)。 | 不因 Session 归档而回收                                              | 只解除与该 Session 的绑定，不删除实例                                         |
+| Agent 产物                       | 方舟默认存储只用于临时保存关联产物；写入自有 TOS Bucket 的对象遵循你配置的 Bucket 生命周期                                                                                                 | 默认存储中的关联产物随运行资源回收；自有 TOS Bucket 中的对象不受影响 | 默认存储中的关联产物被清理；自有 TOS Bucket 中的对象不受影响                  |
 
 > **数据保留提示**
 
@@ -3906,7 +4083,7 @@ Session 资源记录、完整事件、Trace 记录、图片和视频等媒体数
 
 - > **长期保存 Agent 产物**：如果需要长期保留 Agent 产物，在方舟默认存储中的关联产物被清理前，将产物写入自有 TOS Bucket；如果还需要保留事件记录，也要在事件到期前保存到自己的存储。产物存储的配置方法，详情请参见 [配置产物存储](https://ark.volcengine.com/region:cn-beijing/docs/configure-cloud-environment#configure-output-storage)。
 
-- > **延长沙箱状态保留期**：如果需要继续保留沙箱状态，在当前 21 天保留期到期前发送一条 `content` 非空的 `user.message`。Session 完成本轮任务并再次进入 `idle` 后，平台重新计算 21 天保留期。省略 `content` 或传入空数组不会刷新保留期。
+- > **延长 Session 内置沙箱状态保留期**：在当前 21 天保留期到期前发送一条 `content` 非空的 `user.message`。Session 完成本轮任务并再次进入 `idle` 后，平台重新计算 21 天保留期。省略 `content` 或传入空数组不会刷新保留期。
 
 <a id="doc-2553725"></a>
 
@@ -3954,6 +4131,8 @@ Session 资源记录、完整事件、Trace 记录、图片和视频等媒体数
 
 > **不要先发送消息再建立 SSE。** SSE 只推送连接建立后产生的事件。先发送消息再建立 SSE，会漏掉连接建立前产生的实时事件，客户端还需要查询历史事件补齐。
 
+> 调用 [创建会话](https://ark.volcengine.com/region:cn-beijing/docs/create-session-api) 接口并通过 `initial_events` 提交首个任务时，事件在创建响应返回前已开始投递，同样需要通过事件流接收，并补查建连前已产生的事件。
+
 正常完成一轮任务时，事件按以下顺序流转：
 
 ![图片](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/managed-agent/session-turn-event-sequence.svg)
@@ -3966,7 +4145,7 @@ Session 资源记录、完整事件、Trace 记录、图片和视频等媒体数
 
 - 收到 `agent.message` 或 `session.usage` 都不代表本轮结束。客户端继续读取事件，只有 `session.status_idle` 且 `stop_reason.type=end_turn` 表示正常结束。
 
-如需直接复用完整实现，请参见 [运行完整示例](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream#complete-example) 。
+如需直接复用完整实现，请参见 [运行完整示例](https://www.volcengine.com/docs/82379/2553725#complete-example) 。
 
 ## 理解事件通信
 
@@ -4035,7 +4214,7 @@ Session 资源记录、完整事件、Trace 记录、图片和视频等媒体数
 
 - 同一请求的 `content` 数组可混合多个图片、文档或视频块。
 
-- 如需为当前轮次动态追加系统提示词，可在 `events` 数组里 `user.message` 后紧跟一个 `system.message`，详情请参见 [动态系统提示词](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream#dynamic-system-prompt)。
+- 如需为当前轮次动态追加系统提示词，可在 `events` 数组里 `user.message` 后紧跟一个 `system.message`，详情请参见 [动态系统提示词](https://www.volcengine.com/docs/82379/2553725#dynamic-system-prompt)。
 
 ### 常见内容组合示例
 
@@ -4331,7 +4510,7 @@ SSE 接口不支持从断点自动续传。要补齐中断期间产生的事件�
 
 收到 `session.deleted` 表示 Session 已被删除，不属于可恢复的连接中断。此时结束事件流，不要重连或补查历史。
 
-必须先建立新流再查询历史。如果先查历史再重连，历史查询结束到新流建立之间仍会留下新的监听空窗。本页的 [完整示例](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream#complete-example) 实现了该顺序和事件去重。
+必须先建立新流再查询历史。如果先查历史再重连，历史查询结束到新流建立之间仍会留下新的监听空窗。本页的 [完整示例](https://www.volcengine.com/docs/82379/2553725#complete-example) 实现了该顺序和事件去重。
 
 ## 运行完整示例
 
@@ -4704,7 +4883,7 @@ curl https://ark.cn-beijing.volces.com/api/v3/sessions/sesn-20260701120100-klmno
 
 ### 继续使用空闲 Session
 
-在 Session 仍处于 `idle` 且尚未终止时，按 [发送消息](https://ark.volcengine.com/region:cn-beijing/docs/session-event-stream#send-message) 流程发送包含真实任务内容的 `user.message`，Session 会从 `idle` 变为 `running`。
+在 Session 仍处于 `idle` 且尚未终止时，按 [发送消息](https://www.volcengine.com/docs/82379/2553725#send-message) 流程发送包含真实任务内容的 `user.message`，Session 会从 `idle` 变为 `running`。
 
 如果需要继续保留沙箱状态，在当前期限到期前发送一条 `content` 非空的 `user.message`。Session 完成本轮任务并再次进入 `idle` 后，平台重新计算 21 天保留期。省略 `content` 或传入空数组不会刷新保留期。
 
@@ -5988,7 +6167,7 @@ Outcome 支持定义任务验收标准，Agent 自动迭代直到达标。
 
   ![图片](https://arkdocs.tos-cn-beijing.volces.com/flowcharts/managed-agent/coordinator-delegation-result-routing.svg)
 
-本文后续以 `multiagent_20261001` 为例，介绍子 Agent 来源、配置和 Session 管理。若现有 Agent 使用 `coordinator`，迁移限制参见 [从 ](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent#migrate-from-coordinator)[coordinator](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent#migrate-from-coordinator)[ 迁移](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent#migrate-from-coordinator)。
+本文后续以 `multiagent_20261001` 为例，介绍子 Agent 来源、配置和 Session 管理。若现有 Agent 使用 `coordinator`，迁移限制参见 [从 ](https://www.volcengine.com/docs/82379/2553730#migrate-from-coordinator)[coordinator](https://www.volcengine.com/docs/82379/2553730#migrate-from-coordinator)[ 迁移](https://www.volcengine.com/docs/82379/2553730#migrate-from-coordinator)。
 
 ## 使用场景
 
@@ -6285,7 +6464,7 @@ printf 'Main Agent version: %s\n' "$COORDINATOR_AGENT_VERSION"
 
 - 使用 `multiagent_20261001` 后不能切换回 `coordinator`。如需改为单 Agent，传入 `multiagent: null` 清空配置。
 
-- 更新 Agent 只生成新版本，不会改变已有 Session。需要让已有 Session 使用新配置时，参见 [升级 Session 配置](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent#upgrade-session-config)。
+- 更新 Agent 只生成新版本，不会改变已有 Session。需要让已有 Session 使用新配置时，参见 [升级 Session 配置](https://www.volcengine.com/docs/82379/2553730#upgrade-session-config)。
 
 创建或更新完成后，调用 [查询智能体详情](https://ark.volcengine.com/region:cn-beijing/docs/get-agent-api) 检查以下内容：
 
@@ -6599,7 +6778,7 @@ session.status_idle
 
 Session 以 `end_turn` 结束后，可以继续向同一 Session 发送新的 `user.message`。消息仍发送给主 Agent。在任务中说明要继续处理的角色、已有结果和新增要求，主 Agent 可以复用原 Thread，也可以创建新的 Thread。
 
-使用 `multiagent_20261001` 时，可以复用已有子 Agent Thread。任务接受、结果回投和父 Thread 唤醒规则参见 [选择协作模式](https://ark.volcengine.com/region:cn-beijing/docs/multi-agent#choose-collaboration-mode)。
+使用 `multiagent_20261001` 时，可以复用已有子 Agent Thread。任务接受、结果回投和父 Thread 唤醒规则参见 [选择协作模式](https://www.volcengine.com/docs/82379/2553730#choose-collaboration-mode)。
 
 同一个任务建议始终使用同一个 Session，以保留上下文。需要隔离新任务、变更 Environment，或让所有 Thread 统一使用一套新配置时，再创建新 Session。
 

@@ -23,7 +23,13 @@ def command(args):
     return result
 
 
-def review_file(video, requirements, client=None):
+def direction_from_plan(plan):
+    return {"objective": plan["brief"].get("objective"),
+            "shots": [{"id": shot.get("id"), "purpose": shot["purpose"]}
+                      for shot in plan.get("shots", []) if shot.get("purpose")]}
+
+
+def review_file(video, requirements, client=None, *, direction=None):
     client = client or Client()
     config = load(REVIEWER_CONFIG)
     video = Path(video).resolve()
@@ -31,7 +37,7 @@ def review_file(video, requirements, client=None):
     duration = float(probe["format"]["duration"])
     audio_present = any(s["codec_type"] == "audio" for s in probe["streams"])
     digest = hashlib.sha256(video.read_bytes()).hexdigest()
-    cache_key = hashlib.sha256(json.dumps({"video_sha256": digest, "requirements": requirements, "config": config,"scope_version":4}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    cache_key = hashlib.sha256(json.dumps({"video_sha256": digest, "requirements": requirements, "direction": direction, "config": config, "scope_version": 5}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     cache = PRIVATE/"reviews"/(cache_key+".json")
     existing = load(cache)
     if existing and existing.get("coverage_complete") is True:
@@ -75,6 +81,9 @@ def review_file(video, requirements, client=None):
                   "收尾可以有阅读和听解说的停留；根据其叙事作用评价，不能仅凭尾段无位移就判整片没有动画。"
                   "没有提供工程包、字体或交付文件，不能把这些未提供的审查输入作为成片缺陷。"
                   "不要把仅凭听觉猜测的物体认作画面事实，不凭波形声称听过，不把2fps采样称为逐帧检查。")
+            if direction:
+                prompt += ("。导演意图供观察参考，仅把实际要求列入 checks。在 observations 记录片段内可见或可听的证据及时间点。"
+                           "局部片段无法判定全片效果时写入 uncertainty。导演意图：" + json.dumps(direction, ensure_ascii=False))
             content.append({"type": "input_text", "text": prompt})
             response = client.request("POST", "/responses", {"model": config["model"], "thinking": {"type": "disabled"},
                 "input": [{"role": "user", "content": content}], "max_output_tokens": 4096}, timeout=120)
@@ -108,7 +117,7 @@ def review_session_file(client, session, basename, expected_hash, plan):
         raise ValueError("Review accepts a registered video basename, never arbitrary paths or URLs")
     if getattr(type(client), "artifact_path", None):
         video = client.artifact_path(basename, expected_hash)
-        return review_file(video, plan["brief"]["mandatory_requirements"], client)
+        return review_file(video, plan["brief"]["mandatory_requirements"], client, direction=direction_from_plan(plan))
     for record in output_records(client, session):
         if record.get("filename") != basename or record.get("status") != "active":
             continue
@@ -125,7 +134,7 @@ def review_session_file(client, session, basename, expected_hash, plan):
                     target.write(block)
             if hashlib.sha256(video.read_bytes()).hexdigest() != expected_hash:
                 continue
-            return review_file(video, plan["brief"]["mandatory_requirements"], client)
+            return review_file(video, plan["brief"]["mandatory_requirements"], client, direction=direction_from_plan(plan))
     raise ValueError("Publish the current video to the session output store and supply its exact SHA-256 first")
 
 
@@ -133,6 +142,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video", type=Path); parser.add_argument("manifest", type=Path); parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    report = review_file(args.video, json.loads(args.manifest.read_text())["brief"]["mandatory_requirements"])
+    plan = json.loads(args.manifest.read_text())
+    report = review_file(args.video, plan["brief"]["mandatory_requirements"], direction=direction_from_plan(plan))
     save(args.output, report)
     print(json.dumps(report, ensure_ascii=False))

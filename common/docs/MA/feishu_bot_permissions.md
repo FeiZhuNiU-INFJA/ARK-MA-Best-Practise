@@ -1,6 +1,6 @@
 # 飞书 Bot 权限说明（Topicx 权限并集 + API + 错误码）
 
-> 核对日期：2026-11-27。IM 权限、事件和错误码已对照官方 Markdown；项目权限基线同时对照注册脚本。
+> 核对日期：2026-12-01。7 份 IM 权限、事件原文均无变化；项目权限基线同时对照注册脚本。
 
 > 面向 Topicx 统一入口（Topic5 营销复盘 + Topic6 热点周报），并兼顾 digital-employee
 > 与 customer-a demo，梳理应用实际调用的飞书 OpenAPI 权限、事件与回调、用户 OAuth

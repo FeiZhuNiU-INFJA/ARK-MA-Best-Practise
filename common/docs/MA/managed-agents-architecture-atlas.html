@@ -482,7 +482,7 @@
     <aside class="side-panel">
       <p class="section-kicker" id="view-kicker">系统模型</p>
       <h1 id="view-title">一个 Session，组装全部能力</h1>
-      <p class="view-summary" id="view-summary">Agent 定义怎么做，Environment 决定运行模式与基础工具位置，Session 把凭据、资源和任务组合成一次隔离运行。</p>
+      <p class="view-summary" id="view-summary">Agent 定义怎么做，Session 选择 Environment 内置沙箱或绑定独立沙箱，并组合凭据、资源与任务。</p>
       <section class="side-section" id="filter-section">
         <h2>关系筛选</h2>
         <div class="filter-list" id="relationship-filters"></div>
@@ -510,7 +510,7 @@
       </section>
       <section class="side-section baseline-section">
         <h2>内容基线</h2>
-        <p class="view-summary"><code>火山方舟_ManagedAgents_docs.md</code><br>校对日期：2026-11-27 · 19 页<br>另核对 Agent API、自托管与上下文压缩文档</p>
+        <p class="view-summary"><code>火山方舟_ManagedAgents_docs.md</code><br>校对日期：2026-12-01 · 19 页<br>另核对 Agent / Session API、独立沙箱、自托管与上下文压缩文档</p>
       </section>
     </aside>
 
@@ -573,6 +573,8 @@
       overview: ["概述与基本概念", "https://docs.volcengine.com/docs/82379/2553713?lang=zh"],
       agent: ["Agent", "https://docs.volcengine.com/docs/82379/2553716?lang=zh"],
       agentApi: ["创建智能体 API", "https://ark.volcengine.com/region:cn-beijing/docs/create-agent-api"],
+      sessionApi: ["创建会话 API", "https://ark.volcengine.com/region:cn-beijing/docs/create-session-api"],
+      sandboxInstance: ["配置沙箱实例", "https://ark.volcengine.com/region:cn-beijing/docs/sandbox-instance-overview"],
       iam: ["使用 IAM 管理权限", "https://ark.volcengine.com/region:cn-beijing/docs/use-iam-to-manage-permissions"],
       skills: ["Skills", "https://docs.volcengine.com/docs/82379/2553717?lang=zh"],
       mcp: ["MCP", "https://docs.volcengine.com/docs/82379/2553718?lang=zh"],
@@ -599,9 +601,9 @@
       agent: { name:"Agent", kind:"版本化定义", plane:"控制面", summary:"定义模型、System Prompt、上下文压缩、Skills、Tools、MCP 和多智能体关系，是多个 Session 复用的能力模板；也可在创建单个 Session 时形成覆写快照。", owner:"平台资源", createdWhen:"设计能力时", boundWhen:"创建 Session 时引用或覆写", mutable:"更新产生新版本；可归档后只读保留", scope:"多个 Session 复用", retention:"独立于 Session", facts:["稳定 Agent ID 下维护递增版本，更新必须携带当前 version；版本冲突时重新查询并合并，不要只递增本地版本号。","归档后不能更新或创建新 Session，配置和历史版本仍可查询；已有 Session 继续使用快照。","一个 Session 绑定一个顶层 Agent 快照；协调器可配置最多 20 个子 Agent。","agent_with_overrides 可按 Session 覆写 system、model、tools、skills、mcp_servers、multiagent 与 context_management。","base_agent 默认 ark_agent_preview；Seedance Managed Agent 使用 ultra_vision_agent_preview，需开通权限并选择兼容模型；创建后不能修改基础类型。"], pitfalls:["存在 running 关联 Session 时，删除 Agent 前应先结束或中断任务。","context_management: [] 不是关闭自动压缩，而是清除自定义策略并回到平台默认行为。","主 Agent 省略或清空 tools 会回退为启用全部基础工具。"], sources:["agent","agentApi","skills","tools","start","compaction"] },
       skills: { name:"Skills", kind:"能力包", plane:"控制面", summary:"为 Agent 提供可复用的领域知识、流程和最佳实践，运行时只读挂载到 /mnt/skills。", owner:"平台或团队", createdWhen:"沉淀方法时", boundWhen:"Agent 定义时引用", mutable:"自定义 Skill 可发新版本", scope:"随 Agent 配置", retention:"独立资源", facts:["支持 SkillHub 预置与自定义 Skill。","单个 Agent 最多配置 50 个 Skills。","挂载目录对 Agent 只读。"], pitfalls:["一次性任务应通过 Session 事件传入，不应写进 Skill。"], sources:["skills","sandbox"] },
       tools: { name:"Tools", kind:"执行能力", plane:"控制面", summary:"让 Agent 操作文件、执行命令、访问网页、生成视觉内容或调用业务操作；工具范围、执行方与权限策略在 Agent 定义中配置。", owner:"方舟或业务方", createdWhen:"定义 Agent 时", boundWhen:"Session 使用 Agent 快照", mutable:"更新 Agent 后需新建或升级 Session", scope:"基础 / 多模态 / MCP / 自定义", retention:"随 Agent 版本", facts:["新建 Agent 使用基础工具集 agent_toolset_20260916；历史版本仅兼容已有配置。","自托管只把主 Agent 的 bash、read、write、edit、glob、grep 交给企业 Worker。","web_fetch、web_search、多模态与 MCP 在云和自托管环境都由方舟执行；自定义工具由业务应用执行。","云环境中可恢复的过长纯文本结果会保存到当前 Session 沙箱文件，事件只返回摘要；Agent 可用 read 或 grep 继续读取。","基础工具集省略 permission_policy 时默认 always_allow；MCP 显式 default_config 但省略策略时默认 always_ask。"], pitfalls:["permission_policy 只决定是否需要业务确认，不改变工具执行方。","工具结果摘要里的沙箱路径只供当前 Session 的 Agent 使用，客户端无需读取或转存。","空 tools 只清空保存配置，主 Agent 运行时仍回退启用全部基础工具。","业务数据不能进入方舟多模态链路时，应关闭多模态工具集。"], sources:["tools","permissions","selfhosted"] },
-      environment: { name:"Environment", kind:"运行模板", plane:"控制面", summary:"选择云托管或自托管模式；cloud 配置环境模板、资源规格、出网、预构建、变量、启动脚本与产物存储。多个 Session 可复用准备好的依赖与文件，运行实例仍彼此隔离。", owner:"平台资源", createdWhen:"准备运行环境时", boundWhen:"创建 Session 时引用或覆写", mutable:"可更新，无内建版本；可归档", scope:"多个 Session 复用", retention:"独立于 Session", facts:["config.template_id 默认 base；browser 在基础能力上额外预置浏览器运行依赖。","config.spec 默认 1x；1x / 2x / 4x / 8x 对应 2 / 4 / 8 / 16 vCPU 与 4 / 8 / 16 / 32 GiB 内存。","config.packages 在预构建阶段安装固定依赖；config.build_script 在安装完成后执行，准备后续 Session 可复用的文件、缓存与构建产物。","config.setup_script 在每个 Session 启动时执行，用于目录、运行时数据、环境变量和 Session 文件的准备。","云环境出网可选 unrestricted 或 limited；limited 只允许显式域名和平台运行必需规则。","allowed_hosts 最多 64 个域名，只接受裸域名或最左侧通配符；allow_package_managers 单独控制软件源放行。","更新 Environment 后，只有之后创建或升级的 Session 使用新配置；已有 Session 继续使用冻结快照。","自托管 Environment 只改变主 Agent 的 Bash 与文件工具执行位置，不改变其他工具执行方。","environment_with_overrides 可按 Session 覆写 networking、packages、env、setup_script 与产物存储。","归档只改变模板可用性，不迁移或备份沙箱、默认产物或自有 TOS 对象。"], pitfalls:["cloud 的 networking、template_id、spec、packages、build_script、env、setup_script、tos 不适用于 self_hosted；创建或更新自托管环境时只传 config.type: self_hosted。","不要在 setup_script 中安装跨 Session 固定依赖，否则每次启动都会重复安装；依赖写 packages，编译与缓存生成写 build_script。","完整 config 超过当前大小上限时返回 HTTP 400 InvalidParameter；更新按合并后的完整配置校验，上限以错误响应为准。","limited 是失败关闭策略；省略 allowed_hosts 且未开启 allow_package_managers 时，不额外放行外部域名。","allowed_hosts 不能填写 URL、端口、路径、IP 地址或 localhost。","删除 Environment 前必须删除全部关联 Session，包括 terminated 或 archived Session。","Environment 不版本化，频繁更新时应在业务侧记录配置版本。","不要把 Environment 等同于一个正在运行的容器。"], sources:["environment","sandbox","start","selfhosted","tools"] },
-      session: { name:"Session", kind:"运行实例", plane:"运行面", summary:"把一个顶层 Agent、Environment、Vaults 与资源组合成一次隔离运行；可先创建后发送事件，也可通过 initial_events 在创建时直接启动。", owner:"平台资源", createdWhen:"每个任务或会话开始时", boundWhen:"创建即冻结配置快照", mutable:"可更新、升级、归档或删除", scope:"单次隔离运行", retention:"连续空闲 21 天后终止；资源记录持续保留", facts:["initial_events 最多 50 条且当前只支持 user.message；省略或传空数组时 Session 以 idle 创建。","服务端会在创建前校验全部初始事件；任一无效则请求失败且不创建 Session。","非空 initial_events 按请求顺序持久化并启动 Agent；创建响应可能是 running，也可能因同步延迟仍显示 idle。","归档用于释放运行资源但保留配置和历史记录；成功后 idle 变为 terminated 并记录 archived_at。","归档要求 Session idle 且没有 queued/running 工具任务；接口幂等。","归档后不能更新、升级或写入事件；事件、Trace 与媒体仍按原 TTL 到期。","连续 idle 达到 21 天后 terminated；到期前提交 content 非空的 user.message，任务完成并再次 idle 后重新计算 21 天。","删除仅允许 idle 或 terminated，会永久移除 Session 记录、事件和关联沙箱。"], pitfalls:["initial_events 的创建响应不回显事件，启动与持久化结果应从事件列表或后续 Session 状态确认。","归档不等于永久保存，也不会延长事件、Trace 或媒体数据保留期。","归档会回收默认存储关联产物；自有 TOS 对象不受影响。","空 content 的 user.message 不会刷新沙箱保留期。","session.usage 与 idle 状态都不是单独的成功判据。"], sources:["start","session","events","files"], engineering:"生产接入通常需要在业务库维护“终端会话 → session_id”的映射，MA 不替业务方维护渠道会话关系。" },
-      sandbox: { name:"Cloud Sandbox", kind:"方舟托管沙箱", plane:"运行面", summary:"cloud Environment 下，每个 Session 获得独立 Linux 实例，使用所选模板、规格及预构建内容，由方舟执行内置工具并维护沙箱状态。", owner:"方舟托管", createdWhen:"Session 初始化/恢复时", boundWhen:"Environment 类型为 cloud", mutable:"Session 内可读写允许目录", scope:"单个 Session", retention:"随 Session 快照与终止策略", facts:["Ubuntu 22.04 LTS / x86_64，磁盘约 10 GiB；CPU 与内存由 config.spec 选择，默认 1x（2 vCPU / 4 GiB）。","base 和 browser 都预置常见语言、包管理器、数据库客户端、命令行工具，以及音视频、图片、Office、PDF、OCR 与 LaTeX 工具及中英文字体。","browser 额外预置 Chromium、Playwright、playwright-cli、浏览器系统依赖和常用中文字体；base 未预装浏览器运行依赖。","文档与媒体工具包括 ffmpeg / ffprobe、ImageMagick、Pandoc / LibreOffice、Poppler / qpdf、Tesseract 与 pdflatex / xelatex / latexmk。","/workspace 可读写，AGENTS.md 只读。","/mnt/memory、/mnt/skills、/mnt/session/uploads 只读。","/mnt/session/outputs 与 storage 可读写。"], pitfalls:["模板不包含业务代码依赖、私有源依赖或大体积资源；固定版本工具和额外框架需通过 packages 或 build_script 安装。","沙箱无桌面环境，Office 等工具通过命令行或 headless 运行；不预装 Docker CLI 或 daemon。","ImageMagick 保留 PDF / PostScript 安全限制；PDF 文本提取与页面转图片应使用 Poppler。","Environment 预构建内容可复用，不代表 Session 共享运行时文件系统。","自托管模式不会由方舟代管企业 Sandbox。"], sources:["sandbox","environment","session","selfhosted"] },
+      environment: { name:"Environment", kind:"运行模板", plane:"控制面", summary:"选择云托管或自托管模式；cloud 配置镜像类别、规格、出网、构建、变量、启动脚本与产物存储。可从预置场景模板开始；Session 内置沙箱彼此隔离，独立实例可由多个 Session 绑定共享。", owner:"平台资源", createdWhen:"准备运行环境时", boundWhen:"创建 Session / 独立沙箱时引用，或随 Session 内联创建", mutable:"用户 Environment 可更新、归档；预置模板版本只读", scope:"多个 Session 或沙箱实例复用", retention:"独立于 Session", facts:["config.template_id 是镜像类别，只取 base / browser；默认 base。","env_preset_code-runner、browser-ops、media-studio、data-analysis、feishu-office 是预置场景模板，包含镜像、规格、依赖与网络等完整配置。","Session 的 environment_id 接受用户 Environment ID 或 env_preset_ 模板 ID，冻结实际版本与配置。","config.spec 默认 1x；1x / 2x / 4x / 8x 对应 2 / 4 / 8 / 16 vCPU 与 4 / 8 / 16 / 32 GiB 内存。","packages → build_script 生成预构建快照；固定版本依赖且无 build_script 的静态快照有效期为最后使用时间 + 120 小时，动态快照为创建后 24 小时。","可通过 POST /environments/{id}/builds 异步构建，并查询构建历史直到 succeeded / failed；失败不会撤销此前成功的构建结果。","setup_script 在每个 Session 内置沙箱启动时准备本次任务数据，不代替依赖预构建。","云环境出网可选 unrestricted / limited；allowed_hosts 最多 64 个域名，allow_package_managers 单独控制软件源放行。","更新用户 Environment 后，之后创建或升级的 Session 使用新配置；已有 Session 保持快照。","自托管 Environment 只改变主 Agent 的 Bash 与文件工具位置。","environment_with_overrides 可按 Session 覆写 networking、packages、env、setup_script 与产物存储。"], pitfalls:["env_preset_ 模板 ID 不能写入 config.template_id；读取模板 data.config 创建 Environment 后，得到的是用户自己的配置。","cloud 的 networking、template_id、spec、packages、build_script、env、setup_script、tos 不适用于 self_hosted。","动态快照到期后，下一个实例首次创建会冷启动并重新构建。","limited 下依赖域名必须放行；受限网络无法预构建时返回 InvalidParameter.LimitedNetworkSnapshotUnsupported。","完整 config 大小上限以当前错误响应为准；allowed_hosts 不接受 URL、端口、路径、IP 或 localhost。","删除用户 Environment 前必须删除全部关联 Session，包括 terminated / archived。","用户 Environment 不版本化；预置场景模板可以用 template_version 固定版本，两者不能混为一谈。"], sources:["environment","sandbox","start","sessionApi","sandboxInstance","selfhosted","tools"] },
+      session: { name:"Session", kind:"运行实例", plane:"运行面", summary:"绑定顶层 Agent，并选择 Environment 内置沙箱或已有独立沙箱。Agent / Environment 可分别引用、覆写或内联创建；initial_events 可在创建时提交首个任务。", owner:"平台资源", createdWhen:"每个任务或会话开始时", boundWhen:"创建即冻结配置快照或记录独立沙箱绑定", mutable:"可更新、升级、归档或删除", scope:"会话上下文独立；沙箱是否共享由绑定方式决定", retention:"内置沙箱连续空闲 21 天后终止；独立沙箱按自身 TTL", facts:["Agent 和 Environment 的引用、覆写、内联创建可独立组合；created_resources 只返回本次新创建的资源。","内联创建先校验参数、权限、配额与 initial_events；创建过程失败会清理本请求已创建的资源，启动后的运行失败则保留资源。","initial_events 最多 50 条且当前只支持 user.message；非空时持久化并启动 Agent，创建响应可能仍暂时显示 idle。","sandbox.sandbox_id 可绑定已有独立实例；不能同时传 environment、environment_id 或 resources。","归档要求 idle 且没有 queued/running 工具任务，成功后 terminated 并记录 archived_at；绑定独立实例时须传当前 sandbox.sandbox_id。","归档后不能更新、升级或写入事件，历史仍按原 TTL 保留。","内置沙箱连续 idle 达到 21 天后终止；到期前发非空 user.message，任务完成后重新计算保留期。","删除仅允许 idle / terminated，移除会话记录、事件与内置沙箱；独立沙箱只解除绑定，不删除实例。"], pitfalls:["内联 Agent 不得混入 id、version、agent_id、agent_version 或任何 type 字段；内联 Environment 不得混入引用 type 或 environment_id。","删除 Session 不删除内联创建的 Agent / Environment，它们可供后续 Session 复用。","initial_events 不回显事件，需从历史补齐建连前的事件。","空 content 不刷新内置沙箱保留期；session.usage 与 idle 状态均不能单独判定成功。","Session 归档或删除不能替代独立沙箱的暂停、到期与删除管理。"], sources:["start","session","sessionApi","sandboxInstance","events","files"], engineering:"业务库仍需维护终端会话到 session_id 的映射；共享沙箱文件不等于共享 Session 对话历史。" },
+      sandbox: { name:"Cloud Sandbox", kind:"内置 / 独立沙箱", plane:"运行面", summary:"内置沙箱由 Session 自动准备与回收；独立沙箱实例由业务方创建、暂停、恢复与删除，多个 Session 可绑定同一实例并共享文件。方舟负责云端 Bash 与文件工具执行。", owner:"方舟托管；独立实例生命周期由业务方管理", createdWhen:"Session 初始化，或先调用 sandbox_instances 创建", boundWhen:"cloud Environment，或 sandbox.sandbox_id", mutable:"允许目录可读写；独立实例可暂停 / 恢复", scope:"内置仅单 Session；独立可绑定多个 Session", retention:"内置连续空闲 21 天；独立默认无活跃会话 24 小时后暂停", facts:["Ubuntu 22.04 LTS / x86_64，磁盘约 10 GiB；默认 1x 为 2 vCPU / 4 GiB。","独立实例创建时 template_id 与 environment_id 互斥；template_id 接受 env_preset_ 场景模板。","独立实例 ttl_seconds 默认 86400，expiration_policy 默认 pause；可改为 delete，ttl_seconds 与 expires_at 互斥。","独立实例空闲计时按无活跃会话计算，任一绑定 Session 活跃时不会因空闲超时暂停。","暂停保留磁盘文件，不保留进程、内存和网络连接；恢复沿用实例 ID，服务和连接需重新建立。","base / browser 都提供媒体、Office、PDF、OCR 与 LaTeX CLI；browser 额外提供 Chromium / Playwright。","内置目录中 /workspace 可读写，AGENTS.md 只读；memory、skills、uploads 只读，outputs 与 storage 可写。"], pitfalls:["Session 内置沙箱不能直接转为独立实例；需先创建独立实例，再让新 Session 绑定。","Session 归档或删除不回收独立实例；实例删除不可恢复，长期内容需自行保留。","多个 Session 绑定同一实例会共享文件，应由业务方管理并发访问；对话历史仍独立。","暂停期间磁盘仍计费；模板不包含业务私有依赖，需 packages / build_script 准备。","自托管企业 Sandbox 与方舟独立云沙箱是不同运行方式。"], sources:["sandbox","sandboxInstance","environment","session","sessionApi","selfhosted"] },
       selfhosted: { name:"Self-hosted", kind:"Worker + 企业 Sandbox", plane:"企业运行面", summary:"自托管 Environment 让企业 Worker 执行主 Agent 的 Bash 与文件工具；其他工具和 AgentLoop 仍按各自责任方运行。企业自行准备输入、运行配置与产物转存。", owner:"业务方", createdWhen:"需要访问企业内网或自有算力时", boundWhen:"Environment 选择自托管", mutable:"Worker 与 Sandbox 独立部署升级", scope:"主 Agent 的六个企业侧工具", retention:"企业自行管理", facts:["Worker 只承接主 Agent 的 bash、read、write、edit、glob、grep。","Worker 负责 Poll / Ack Work，建立专用 SSE，并用 Heartbeat 维持租约。","执行完成后通过 user.tool_result 关联 tool_use_id 回传。","Web、多模态和 MCP 仍由方舟执行；自定义工具仍由业务应用执行。","自托管 Session 不支持 resources 挂载 Files、Memory Store 或 TOS；输入、依赖、变量、网络与产物存储由企业自行管理。","Worker 使用标准方舟 API Key，权限不会自动限制为单个 Environment。","认领后的 Work 因心跳租约到期而停止时，不会自动重新分配；原 Worker 可用与 Ack 相同的非空 Worker ID 恢复心跳。"], pitfalls:["子 Agent 不通过企业 Worker 执行这六个工具。","业务应用不直接调用 Work API，领取任务是 Worker 的职责。","模型循环、Session 状态及方舟侧工具仍在方舟，并非整套 MA 搬到企业侧。","MA_ENVIRONMENT_ID 只是定位 Work Queue，不是凭证权限边界；多实例需独立且稳定的 Worker ID。","服务端 Tool Result 幂等不保证本地工具只执行一次；恢复时需用执行账本防止重复操作。"], sources:["selfhosted","selfhostedConfig","tools","events"] },
       events: { name:"Events / SSE", kind:"通信与历史", plane:"运行面", summary:"应用与 Agent 之间的原子消息。Session 流负责全局观察与外部处理，Thread 流负责还原子 Agent 的完整执行过程；用量需区分详情接口、累计事件和单次请求 Span。", owner:"Session", createdWhen:"任务交互时", boundWhen:"按 session_id / session_thread_id 读写", mutable:"只增不删", scope:"Session 层事件 + 各 Thread 完整事件", retention:"完整事件默认 6 个月", facts:["先建立 SSE 并等待 : ready，再发送事件；initial_events 是无法提前订阅的例外。","Session 流包含主线程事件、子线程创建与状态、协作消息，以及子 Agent 需要客户端处理的工具调用。","子 Agent 的思考、普通回复、工具结果、Span 和预览帧需通过 Thread 事件接口查询。","断线后先补齐 Session 层事件；还原子线程时按 session_thread_id 查询并按事件 ID 去重。","Session 每次进入 idle 前依次返回 session.thread_status_idle、session.usage 和 session.status_idle。","session.usage 是累计快照，本轮增量与上一次快照相减；最新累计 usage / stats 查询 Session 详情，按线程排查则查询 Thread 详情。","input_tokens 包含缓存读取和写入；cache_read_input_tokens 与缓存写入量都是其中的明细，不能再与总数相加。","Session 详情 usage.cache_creation.ephemeral_5m_input_tokens 是真实累计写缓存量；为 0 时省略，ephemeral_1h_input_tokens 当前不返回。","详情口径的未缓存输入 = input_tokens - cache_read_input_tokens - cache_creation.ephemeral_5m_input_tokens（省略的 5m 写入量按 0）。","span.model_request_end.model_usage.cache_creation_input_tokens 是单次请求真实写缓存量；未写入时返回 0。","active_seconds 仅在 running 回到 idle 或 terminated 时累加；当前仍在运行的时间暂不计入。"], pitfalls:["session.usage 事件的 cache_creation.ephemeral_1h_input_tokens 和 ephemeral_5m_input_tokens 当前固定为 0 占位；不能据此判断未写缓存，也不能计算未缓存输入。","session.usage 与对应 idle 的 processed_at 相同；保持服务端顺序，以事件 ID 去重，不要只按时间戳排序或去重。","不要根据相邻事件、Agent 名称或跨流到达时间猜测事件归属。","session.usage、agent.message 或 SSE 关闭都不是本轮结束判据。","收到 session.deleted 后结束事件流，不要重连或补查历史。","参数必须写 event_deltas，不能写 event_deltas[]；未知参数或类型会被静默忽略。"], sources:["events","session","multi"] },
       vault: { name:"Vault / Credential", kind:"凭据隔离", plane:"安全层", summary:"为终端用户保存并隔离 MCP 或环境变量凭据，通过 vault_ids 在 Session 级注入。", owner:"平台安全资源", createdWhen:"用户授权或配置密钥时", boundWhen:"创建 Session 时传 vault_ids", mutable:"密钥可轮换，匹配键与结构字段不可变", scope:"工作空间共享，业务侧映射用户", retention:"独立资源，删除不可恢复", facts:["Vault 与凭据在工作空间内共享，不按 API Key 隔离。","每个 Vault 最多 100 个凭据；多个 Vault 命中时第一个匹配项优先。","MCP OAuth 与环境 OAuth 使用方舟固定且不同的回调地址，业务应用无需自定义 callback URL。","凭据在 Session 使用时重新解析；OAuth 进入过期前 5 分钟窗口可自动刷新。"], pitfalls:["第三方 OAuth 应用必须精确登记完整回调 URL，不能通配域名，也不能混用两类回调地址。","同一 Agent 服务不同用户时，应由业务系统维护用户到 vault_id 的映射。","环境变量凭据仅在沙箱出口替换；依赖密钥本地签名的客户端不适用。"], sources:["vault","mcp"] },
@@ -618,11 +620,11 @@
       {id:"app-session",from:"app",to:"session",type:"control",label:"创建 / 管理",detail:"业务应用通过 API 创建 Session，并保存 session_id 作为后续事件、状态和文件操作入口。"},
       {id:"app-events",from:"app",to:"events",type:"runtime",label:"发送 / 订阅",viaY:380,detail:"应用先建立 SSE 等待 ready，再发送 user.* 事件；断线后新建流并补查历史。"},
       {id:"agent-session",from:"agent",to:"session",type:"control",label:"agent",viaY:290,sourceSide:"left",detail:"Session 可引用 Agent 最新版本或固定版本，也可用 agent_with_overrides 对当前快照覆写 system、model、能力列表和 multiagent；原 Agent 不变。"},
-      {id:"environment-session",from:"environment",to:"session",type:"control",label:"env",detail:"cloud Environment 选择 template_id / spec，并通过 packages → build_script 预构建可复用依赖与文件；每个 Session 引用配置快照并执行 setup_script，仍有独立沙箱。创建时可覆写 networking、packages、env、setup_script 与产物存储。"},
+      {id:"environment-session",from:"environment",to:"session",type:"control",label:"env",detail:"选择 Environment 方式时，可引用用户环境或 env_preset_ 模板，也可覆写或内联创建；config.template_id 只表示 base / browser。内置沙箱引用快照并执行 setup_script；绑定已有独立沙箱时不再传 Environment。"},
       {id:"vault-session",from:"vault",to:"session",type:"security",label:"vault_ids[]",detail:"终端用户凭据在 Session 级绑定，同一 Agent 可代表不同用户访问外部系统。"},
-      {id:"memory-session",from:"memory",to:"session",type:"data",label:"resources[]",detail:"Memory Store 只能在 Session 创建时挂载，并显式设置 read_only 或 read_write。"},
-      {id:"files-session",from:"files",to:"session",type:"data",label:"resources[]",viaX:495,targetSide:"bottom",detail:"Files/TOS 作为 Session 输入或共享存储；文件资源可在运行中追加。"},
-      {id:"session-sandbox",from:"session",to:"sandbox",type:"runtime",label:"独立实例",detail:"cloud Session 按 Environment 快照使用 base / browser 模板、所选规格和预构建内容；setup_script 准备本次任务运行内容。初始化或恢复的沙箱与其他 Session 隔离，运行时文件修改不自动跨 Session 共享。"},
+      {id:"memory-session",from:"memory",to:"session",type:"data",label:"resources[]",detail:"云环境内置沙箱可在 Session 创建时挂载 Memory Store，设置 read_only / read_write。绑定独立沙箱时不能传 resources；自托管也不支持该挂载方式。"},
+      {id:"files-session",from:"files",to:"session",type:"data",label:"resources[]",viaX:495,targetSide:"bottom",detail:"内置云沙箱可用 Files/TOS 作为输入，文件资源可在运行中追加。绑定独立沙箱时不传 Session resources；独立实例的私有挂载由实例自身管理。"},
+      {id:"session-sandbox",from:"session",to:"sandbox",type:"runtime",label:"内置 / 绑定",detail:"Environment 方式自动准备隔离的内置沙箱；sandbox.sandbox_id 方式绑定已有独立实例，不能同时传 Environment 或 resources。多个 Session 可绑定同一独立实例；Session 归档不暂停它，删除只解除绑定。"},
       {id:"session-selfhosted",from:"session",to:"selfhosted",type:"runtime",label:"6 tools ⇄ result",viaY:470,bidirectional:true,detail:"自托管时，Worker 只领取主 Agent 的 bash/read/write/edit/glob/grep 调用，在企业 Sandbox 执行后用 user.tool_result 回传；Web、多模态和 MCP 不走该链路。"},
       {id:"session-events",from:"session",to:"events",type:"runtime",label:"append-only",detail:"状态、消息、工具调用和结果都通过事件流暴露并持久化完整事件。"},
       {id:"session-outcome",from:"session",to:"outcome",type:"runtime",label:"define / evaluate",detail:"业务应用向 Session 发送 user.define_outcome；Agent 执行后由独立 Grader 评估，needs_revision 时自动进入下一轮修订。"},
@@ -652,22 +654,40 @@
         ["接收累计用量","idle 前累计快照；写缓存字段当前为 0 占位","session.usage"],
         ["判定本轮成功","idle 且 stop_reason=end_turn","session.status_idle"]
       ]},
-      prebuild: {label:"云环境预构建与启动", sources:["environment","sandbox","start"], guidance:"预构建内容可复用，Session 运行时文件系统仍隔离。固定依赖放 packages，编译与缓存生成放 build_script，本次任务准备放 setup_script；发送任务前检查初始化结果。", steps:[
-        ["业务方选择模板与规格","cloud；默认 base / 1x，浏览器任务可选 browser","config.template_id / spec"],
+      prebuild: {label:"云环境预构建与启动", sources:["environment","sandbox","start"], guidance:"固定依赖放 packages，编译与缓存生成放 build_script，内置沙箱的本次准备放 setup_script。静态快照最后使用后 120 小时到期，动态快照创建后 24 小时到期；limited 网络需放行依赖域名。", steps:[
+        ["业务方选择环境配置","可用 env_preset_ 场景模板；镜像类别仍为 base / browser","environment_id / config.template_id"],
         ["方舟安装固定依赖","预构建阶段准备后续 Session 直接使用的包","config.packages"],
         ["方舟执行预构建脚本","依赖安装后编译、下载或生成可复用文件","config.build_script"],
+        ["业务方可主动构建","异步提交并查询历史直到 succeeded / failed","POST /environments/{id}/builds"],
         ["业务方创建 Session","引用 Environment 快照；运行实例相互隔离","environment_id"],
         ["方舟执行启动脚本","为每个 Session 准备目录和运行时数据","config.setup_script"],
         ["业务方核验初始化结果","确认标记文件、目录和依赖已准备完成","初始化结果检查"],
         ["业务方订阅并发送任务","等待 : ready，再发送 user.message","SSE → user.message"]
+      ]},
+      inline: {label:"内联创建资源与首个任务", sources:["start","sessionApi","events"], steps:[
+        ["提交创建配置","agent 的 name / model 与 environment 的 name / config；可加 initial_events","POST /sessions"],
+        ["先做整体校验","参数、权限、配额或初始事件无效时不创建资源","validation"],
+        ["创建资源并冻结配置","Agent / Environment 可分别内联、引用或覆写","created_resources"],
+        ["处理创建失败","清理本请求已创建资源；启动后的运行失败保留资源","creation vs runtime"],
+        ["读取 Session ID","若首个任务已开始，先建 SSE 再补查历史","ready → GET events"],
+        ["等待任务结果","idle 且 stop_reason=end_turn 后验收","session.status_idle"],
+        ["保留可复用资源","删除 Session 不删除新创建的 Agent / Environment","resource lifecycle"]
+      ]},
+      sharedSandbox: {label:"绑定独立沙箱实例", sources:["sandboxInstance","sessionApi","session","events"], steps:[
+        ["业务方先创建实例","template_id 与 environment_id 二选一","POST /sandbox_instances"],
+        ["设置实例到期规则","ttl_seconds / expires_at 互斥；默认无活跃会话 24 小时后暂停","expiration_policy"],
+        ["创建并绑定 Session","传 sandbox.sandbox_id，不再传 Environment 或 resources","POST /sessions"],
+        ["订阅并发送任务","等待 : ready；多个 Session 可共享实例文件","SSE → user.message"],
+        ["归档或删除 Session","归档不暂停实例；删除只解除绑定","Session lifecycle"],
+        ["业务方管理实例","暂停只保留磁盘；恢复需重建进程与连接","pause / resume / delete"]
       ]},
       initial: {label:"创建即启动", sources:["start","events","session"], steps:[
         ["提交创建请求","组合 Agent、Environment、Vaults、resources 与 initial_events","POST /sessions"],
         ["整体校验","最多 50 条，且当前仅支持 user.message","all or nothing"],
         ["按序持久化","任一事件无效则不创建 Session","initial_events[]"],
         ["启动 AgentLoop","响应可能为 running，也可能暂时仍为 idle","async status"],
-        ["查询事件历史","创建前无法建立 SSE，按事件 ID 补齐已产生事件","GET events"],
-        ["继续实时订阅","获得 session_id 后建立 SSE 并等待 ready","GET events/stream"],
+        ["先建立实时订阅","获得 session_id 后建立 SSE 并等待 ready","GET events/stream"],
+        ["再查询事件历史","创建前无法建连；按事件 ID 补齐建连前事件","GET events"],
         ["判定本轮成功","最终仍以 idle 且 stop_reason=end_turn 为准","session.status_idle"]
       ]},
       confirm: {label:"工具需确认", steps:[
@@ -719,9 +739,10 @@
 
     const LIFECYCLES = [
       {id:"agent",name:"Agent",events:["创建稳定 ID / v1","更新配置 → 新版本","归档后只读保留","已有 Session 继续用快照","确认无运行任务后删除"]},
-      {id:"environment",name:"Environment",events:["选择类型；cloud 配模板与规格","packages → build_script 预构建","更新影响未来或升级 Session","归档后禁止新绑定；已有用快照","删除全部关联 Session 后删除"]},
+      {id:"environment",name:"Environment",events:["引用预置模板或自建配置","构建快照：静态 120h / 动态 24h","更新影响未来或升级 Session","归档后禁止新绑定；已有用快照","删除全部关联 Session 后删除"]},
       {id:"selfhosted",name:"Self-hosted Worker",events:["部署并注册 Worker","领取主 Agent 六个企业侧工具","建立 Worker SSE","Heartbeat 维持租约","执行并回传 user.tool_result"]},
-      {id:"session",name:"Session",events:["引用快照；cloud 执行 setup_script","idle ↔ running；连续空闲 21 天终止","idle 且无工具任务时归档","terminated；数据按各自 TTL 保留","idle / terminated 可永久删除"]},
+      {id:"session",name:"Session",events:["引用 / 覆写 / 内联；或绑定沙箱","idle ↔ running；内置沙箱空闲 21 天","idle 且无工具任务时归档","terminated；独立实例不被回收","删除解除绑定；内联资源保留"]},
+      {id:"sandbox",name:"独立沙箱实例",events:["从模板或 Environment 创建","多个 Session 可绑定并共享文件","无活跃会话后按自身 TTL 到期","暂停留磁盘；恢复重建进程连接","业务方删除实例，不可恢复"]},
       {id:"vault",name:"Vault / 凭据",events:["创建 Vault","写入 Credential","Session 读取时重新解析","过期前自动刷新 / 轮换密钥值","硬删除且不可恢复"]},
       {id:"memory",name:"Memory Store",events:["创建 Store","预置 Memory","创建 Session 时挂载","按 access 读取或修改","跨 Session 保留"]},
       {id:"files",name:"文件与产物",events:["上传输入","挂载为新 file_id 只读副本","运行中可追加但不可移除","写 outputs","归档回收默认产物 / 自有 TOS 保留"]},
@@ -729,9 +750,9 @@
     ];
 
     const FAQ_ITEMS = [
-      ["Agent 和 Session 有什么区别？","Agent 是可版本化、可复用的能力定义；Session 是绑定一个顶层 Agent 快照与 Environment 后产生的一次隔离运行。顶层 Agent 可以是协调器，并挂载最多 20 个一层子 Agent。","核心对象",["agent","session","multi"]],
-      ["Environment 是模板还是正在运行的沙箱？","是模板，不是容器。cloud 模式由方舟为每个 Session 提供独立沙箱；self-hosted 模式由企业 Worker 和 Sandbox 落实运行实例与隔离。","核心对象",["environment","sandbox","selfhosted"]],
-      ["云环境和自托管环境怎么选？","cloud 由方舟提供每 Session 独立沙箱；需要让主 Agent 的 Bash 与文件操作访问企业内网、自有算力或受控环境时选择 self-hosted。Web、多模态和 MCP 不会迁移到企业 Worker。","运行环境",["environment","sandbox","selfhosted","tools"]],
+      ["Agent 和 Session 有什么区别？","Agent 是可版本化、复用的能力定义；Session 保存一个顶层 Agent 快照与独立会话上下文。运行环境可用内置云沙箱、自托管环境，或绑定已有独立沙箱实例；共享实例不等于共享对话。","核心对象",["agent","session","multi"]],
+      ["Environment 是模板还是正在运行的沙箱？","是运行配置，不是容器。内置云沙箱由 Session 自动准备；独立云沙箱先创建再由 Session 绑定；自托管则由企业 Worker 和 Sandbox 执行。","核心对象",["environment","sandbox","selfhosted"]],
+      ["云环境和自托管环境怎么选？","cloud 使用方舟内置或独立云沙箱；需要让主 Agent 的 Bash 与文件操作访问企业内网或自有算力时选择 self-hosted。Web、多模态和 MCP 不会迁移到企业 Worker。","运行环境",["environment","sandbox","selfhosted","tools"]],
       ["自托管后哪些部分仍在方舟？","AgentLoop、模型调用、Session 状态与事件，以及 Web、多模态和 MCP 工具仍由方舟运行。企业 Worker 只执行主 Agent 的 bash、read、write、edit、glob、grep。","运行环境",["session","selfhosted","events","tools"]],
       ["Skill、Tool、MCP 应该怎么选？","Skill 沉淀知识与流程；Tool 提供执行动作；MCP 用标准协议接入一组外部系统工具。固定步骤且无需角色边界时，不必拆 Multi Agent。","能力",["skills","tools","mcp"]],
       ["为什么凭据不写在 Agent 里？","Agent 需要被复用，而终端用户凭据必须隔离。凭据存入 Vault，并在创建 Session 时通过 vault_ids 绑定当前用户。","安全",["vault","agent"]],
@@ -743,12 +764,12 @@
       ["查询响应中的默认压缩阈值可以原样写回吗？","当前展示默认阈值为 192000 Token；它不会自动写入配置快照。原样写回会把默认值保存成显式阈值，之后不再跟随平台默认值变化。要继续使用默认阈值，应省略 compact_threshold 或传 null；显式阈值最小为 50000，Session Upgrade 不支持修改 context_management。","配置",["agent"]],
       ["自托管 Session 能挂载 Memory 或 TOS 吗？","当前不支持通过 resources 挂载 Files、Memory Store 或 TOS。企业需要在 Worker 与 Sandbox 中自行准备输入、运行配置和产物转存；云环境的挂载与产物存储规则不能直接套用。","运行环境",["selfhosted"]],
       ["Worker 心跳中断后，Work 会自动转给另一台 Worker 吗？","已经认领的 Work 不会因租约到期自动重新分配。原 Worker 使用与 Ack 一致的非空 Worker ID 恢复心跳，可恢复因租约到期停止的 Work；执行状态不明时不能盲目重试有副作用的工具。","运行环境",["selfhosted"]],
-      ["不同 Session 会共享文件吗？","cloud Environment 预构建的依赖、文件与缓存可供后续 Session 使用，但运行时文件系统彼此隔离，当前 Session 的修改不会自动同步给其他 Session。Self-hosted 是否共享取决于企业 Sandbox 设计；跨 Session 长期内容应显式使用 Memory Store 或 TOS。","数据",["environment","sandbox","selfhosted","memory","files"]],
+      ["不同 Session 会共享文件吗？","内置云沙箱彼此隔离，Environment 预构建内容可复用，但运行时修改不自动同步。多个 Session 绑定同一独立沙箱时会共享实例文件，需管理并发访问；对话仍独立。自托管的共享边界由企业 Sandbox 设计决定。","数据",["environment","sandbox","selfhosted","memory","files"]],
       ["Memory 和 Session 历史有什么区别？","Session 历史记录本次会话的事件和上下文；Memory Store 是跨 Session 的长期内容。挂载 access 默认 read_write，处理不可信输入时应优先改为 read_only，避免恶意内容持久化。","数据",["memory","events"]],
       ["uploads、storage、outputs 有什么区别？","uploads 是 Files API 输入的只读副本；storage 是 resources 中 TOS 的沙箱挂载；outputs 是最终交付目录。config.tos 只决定 outputs 注册后的持久化位置，不等于 storage。","数据",["files","sandbox","environment"]],
       ["为什么共享 Memory Store 建议只读？","access 默认 read_write。若 Agent 处理用户输入、网页或第三方工具输出，Prompt Injection 可能把恶意内容写入 Store，并被后续 Session 当作可信记忆读取。","安全",["memory","tools"]],
       ["Session 进入 idle 就成功了吗？","不一定。只有 idle 且 stop_reason.type=end_turn 才是正常结束；requires_action 表示等待确认或外部结果。","运行",["session","events"]],
-      ["归档 Session 和删除 Session 有什么区别？","归档释放运行资源并把 Session 置为 terminated，但配置和历史记录仍按原保留期可查询；删除会永久移除记录、事件和沙箱。归档不会延长事件、Trace 或媒体 TTL。","生命周期",["session","events","files"]],
+      ["归档 Session 和删除 Session 有什么区别？","归档终止 Session 并释放内置运行资源，配置和历史仍按原 TTL 保留；删除永久移除会话、事件及内置沙箱。绑定的独立实例不因归档暂停，删除 Session 只解除绑定；内联创建的 Agent / Environment 也保留。","生命周期",["session","sandbox","events","files"]],
       ["什么时候用 Multi Agent？","当多个角色确实需要不同模型、提示词、工具或独立上下文时使用。单 Agent 固定步骤应优先用 Tool，复用操作说明优先用 Skill。","能力",["multi","tools","skills"]],
       ["Outcome 和普通 user.message 有什么区别？","user.message 发起普通对话轮次；user.define_outcome 同时声明任务、验收标准与迭代上限，会直接启动 Agent，并由独立 Grader 驱动自动评估和修订。","验收",["outcome","session","events"]],
       ["Outcome 返回 satisfied 就可以立即下载产物吗？","先继续监听到 session.status_idle；文件可能仍在注册，再按 scope_id 与 purpose=agent 查询并短暂轮询目标文件。","验收",["outcome","files","events"]],
@@ -761,12 +782,17 @@
       ["如何统计 Session 和单次模型调用的用量？","Session 最新累计 usage / stats 查询 GET /sessions/{session_id}；按线程查询 GET /sessions/{session_id}/threads/{thread_id}。idle 前的 session.usage 是累计快照，本轮增量用相邻快照相减。input_tokens 包含缓存读取与写入，不能再相加；事件中的写缓存字段当前只是 0 占位。active_seconds 在 running 回到 idle 或 terminated 时结算。单次请求读取 span.model_request_end.model_usage。","成本",["session","events","multi"]],
       ["session.usage 的写缓存字段为 0，表示没有创建缓存吗？","不能这样判断。该事件的 cache_creation.ephemeral_1h_input_tokens 和 ephemeral_5m_input_tokens 当前固定返回 0 占位。真实累计写入量读取 Session 详情 usage.cache_creation.ephemeral_5m_input_tokens（为 0 时省略；1h 当前不返回）；单次真实写入量读取 span.model_request_end.model_usage.cache_creation_input_tokens。","成本",["events","session"]],
       ["如何计算未缓存输入 Tokens？","使用 Session 详情 usage：input_tokens - cache_read_input_tokens - cache_creation.ephemeral_5m_input_tokens，省略的 5m 写入量按 0。单次请求使用 model_usage：input_tokens - cache_read_input_tokens - cache_creation_input_tokens。两类缓存量都是输入总量的子集；session.usage 事件的写缓存字段是占位值，不能用它计算。","成本",["events","session"]],
-      ["base 和 browser 模板怎么选？","config.template_id 默认 base，适合代码、数据、文件与命令行任务。browser 包含基础能力，额外预置 Chromium、Playwright、playwright-cli、浏览器系统依赖和常用中文字体。两者都有媒体、Office、PDF、OCR 与 LaTeX CLI；业务依赖、私有依赖和大体积资源仍需通过 packages 或 build_script 安装。","运行环境",["environment","sandbox"]],
+      ["base 和 browser 如何选择？","它们是 config.template_id 的镜像类别，默认 base；browser 额外预置 Chromium / Playwright。env_preset_ 则是包含镜像、规格、依赖和网络等字段的完整场景模板，可直接用作 environment_id，不能填进 config.template_id。","运行环境",["environment","sandbox"]],
       ["云沙箱可以选择哪些 CPU 与内存规格？","config.spec 默认 1x（2 vCPU / 4 GiB）；2x 为 4 vCPU / 8 GiB，4x 为 8 vCPU / 16 GiB，8x 为 16 vCPU / 32 GiB。磁盘约 10 GiB。模板、规格及其他 cloud 配置不适用于 self_hosted，创建或更新自托管环境时只传 config.type: self_hosted。","运行环境",["environment","sandbox","selfhosted"]],
       ["packages、build_script 和 setup_script 有什么区别？","packages 在 Environment 预构建阶段安装固定依赖；build_script 在安装完成后编译、下载或生成后续 Session 可复用的文件和缓存；setup_script 在每个 Session 启动时执行，用于本次任务的目录、运行时数据、环境变量和 Session 文件准备。不要在 setup_script 中重复安装固定依赖。","配置",["environment","sandbox","session"]],
       ["什么时候应该使用 initial_events？","任务在创建 Session 时已经明确、且可以接受首轮实时流从历史补查时使用。它最多接收 50 条 user.message，并把创建与启动合并为一次调用；若必须完整实时接收第一轮，仍应先创建、订阅 SSE，再发送消息。","运行",["session","events","app"]],
       ["limited 出网策略如何失败关闭？","只放行 allowed_hosts 中的裸域名或最左侧通配符（最多 64 个域名），以及平台运行必需规则。省略 allowed_hosts 且未开启 allow_package_managers 时不额外放行外部域名；软件包源也不会因配置 packages 自动开放。","安全",["environment","sandbox","tools"]],
-      ["Session 连续空闲多久会终止？","连续处于 idle 达到 21 天后进入 terminated。到期前发送 content 非空的 user.message，完成任务并再次 idle 后重新计算 21 天；空消息不会刷新保留期。Session 资源记录与沙箱状态采用独立保留规则。","生命周期",["session","events"]],
+      ["Session 内置沙箱连续空闲多久会终止？","连续 idle 达到 21 天后进入 terminated。到期前发送非空 user.message，任务完成后重新计算 21 天，空消息不会刷新。独立沙箱按自身 ttl_seconds / expires_at 与 expiration_policy 到期，不随 Session 归档回收。","生命周期",["session","sandbox","events"]],
+      ["没有 Agent 和 Environment，也能创建 Session 吗？","可以。agent 传创建配置 name / model，environment 传 name / config；两种资源可分别内联、引用或覆写。created_resources 返回新资源 ID，删除 Session 不删除这些资源。","配置",["session"]],
+      ["内联创建失败会留下半成品资源吗？","参数、权限、配额与初始事件校验失败时不会创建资源；创建过程失败会清理本请求已创建的资源。初始任务已受理并启动后，后续运行失败则保留 Agent / Environment / Session。","生命周期",["session"]],
+      ["预构建快照为什么会重新冷启动？","固定版本依赖且未配置 build_script 的静态快照，最后使用后 120 小时到期；含 latest 依赖或 build_script 的动态快照，创建后 24 小时到期。过期后下一个实例首次创建冷启动并生成新快照。","运行环境",["environment"]],
+      ["独立沙箱暂停后进程和网络连接会恢复吗？","不会。暂停只保留磁盘文件，不保存进程与内存；恢复沿用实例 ID 并重启服务，需要重新启动程序和建立连接。暂停期间磁盘仍计费。","运行环境",["sandbox"]],
+      ["内联 Agent 的空 tools 可以关闭基础工具吗？","创建会话 API 的内联说明写 tools: [] 不启用工具，而普通 Tools 页写缺少基础工具集会回退启用全部基础工具。两处公开说明存在差异；需要限制工具时，应显式配置工具集及 enabled 白名单并核对创建响应。","配置",["session","tools"]],
       ["视频生成用量从哪里读取？","session.usage 的 server_tool_use.video_generate 返回按模型分组的累计用量：name 为模型名，id 为实际模型或接入点 ID，requests 为成功完成且返回用量的任务数，tokens 为视频生成 Token 总耗用量。无用量时该字段不返回；本轮增量仍用累计快照相减。","成本",["events"]],
       ["子账号能自行创建 API Key 吗？","仅有 ArkAgentDevAccess 不能创建或查看 API Key 明文，应由账号管理员提供。按项目隔离时，需要 ArkGlobalInitAccess 和项目级 ArkAgentDevAccess；Managed Agents 服务与模型开通由管理员完成。","安全",["app","session"]],
       ["通用 Agent 与 Seedance Managed Agent 如何选择？","base_agent 默认 ark_agent_preview，表示通用 Agent。ultra_vision_agent_preview 表示 Seedance Managed Agent，需要开通对应权限并选择支持推理和 reasoning_effort: high 的模型；基础类型创建后不可修改。","配置",["agent"]],
@@ -774,8 +800,8 @@
     ];
 
     const VIEW_META = {
-      architecture:["系统模型","一个 Session，组装全部能力","Agent 定义能力，Environment 决定运行模式及主 Agent 的 Bash/文件工具位置，Session 组装凭据、资源与任务。","MA 对象关系图","箭头指向被引用、创建或调用的一方；点击连线查看详情"],
-      runtime:["运行轨迹","一次任务如何真正跑起来","云环境先准备可复用依赖，再为各 Session 初始化；任务可先装配再发消息，也可通过 initial_events 在创建时启动。","Session 运行轨迹","切换分支，查看环境预构建、创建即启动、确认与委派"],
+      architecture:["系统模型","一个 Session，组装全部能力","Agent 定义能力；Session 可引用或内联资源，选择内置运行环境或绑定独立沙箱，再组合凭据与任务。","MA 对象关系图","箭头指向被引用、创建或调用的一方；点击连线查看详情"],
+      runtime:["运行轨迹","一次任务如何真正跑起来","环境构建提供可复用快照；Session 可内联创建资源、创建即启动，或绑定先准备好的独立沙箱。","Session 运行轨迹","切换分支，查看预构建、内联创建、独立沙箱、确认与委派"],
       permissions:["安全边界","权限不是一个开关","工具范围、执行确认、文件与网络隔离、外部凭据四层共同决定 Agent 真正能做什么。","四层权限门禁","点击任一门禁查看配置边界与常见误区"],
       lifecycle:["资源时间线","每种资源活得不一样","定义、实例、凭据、记忆、事件和产物有不同的更新、保留与删除规则。","资源生命周期泳道","横向查看资源从创建、绑定到保留或删除"],
       faq:["常见问题",`新用户最常问的 ${FAQ_ITEMS.length} 个问题`,"从对象区别到环境预构建、权限、事件、缓存用量、数据和验收，用答案反查关联组件。","可搜索问答","输入关键词，或展开问题查看结论"]
@@ -983,9 +1009,9 @@
     function renderLifecycle() {
       $("lifecycle-view").innerHTML=`<div class="lifecycles">${LIFECYCLES.map(row=>`<div class="life-row"><div class="life-name">${esc(row.name)}</div><div class="life-track" style="grid-template-columns:repeat(${row.events.length},minmax(120px,1fr))">${row.events.map((e,i)=>`<button class="life-event ${i===row.events.length-1?"terminal":""}" data-life="${row.id}">${esc(e)}</button>`).join("")}</div></div>`).join("")}</div>
         <section class="delete-checker"><h2>归档与删除 Session，有什么不同？</h2><div class="impact-grid">
-          <div class="impact"><b>归档</b>记录与事件按原 TTL 保留；运行资源和默认存储产物开始回收</div>
-          <div class="impact deleted"><b>删除</b>永久移除 Session 记录、完整事件、Cloud Sandbox 与默认存储产物</div>
-          <div class="impact"><b>两者均不删除</b>Agent、Environment、Memory、Vault、Skills 与自有 TOS 对象</div>
+          <div class="impact"><b>归档</b>记录与事件按原 TTL 保留；内置运行资源和默认产物开始回收，独立沙箱不被暂停</div>
+          <div class="impact deleted"><b>删除</b>移除 Session 记录、完整事件与内置沙箱；对独立沙箱只解除绑定</div>
+          <div class="impact"><b>两者均不删除</b>独立沙箱实例、Agent、Environment、Memory、Vault、Skills 与自有 TOS 对象，包括内联创建的资源</div>
         </div></section>`;
       $("lifecycle-view").querySelectorAll("[data-life]").forEach(b=>b.addEventListener("click",()=>selectComponent(b.dataset.life,b)));
     }

@@ -47,6 +47,30 @@ class SandboxProductionTests(unittest.TestCase):
                 self.assertNotIn("budget", revised)
                 self.assertEqual(revised["_controller_budget_approval"], saved["_controller_budget_approval"])
 
+    def test_strategy_review_sends_cast_sample_and_invalidates_cache_when_recast(self):
+        from strategy_review import review_strategy
+        with TemporaryDirectory() as directory:
+            project = Path(directory)
+            client = studio.SandboxClient(project)
+            sample = project / "boy.mp3"
+            asset = {"id": "boy-test", "path": sample.name}
+            plan = {"brief": {}, "shots": [], "assets": [asset], "presentation": {
+                "narration": {"voice_cast": [{"role": "小宇", "target": "男童", "sample_asset_id": "boy-test"}]},
+                "renderer": {"backend": "other"}}}
+            response = {"status": "completed", "output": [{"content": [
+                {"type": "output_text", "text": '{"accepted":true,"issues":[],"observations":[]}'}]}]}
+            with patch("studio_runtime.PRIVATE", project), patch.object(client, "request", return_value=response) as request:
+                for waveform, encoded in [(b"one", "b25l"), (b"two", "dHdv")]:
+                    sample.write_bytes(waveform)
+                    asset["sha256"] = hashlib.sha256(waveform).hexdigest()
+                    review_strategy(client, "session", plan)
+                    contents = request.call_args_list[-2].args[2]["input"][0]["content"]
+                    self.assertNotIn("小宇", str(contents))
+                    self.assertNotIn("男童", str(contents))
+                    self.assertEqual(contents[-1], {"type": "input_audio", "audio_url": "data:audio/mpeg;base64," + encoded})
+                    review_strategy(client, "session", plan)
+                self.assertEqual(request.call_count, 4)
+
     def test_session_budget_is_read_from_user_event(self):
         class EventSource:
             def request(self, method, path, **kwargs):

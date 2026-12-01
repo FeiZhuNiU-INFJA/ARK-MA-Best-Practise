@@ -11,7 +11,7 @@ import _bootstrap
 from ma import Client, ROOT, download, finish_delivery, load, run, state, update_state
 from ma_watch import watch
 from verify_run import verify
-from media_review import review_file
+from media_review import direction_from_plan, review_file
 
 
 def verify_final_media(client, output):
@@ -19,7 +19,8 @@ def verify_final_media(client, output):
     evidence = load(output/"verification.json", {}).get("production_evidence", {})
     independent = evidence.get("media_review")
     if independent is None:
-        independent = review_file(output/"final.mp4", manifest["brief"]["mandatory_requirements"], client)
+        independent = review_file(output/"final.mp4", manifest["brief"]["mandatory_requirements"], client,
+                                  direction=direction_from_plan(manifest))
     else:
         with (output/"final.mp4").open("rb") as video:
             if independent.get("reviewed_sha256") != hashlib.file_digest(video, "sha256").hexdigest():

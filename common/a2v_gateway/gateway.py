@@ -64,14 +64,18 @@ def turn_outputs(job):
     return turn_result.resolve(ma, ma.Client(), job["session"], (job.get("result") or {}).get("last_message"))
 
 
-def clean(value):
+def redact_secrets(value):
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     for key in ("ARK_API_KEY", "TOKENLINKS_API_KEY", "OPENROUTER_API_KEY",
                 "FEISHU_APP_SECRET", "DOUBAO_TTS_API_KEY", "DOUBAO_VOICE_API_KEY"):
         secret = os.environ.get(key)
         if secret:
             text = text.replace(secret, "[REDACTED]")
-    text = re.sub(r'https://[^\s"<>\\)]*[?][^\s"<>\\)]*', "[SIGNED_URL]", text)
+    return re.sub(r'https://[^\s"<>\\)]*[?][^\s"<>\\)]*', "[SIGNED_URL]", text)
+
+
+def clean(value):
+    text = redact_secrets(value)
     text = re.sub(r"<display>\s*((?:sandbox:)?/mnt/session/outputs/[^<]+)\s*</display>",
                   lambda m: Path(m[1].strip()).name + "（见本话题交付消息）", text)
     text = re.sub(r"!?\[([^\]]*)\]\((?:sandbox:)?/mnt/session/[^)]+\)", r"\1", text)
@@ -359,6 +363,62 @@ class Progress:
         return text if len(text) <= limit else text[:limit].rstrip() + "…"
 
     @staticmethod
+    def tool_arguments(name, inputs):
+        if not isinstance(inputs, dict):
+            return {}
+        fields = {
+            "Bash": ("command", "timeout", "run_in_background"),
+            "Read": ("file_path", "path", "offset", "limit", "pages"),
+            "Write": ("file_path", "path"),
+        }
+        arguments = {}
+        for key in fields.get(name, ()):
+            value = inputs.get(key)
+            if isinstance(value, (str, int)) and value != "":
+                text = redact_secrets(value)
+                if len(text) > 400:
+                    text = text[:400] + "…"
+                arguments[key] = text
+        return arguments
+
+    @classmethod
+    def tool_rows(cls, tools):
+        count = len(tools)
+        caption = f"最近 12 次 / 共 {count} 次" if count > 12 else f"共 {count} 次"
+        rows = [{"tag": "markdown", "content": f"**工具详情**　{caption}\n最近发起的调用在最上面，越往下越早。"}]
+        actions = {"Bash": "Bash · 执行命令", "Read": "Read · 读取文件", "Write": "Write · 写入文件"}
+        labels = {"offset": "起始偏移", "limit": "最多行数", "pages": "页码",
+                  "timeout": "超时参数", "run_in_background": "后台运行"}
+        for index, tool in enumerate(reversed(tools[-12:])):
+            if index:
+                rows.append({"tag": "hr"})
+            name, status = tool["name"], tool["status"]
+            marker = "✅" if status == "完成" else "⏳" if status in cls.ACTIVE else "❌"
+            action = actions.get(name, tool["label"])
+            prefix = "最新调用 · " if index == 0 else ""
+            rows.append({"tag": "markdown", "content": f"**{prefix}{action}**　{marker} {status}"})
+            lines = []
+            if tool["detail"]:
+                lines.append(tool["detail"])
+            arguments = tool.get("arguments", {})
+            if isinstance(arguments, str):
+                lines.append(arguments)  # Previously persisted card history.
+            else:
+                path = arguments.get("file_path") or arguments.get("path")
+                if path:
+                    lines.append(path)
+                if arguments.get("command"):
+                    lines.append("$ " + arguments["command"])
+                options = [f"{label} {arguments[key]}" for key, label in labels.items() if key in arguments]
+                if options:
+                    lines.append(" · ".join(options))
+            if name not in actions:
+                lines.append(name)
+            if lines:
+                rows.append({"tag": "div", "text": {"tag": "plain_text", "content": "\n".join(lines)}})
+        return rows
+
+    @staticmethod
     def panel(title, elements, element_id):
         return {
             "tag": "collapsible_panel", "element_id": element_id, "expanded": False,
@@ -433,6 +493,10 @@ class Progress:
                 "name": name, "status": "执行中",
                 "detail": self.excerpt(card_message(detail), 120),
                 "label": self.TOOL_LABELS.get(name, "执行制作工具")}
+            if profile.SHOW_TOOL_ARGUMENTS:
+                arguments = self.tool_arguments(name, inputs)
+                if arguments:
+                    self.tools[event["id"]]["arguments"] = arguments
             self.status = "正在制作"
         elif kind in ("agent.tool_result", "agent.custom_tool_result", "agent.mcp_tool_result",
                        "user.custom_tool_result", "user.mcp_tool_result", "user.tool_confirmation"):
@@ -534,18 +598,15 @@ class Progress:
         if elements:
             elements.append({"tag": "hr"})
         elements.append({"tag": "markdown", "text_size": "notation", "content": " · ".join(stats)})
-        details = []
-        if tools:
-            lines = [f"• {t['detail'] or t['label']} · {t['status']}（{t['name']}）"
-                     for t in tools[-12:]]
-            if len(tools) > 12:
-                lines.append(f"最近 12 次，共 {len(tools)} 次；完整轨迹见 MA 会话")
-            details.append({"tag": "markdown", "content": "**工具详情**\n" + "\n".join(lines)})
+        details = self.tool_rows(tools) if tools else []
         if self.brief:
             details.append({"tag": "markdown", "content": "**任务需求**\n" + self.brief})
         session = job.get("session") or self.session
         if session:
-            elements.append({"tag": "markdown", "text_size": "notation", "content": f"Session ID：`{session}`"})
+            console_url = ("https://console.volcengine.com/ark/region:cn-beijing/managed-agents/sessions/"
+                           + urllib.parse.quote(session, safe="") + "/view")
+            elements.append({"tag": "markdown", "text_size": "notation",
+                             "content": f"Session ID：[{session}]({console_url})"})
         if details:
             elements.append(self.panel("任务记录", details, "progress-details"))
         return {

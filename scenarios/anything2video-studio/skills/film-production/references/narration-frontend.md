@@ -2,11 +2,13 @@
 
 凡需编写或修改画面代码，先完成[代码画面的参考流程](routes.md#代码画面的参考流程)，再实现对应镜头或图层。
 
-从传播目的确定信息形式。项目介绍、软件演示、教程和机制讲解通常先写可朗读的讲稿。用户明确要求无旁白时选择视觉或音乐表达。尊重字幕意图。信息型影片的界面与文字可用 HTML/CSS/SVG/JS 和 Chromium，实际素材、生成画面或 [Three.js 三维画面](three.md) 可作为独立图层。
+从传播目的确定信息形式。操作与结果能从录屏和标注看清时，可用画面独立讲解；画面难以表达的因果关系可用解说串联。优先遵循用户对旁白、原声或静音的要求。尊重字幕意图。信息型影片的界面与文字可用 HTML/CSS/SVG/JS 和 Chromium，实际素材、生成画面或 [Three.js 三维画面](three.md) 可作为独立图层。
 
 ## 脚本、语音和时间
 
-按是什么、价值、做法、行动写短句，术语适合朗读，论点可核对。字幕配合旁白，避免大段重复。实测语音后定镜头时长，安排片头片尾余量。不要为凑片长在剪辑时截断或强行加速。
+按观众要解决的问题组织内容。例如，换电站原理可以跟随电池从解锁到装回的过程；排障教程可以从屏幕上的报错讲到如何确认修复。需要解说时写适合朗读的短句，论点可核对。字幕配合旁白，避免大段重复。实测语音后定镜头时长，安排片头片尾余量。不要为凑片长在剪辑时截断或强行加速。
+
+出镜讲解沿用[镜内对白路线](routes.md)，保留原生有声表演或用定稿音频驱动。采用原生对白时，剪辑用 `role="dialogue"` 和对应的 `shot_id` 绑定源镜头。以下为独立合成画外旁白的步骤。
 
 在工程保存 speech-request.json，含实际纯文本讲稿、豆包音色和可选语气控制。用 basename、SHA 和 output_prefix 调用 `studio.py synthesize_speech`。中文默认音色为 zh_female_vv_uranus_bigtts。在返回的本地路径登记真实 TXT、MP3、语音收据及可用 SRT、字级时间戳。以工具返回的规范 TXT 哈希为准。日本语等非中英文字幕用真实外部对齐证据。参数、参考与声音组合见 [豆包语音与音频](doubao-audio.md)。
 
@@ -61,7 +63,7 @@ HTML 定义 async window.renderFrame(frame, context)，context 有 fps、width�
 }
 ```
 
-多角色使用 script_asset_ids。供应语音或原生语音用 source=provided/native，真实登记文本和音频。讲解无旁白用 narration.mode=none、reason，按 brief.original_request 保存明确的 user_opt_out_quote。其它类型可按任务目的用无旁白。captions_mode 按需使用 burned_in、sidecar 或 none。
+多角色使用 script_asset_ids。供应语音或原生语音用 source=provided/native，真实登记文本和音频。无旁白时用 narration.mode=none，在 reason 说明哪些动作、画面或标注承担讲解，或记录用户的声音要求。若填写 user_opt_out_quote，须引用 brief.original_request 中的原话。captions_mode 按需使用 burned_in、sidecar 或 none。
 
 软件演示先从实际界面量取目标控件、光标或点击区域，用真实旁白里的关键词安排状态变化。例如在“导出完成”说出口时，画面应已显示已完成状态；复查竖版裁切后仍能同时看清按钮、反馈和字幕。过长的译句回到讲稿精简，保留用户指定的参数和操作词。
 

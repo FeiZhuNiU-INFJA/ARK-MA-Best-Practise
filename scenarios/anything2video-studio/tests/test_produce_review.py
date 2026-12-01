@@ -21,9 +21,12 @@ class FinalReviewTests(unittest.TestCase):
         def download(client, session, output):
             output.mkdir(exist_ok=True)
             (output/"final.mp4").write_bytes(next(downloads))
-            (output/"manifest.json").write_text(json.dumps({"brief": {"mandatory_requirements": ["Explain the project"]}}))
+            (output/"manifest.json").write_text(json.dumps({"brief": {"mandatory_requirements": ["Explain the project"], "objective": "Show the edit"},
+                                                             "shots": [{"id": "demo", "purpose": "See the change"}]}))
 
-        def review(video, requirements, client):
+        def review(video, requirements, client, *, direction):
+            self.assertEqual(direction["shots"], [{"id": "demo", "purpose": "See the change"}])
+            self.assertEqual(requirements, ["Explain the project"])
             digest = hashlib.sha256(video.read_bytes()).hexdigest()
             reviewed.append(digest)
             return {"reviewed_sha256": digest, "chunks": [{"start_seconds": 0, "findings": {"defects": defects or []}}]}

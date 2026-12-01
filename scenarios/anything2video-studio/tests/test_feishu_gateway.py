@@ -127,15 +127,36 @@ class ProgressTests(unittest.TestCase):
                                       "content": {"type": "text", "text": text}}})
         self.assertEqual(progress.text, "第一块补充第二块")
 
-    def test_tool_lifecycle_and_no_raw_command(self):
+    def test_tool_lifecycle_and_command_redaction(self):
         progress = g.Progress()
         progress.apply({"id": "tool", "type": "agent.tool_use", "name": "Bash",
-                        "input": {"description": "检查素材", "command": "secret command"}})
+                        "input": {"description": "检查素材", "command": "cat skills/film-production/SKILL.md https://example.com/?token=secret"}})
         progress.apply({"type": "agent.tool_result", "tool_use_id": "tool", "is_error": True})
         card = json.dumps(progress.card(), ensure_ascii=False)
         self.assertIn("Bash", card)
         self.assertIn("失败", card)
-        self.assertNotIn("secret command", card)
+        self.assertIn("$ cat skills/film-production/SKILL.md [SIGNED_URL]", card)
+        self.assertNotIn("token=secret", card)
+
+    def test_file_arguments_survive_restore_and_omit_write_body(self):
+        progress = g.Progress()
+        for name, inputs in (
+                ("Read", {"file_path": "skills/film-production/references/rendering.md", "offset": 0, "limit": 20}),
+                ("Write", {"file_path": "/mnt/session/outputs/script.md", "content": "private body"})):
+            progress.apply({"id": name, "type": "agent.tool_use", "name": name, "input": inputs})
+        restored = g.Progress()
+        restored.restore(progress.snapshot())
+        panel = restored.card()["body"]["elements"][-1]
+        rows = panel["elements"]
+        self.assertIn("最近发起的调用在最上面，越往下越早。", rows[0]["content"])
+        self.assertIn("最新调用 · Write", rows[1]["content"])
+        self.assertNotIn("最新调用", rows[4]["content"])
+        self.assertEqual(rows[2]["text"]["content"], "/mnt/session/outputs/script.md")
+        self.assertEqual(rows[3]["tag"], "hr")
+        self.assertIn("Read", rows[4]["content"])
+        self.assertEqual(rows[5]["text"]["content"],
+                         "skills/film-production/references/rendering.md\n起始偏移 0 · 最多行数 20")
+        self.assertNotIn("private body", str(restored.snapshot()))
 
     def test_messages_lead_the_card_and_tools_are_collapsed(self):
         progress = g.Progress("讲解发动机")
@@ -153,7 +174,7 @@ class ProgressTests(unittest.TestCase):
         self.assertNotIn("先核实原理", visible)
         self.assertIn("渲染单缸剖面", visible)
         self.assertNotIn("Bash", visible)
-        self.assertNotIn("private command", json.dumps(card))
+        self.assertNotIn("private command", visible)
         panels = {e["header"]["title"]["content"]: e for e in card["body"]["elements"]
                   if e["tag"] == "collapsible_panel"}
         history = panels["查看此前进度"]
@@ -163,6 +184,7 @@ class ProgressTests(unittest.TestCase):
         self.assertFalse(panel["expanded"])
         self.assertEqual("任务记录", panel["header"]["title"]["content"])
         self.assertIn("工具详情", str(panel["elements"]))
+        self.assertIn("$ private command", str(panel["elements"]))
         self.assertNotIn("先核实原理", str(panel["elements"]))
 
     def test_stream_preview_keeps_previous_message_until_text_arrives(self):
@@ -225,7 +247,7 @@ class ProgressTests(unittest.TestCase):
         self.assertEqual(panels[0]["header"]["title"]["content"], "完整回复")
         self.assertEqual(panels[0]["elements"][0]["content"], text)
         self.assertIn("失败或拒绝 1 项", self.visible(card))
-        self.assertNotIn("/private/.env", json.dumps(card))
+        self.assertIn("/private/.env", json.dumps(card))
         self.assertNotIn("private tool output", json.dumps(card))
 
     def test_redacts_secrets_and_signed_urls(self):

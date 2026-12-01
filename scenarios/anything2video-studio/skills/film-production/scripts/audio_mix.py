@@ -183,7 +183,8 @@ def speech_windows(edit, plan, project):
             raise ValueError("Adopted interval truncates speech: " + t["id"])
         offset = t["start_frame"]/fps
         windows.append(dict(id=t["id"], start=offset+start, end=offset+end,
-                            expected=t.get("expected_ending", "")))
+                            expected=t.get("expected_ending", ""), source_sha256=digest,
+                            narrator=t.get("narrator_id", "main") if t.get("role") == "narration" else None))
         covered.add(aid)
     if required - covered:
         raise ValueError("Missing required speech tracks: " + ", ".join(sorted(required - covered)))

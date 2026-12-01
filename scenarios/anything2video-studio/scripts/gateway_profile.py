@@ -6,6 +6,7 @@ from common.a2v_gateway.document_reader import gateway_agent
 
 ROOT = ma.ROOT
 LATEST_AGENT = True
+SHOW_TOOL_ARGUMENTS = True
 
 
 def create_session(client, title, resources):
