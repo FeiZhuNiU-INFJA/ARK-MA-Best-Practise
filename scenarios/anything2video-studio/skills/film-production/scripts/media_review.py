@@ -37,7 +37,7 @@ def review_file(video, requirements, client=None, *, direction=None):
     duration = float(probe["format"]["duration"])
     audio_present = any(s["codec_type"] == "audio" for s in probe["streams"])
     digest = hashlib.sha256(video.read_bytes()).hexdigest()
-    cache_key = hashlib.sha256(json.dumps({"video_sha256": digest, "requirements": requirements, "direction": direction, "config": config, "scope_version": 5}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    cache_key = hashlib.sha256(json.dumps({"video_sha256": digest, "requirements": requirements, "direction": direction, "config": config, "scope_version": 6}, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     cache = PRIVATE/"reviews"/(cache_key+".json")
     existing = load(cache)
     if existing and existing.get("coverage_complete") is True:
@@ -61,6 +61,12 @@ def review_file(video, requirements, client=None, *, direction=None):
             command([ffmpeg, "-y", "-v", "error", "-ss", str(start), "-i", str(video), "-t", str(span),
                 "-map", "0:v:0", "-an", "-vf", "scale=w='min(720,iw)':h=-2", "-c:v", "libx264", "-preset", "fast", "-crf", "18", str(picture)])
             content = [{"type": "input_video", "video_url": "data:video/mp4;base64,"+base64.b64encode(picture.read_bytes()).decode(), "fps": config["sample_fps"]}]
+            if index == 0 and direction:
+                opening = directory / "opening.jpg"
+                command([ffmpeg, "-y", "-v", "error", "-i", str(video), "-map", "0:v:0",
+                         "-frames:v", "1", "-vf", "scale=w='min(1600,iw)':h='min(1600,ih)':force_original_aspect_ratio=decrease", "-q:v", "2", str(opening)])
+                content.append({"type": "input_image", "image_url": "data:image/jpeg;base64," +
+                                base64.b64encode(opening.read_bytes()).decode()})
             if audio_present:
                 command([ffmpeg, "-y", "-v", "error", "-ss", str(start), "-i", str(video), "-t", str(span),
                          "-vn", "-c:a", "libmp3lame", "-b:a", "160k", str(audio)])
@@ -84,6 +90,10 @@ def review_file(video, requirements, client=None, *, direction=None):
             if direction:
                 prompt += ("。导演意图供观察参考，仅把实际要求列入 checks。在 observations 记录片段内可见或可听的证据及时间点。"
                            "局部片段无法判定全片效果时写入 uncertainty。导演意图：" + json.dumps(direction, ensure_ascii=False))
+            if index == 0 and direction:
+                prompt += ("。附图为本次送审文件的实际首帧。请在 observations 定位第一眼可辨的主体、主次关系与具体美术选择；"
+                           "结合随后的视频观察，指出运动或声音新揭示了什么。只有与本片观看意图相关时才建议改动，给出具体机位、造型、表演或剪点。"
+                           "若为局部试片，只评此段；若首帧是黑场、渐显或先声后画，结合随后可辨的首个画面判断。")
             content.append({"type": "input_text", "text": prompt})
             response = client.request("POST", "/responses", {"model": config["model"], "thinking": {"type": "disabled"},
                 "input": [{"role": "user", "content": content}], "max_output_tokens": 4096}, timeout=120)

@@ -26,6 +26,21 @@ def selected_edit(p):
 
 
 class UpgradeContracts(unittest.TestCase):
+    def test_native_action_sound_survives_independent_music_and_sfx(self):
+        p = plan()
+        p["shots"][0]["native_action_audio"] = True
+        edit = selected_edit(p)
+        edit["audio_tracks"] = [{"id": "music", "role": "music", "path": "music.wav"},
+                                {"id": "click", "role": "sfx", "path": "stone.wav"}]
+        self.assertTrue(any("shot-linked" in issue for issue in selection_issues(p, edit)))
+        track = {"id": "original", "shot_id": "shot", "role": "native", "mute": True}
+        edit["audio_tracks"].append(track)
+        self.assertTrue(selection_issues(p, edit))
+        track["mute"] = False
+        self.assertEqual(selection_issues(p, edit), [])
+        track["role"] = "dialogue"
+        self.assertEqual(selection_issues(p, edit), [])
+
     def test_generic_entity_contract_and_reference_conflict(self):
         p=plan();self.assertEqual(plan_issues(p),[])
         p["reference_bindings"].append(copy.deepcopy(p["reference_bindings"][0]))

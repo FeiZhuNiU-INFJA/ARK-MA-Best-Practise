@@ -100,6 +100,8 @@ def workflow_issues(plan):
     for s in shots:
         if not isinstance(s, dict):
             continue
+        if "native_action_audio" in s and type(s["native_action_audio"]) is not bool:
+            issues.append("native_action_audio must be boolean")
         ids = s.get("entity_ids")
         if not isinstance(ids, list) or not set(ids) <= set(entity_map):
             issues.append("Shot requires registered entity_ids"); ids = []
@@ -165,7 +167,12 @@ def selection_issues(plan, edit, reference_reviews=None, presentation_receipts=N
         issues.append("Edit requires exactly one selected segment per shot_id")
     if edit.get("fps") != plan.get("fps") or edit.get("canvas") != plan.get("canvas"):
         issues.append("Edit canvas/fps differ from plan")
+    linked_sound = {track.get("shot_id") for track in edit.get("audio_tracks", [])
+                    if isinstance(track, dict) and track.get("role") in ("native", "dialogue")
+                    and not track.get("mute")}
     for shot in plan["shots"]:
+        if shot.get("native_action_audio") and (edit.get("audio_mode") == "silent" or shot["id"] not in linked_sound):
+            issues.append("Keep the selected shot audio via a shot-linked native/dialogue track: " + shot["id"])
         chosen = [c for c in shot.get("candidates", []) if c.get("id") == shot.get("selected_candidate_id")]
         if len(chosen) != 1:
             issues.append("Select exactly one candidate: " + shot["id"]); continue

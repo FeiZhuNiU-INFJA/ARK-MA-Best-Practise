@@ -1,4 +1,5 @@
 """Exercise stale inputs, paid retries, receipt versions and false release cases."""
+import base64
 import copy
 import hashlib
 import io
@@ -147,6 +148,8 @@ class IndependentReleaseTests(unittest.TestCase):
                 def request(self, method, path, data, **kwargs):
                     self.calls += 1
                     assert path == "/responses" and data["input"][0]["content"][0]["type"] == "input_video"
+                    images = [item["image_url"] for item in data["input"][0]["content"] if item["type"] == "input_image"]
+                    self.opening_images = images
                     findings = {"checks": [{"requirement": "Silent", "passed": True, "evidence": "Test fixture"}],
                         "scores": {"story": 4}, "observations": [{"time_seconds": 0, "finding": "Known red fixture"}], "defects": []}
                     return {"status": "completed", "id": "test-only", "model": "test-only",
@@ -157,6 +160,16 @@ class IndependentReleaseTests(unittest.TestCase):
                 b = media_review.review_file(video, ["Silent"], client)
                 self.assertEqual(a["reviewed_sha256"], b["reviewed_sha256"]); self.assertEqual(client.calls, 1)
                 media_review.review_file(video, ["Silent", "Red"], client); self.assertEqual(client.calls, 2)
+                self.assertEqual(client.opening_images, [])
+                direction = {"objective": "Establish the red field", "shots": []}
+                media_review.review_file(video, ["Silent"], client, direction=direction)
+                self.assertEqual(len(client.opening_images), 1)
+                prefix, payload = client.opening_images[0].split(",", 1)
+                self.assertEqual(prefix, "data:image/jpeg;base64")
+                with Image.open(io.BytesIO(base64.b64decode(payload))) as opening:
+                    self.assertEqual(opening.size, (320, 180))
+                    red, green, blue = opening.convert("RGB").getpixel((160, 90))
+                    self.assertGreater(red, max(green, blue) + 150)
 
     def test_independent_verifier_accepts_real_package_then_rejects_forged_evidence(self):
         with tempfile.TemporaryDirectory() as temp:

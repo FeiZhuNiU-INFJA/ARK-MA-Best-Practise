@@ -1,5 +1,9 @@
 # 全部文档项目的源码调研
 
+[播放《折响》九秒声音展片头](foldtone/foldtone.mp4) · [制作取舍与三张实际样帧](../skills/film-production/references/style-frames.md)。
+
+[16 仓源码深查与 Studio 样片对照](video-aesthetic-source-study.md) · [视频审美、艺术指导与镜头判断](video-aesthetic-skills.md)（2026-12-01）覆盖 16 个指定仓库，按参考片分析、创意、电影语言、剪辑与动态设计比较具体 skill。
+
 **本轮源码复查（2026-11-26）**　[按制作环节查方法](source-study/production.md) · [516 项原清单的下载与历史恢复结果](source-study/README.md) · [逐仓方法与代码位置](source-study/source-locators.csv)。
 
 [Studio 设计取舍与可复用 Skill](awesome-video-skills/studio-design.md) · [479 项逐仓文件与采用判断](awesome-video-skills/repository-review.csv) · [479 个视频工具逐项实践与四个指定仓库深查](awesome-video-skills/README.md)（2026-11-24），含可复核的源码、实验、项目级 Skill 与生产 Skill 对照。
