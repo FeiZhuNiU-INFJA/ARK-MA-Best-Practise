@@ -62,3 +62,4 @@ scenarios/video-workflow-lab/
 *.zip
 *.log
 studiobench_data/
+!scenarios/anything2video-studio/skills/film-production/references/library/originals.zip

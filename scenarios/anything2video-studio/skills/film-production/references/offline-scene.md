@@ -15,13 +15,17 @@ BLENDER_BIN=$(bash "$SKILL_DIR/scripts/install_blender.sh") || exit 1
 
 **参考机位复核。** 固定相机焦距、距离和构图，依次输出轮廓、白模和材质帧，与参考图叠看。轮廓偏差先查机位；白模可见而材质帧消失的细节再查材质或灯光。对照结果只覆盖这个机位可见的表面。
 
-**离线出帧。** 保存实际相机、灯光、色彩变换和渲染引擎。固定 FPS，在最重材质或动作峰值先出代表帧，按短段实测估算全段时长。以下示例从含相机的 product.blend 所在目录运行，工程帧率为 24，交付区间为 1–144，输出开启文件扩展名。使用本镜头独立的帧目录。
+**离线出帧。** 保存实际相机、灯光、色彩变换和渲染引擎。固定 FPS，在最重材质或动作峰值先出代表帧，按短段实测估算全段时长。以下示例从含相机的 product.blend 所在目录运行，示例为按计划帧率编排的 6 秒镜头，关键帧按实际时间定位，输出开启文件扩展名。按交付画幅设置渲染宽高。默认横屏用 1920×1080，指定竖屏或其他尺寸时替换下面的宽高。正式出帧使用 100% 渲染比例。
 
 ```bash
-"$BLENDER_BIN" -b product.blend -o //frames/product_#### -F PNG -f 73
-"$BLENDER_BIN" -b product.blend -o //frames/product_#### -F PNG -s 1 -e 144 -a
-ffmpeg -framerate 24 -start_number 1 -i frames/product_%04d.png \
-  -frames:v 144 -c:v libx264 -pix_fmt yuv420p product.mp4
+fps=$(python3 -c 'import json; print(json.load(open("manifest.json"))["fps"])')
+frames=$(python3 -c 'import sys; print(round(6 * float(sys.argv[1])))' "$fps")
+export STUDIO_SHOT_FPS="$fps"
+canvas='import bpy, os; fps = float(os.environ["STUDIO_SHOT_FPS"]); r = bpy.context.scene.render; r.fps = round(fps); r.fps_base = r.fps / fps; r.resolution_x = 1920; r.resolution_y = 1080; r.resolution_percentage = 100'
+"$BLENDER_BIN" -b product.blend --python-expr "$canvas" -o //frames/product_#### -F PNG -f "$((frames / 2 + 1))"
+"$BLENDER_BIN" -b product.blend --python-expr "$canvas" -o //frames/product_#### -F PNG -s 1 -e "$frames" -a
+ffmpeg -framerate "$fps" -start_number 1 -i frames/product_%04d.png \
+  -frames:v "$frames" -c:v libx264 -pix_fmt yuv420p product.mp4
 ```
 
 需要透明合成时保存 RGBA 序列；需要浮点或深度等通道时保留相应 EXR。带物理模拟的镜头先烘焙并保存缓存，再分段出帧。补坏帧可用同一工程、相机与帧号重渲。用深浅底色和最终图像尺寸检查半透明边缘。交给 Three.js 时把复杂程序材质烘焙成 UV 贴图，用导出的 GLB 在目标灯光下复查标签、透明度与高光。

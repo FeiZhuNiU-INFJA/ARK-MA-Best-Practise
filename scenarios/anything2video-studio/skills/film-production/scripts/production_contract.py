@@ -165,7 +165,8 @@ def selection_issues(plan, edit, reference_reviews=None, presentation_receipts=N
     edited = {s.get("shot_id"): s for s in edit.get("shots", [])}
     if len(edited) != len(plan["shots"]) or len(edited) != len(edit.get("shots", [])):
         issues.append("Edit requires exactly one selected segment per shot_id")
-    if edit.get("fps") != plan.get("fps") or edit.get("canvas") != plan.get("canvas"):
+    edit_canvas = edit.get("canvas", {"width": 1920, "height": 1080})
+    if edit.get("fps") != plan.get("fps") or edit_canvas != plan.get("canvas"):
         issues.append("Edit canvas/fps differ from plan")
     linked_sound = {track.get("shot_id") for track in edit.get("audio_tracks", [])
                     if isinstance(track, dict) and track.get("role") in ("native", "dialogue")

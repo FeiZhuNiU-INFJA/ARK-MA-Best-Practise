@@ -1,6 +1,11 @@
 # 数学动画、品牌动效和程序化二维镜头
 
-按[镜头选型](routes.md#代码画面的参考流程)登记本镜参考。以下命令在影片工程根目录执行，`SKILL_DIR` 指向挂载的 film-production。三个示例镜头均为 2 秒、24 fps。
+按[镜头选型](routes.md#代码画面的参考流程)登记本镜参考。以下命令在影片工程根目录执行，`SKILL_DIR` 指向挂载的 film-production。三个示例镜头均为 2 秒。先在工程根目录读取计划帧率。
+
+```bash
+fps=$(python3 -c 'import json; print(json.load(open("manifest.json"))["fps"])')
+frames=$(python3 -c 'import sys; print(round(2 * float(sys.argv[1])))' "$fps")
+```
 
 ## Manim
 
@@ -9,14 +14,14 @@
 ```bash
 mkdir -p shots/geometry
 cp "$SKILL_DIR/assets/manim/scene.py" shots/geometry/
-python3 -m manim render --renderer cairo --format mp4 -r 1280,720 --fps 24 \
+python3 -m manim render --renderer cairo --format mp4 -r 1920,1080 --fps "$fps" \
   --media_dir "$PWD/shots/geometry/media" --output_file "$PWD/shots/geometry/shot.mp4" \
   shots/geometry/scene.py Orbit
 ffprobe -v error -select_streams v:0 -count_frames \
   -show_entries stream=width,height,avg_frame_rate,nb_read_frames -of json shots/geometry/shot.mp4
 ```
 
-核对 48 帧并查看公式变化前后及关键几何状态。镜头的 base.producer 填 code，base.backend 填 manim，保留 Scene 源文件、实际采用的字体或其他输入和渲染命令。已有 Manim Community 工程沿用其 Scene 类名和依赖。
+核对实际帧数与计划并查看公式变化前后及关键几何状态。镜头的 base.producer 填 code，base.backend 填 manim，保留 Scene 源文件、实际采用的字体或其他输入和渲染命令。已有 Manim Community 工程沿用其 Scene 类名和依赖。
 
 ## Lottie Web
 
@@ -46,9 +51,9 @@ cp -R "$SKILL_DIR/assets/motion-canvas/." shots/diagram/
 shot=shots/logo
 python3 "$SKILL_DIR/scripts/render_frontend.py" doctor --output "$shot/preflight.json"
 python3 "$SKILL_DIR/scripts/render_frontend.py" preview --html "$shot/dist/index.html" \
-  --width 1280 --height 720 --fps 24 --frame 24 --total-frames 48 --output "$shot/preview.png"
+  --width 1920 --height 1080 --fps "$fps" --frame "$((frames / 2))" --total-frames "$frames" --output "$shot/preview.png"
 python3 "$SKILL_DIR/scripts/render_frontend.py" render --html "$shot/dist/index.html" \
-  --width 1280 --height 720 --fps 24 --frames 48 --total-frames 48 --output "$shot/shot.mp4"
+  --width 1920 --height 1080 --fps "$fps" --frames "$frames" --total-frames 48 --output "$shot/shot.mp4"
 ```
 
 两者的 base.backend 均填 html_browser，在镜头中写明所用工具。以浏览器为主渲染器时，按[前端契约](narration-frontend.md)登记 HTML 入口、预检、采用视频和 .render.json 收据。检查代表帧和短段的字形、动效、辅助图片；旁白和音效进入影片时间线。交付可编辑工程时保留源场景或原始 JSON、字体图片、依赖锁文件、构建命令和可离线渲染的 dist 目录。

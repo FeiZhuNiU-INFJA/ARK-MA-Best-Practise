@@ -12,16 +12,20 @@
 
 ## 从代表帧到 MP4
 
+预览和正式渲染均使用默认 1920×1080。其他交付画幅通过 `--width` 和 `--height` 指定。
+
 挂载 Skill 后设置 `SKILL_DIR` 为其绝对路径。将确认采用的 GLB 复制到场景目录内。首次准备依赖通过 npm 安装固定版本，后续以本地副本渲染。模板展示单物体转台，其他镜头可修改相机、布光和按帧计算的部件变换。模板会按展示尺度统一摆放单个主体。需要多个模型维持实物比例时统一使用场景单位和已知尺寸。
 
 ```bash
+fps=$(python3 -c 'import json; print(json.load(open("manifest.json"))["fps"])')
+frames=$(python3 -c 'import sys; print(round(6 * float(sys.argv[1])))' "$fps")
 mkdir -p scene/assets
 cp "$SKILL_DIR/assets/three/index.html" scene/index.html
 cp "$SUBJECT_GLB" scene/assets/subject.glb
 python3 "$SKILL_DIR/scripts/prepare_three.py" --project scene
 python3 "$SKILL_DIR/scripts/render_frontend.py" doctor --webgl --output scene/webgl.json
-python3 "$SKILL_DIR/scripts/render_frontend.py" preview --webgl --html scene/index.html --width 640 --height 360 --frame 36 --total-frames 144 --output scene/preview.png
-python3 "$SKILL_DIR/scripts/render_frontend.py" render --webgl --html scene/index.html --width 640 --height 360 --frames 144 --fps 24 --workers 2 --output scene/shot.mp4
+python3 "$SKILL_DIR/scripts/render_frontend.py" preview --webgl --html scene/index.html --fps "$fps" --frame "$((frames / 4))" --total-frames "$frames" --output scene/preview.png
+python3 "$SKILL_DIR/scripts/render_frontend.py" render --webgl --html scene/index.html --frames "$frames" --fps "$fps" --workers 2 --output scene/shot.mp4
 ```
 
 使用 HDR 环境光时，将选中的 Radiance `.hdr` 复制到 `scene/assets/studio.hdr`，在场景 HTML 中设置 `<body data-environment="./assets/studio.hdr">`。路径相对于 HTML。运行上面的准备命令会打包 HDRLoader，逐帧入口会等到模型和环境贴图都就绪。环境光作用于 PBR 材质，背景沿用场景设定。可用 `scene.environmentRotation.y` 调整反射方向，用 `scene.environmentIntensity` 调节强度；属性为空时使用模板原有灯光。

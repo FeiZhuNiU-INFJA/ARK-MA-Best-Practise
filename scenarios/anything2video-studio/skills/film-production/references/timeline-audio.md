@@ -3,7 +3,7 @@
 compose.py 使用相对路径。剪辑尺寸、帧率和镜头帧数以 edit 为准，源素材生成时长另计。使用整数半开帧区间和有动机的切点。
 
 ```json
-{"canvas":{"width":720,"height":1280},"fps":24,"audio_mode":"required",
+{"canvas":{"width":1080,"height":1920},"fps":24,"audio_mode":"required",
  "shots":[{"shot_id":"s1","asset_id":"a1","path":"assets/a1.mp4",
    "sha256":"实际 SHA","source_start":0.5,"playback_rate":1,"frames":72}],
  "audio_tracks":[

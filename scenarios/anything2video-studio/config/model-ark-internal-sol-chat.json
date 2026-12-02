@@ -1,6 +1,6 @@
 {
   "id": "ep-20261130140740-zcs9l",
-  "provider": "openrouter",
+  "provider": "ark_net",
   "protocol": "openai_chat_completions",
   "base_url": "https://ark-cn-beijing.bytedance.net/api/v3/chat/completions",
   "reasoning_effort": "high"

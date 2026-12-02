@@ -10,16 +10,17 @@
 
 用 `node -v` 检查运行时。模板在 Node 22.16.0 上验证；若沙箱的 Node 较旧，可运行 `npm install --prefix "$PWD/.node-runtime" node@22.16.0`，再执行 `export PATH="$PWD/.node-runtime/node_modules/.bin:$PATH"`。
 
-在工程根目录运行下列命令，其中 SKILL_DIR 为挂载的制作 Skill 路径。示例生成 1280×720、24 fps、48 帧的镜头。浏览器路径取自沙箱现有 Playwright Chromium。
+在工程根目录运行下列命令，其中 SKILL_DIR 为挂载的制作 Skill 路径。示例生成 1920×1080、计划帧率、2 秒的镜头。浏览器路径取自沙箱现有 Playwright Chromium。
 
 ```bash
 mkdir -p shots/title
 cp "$SKILL_DIR/assets/remotion/"{package.json,package-lock.json,index.jsx} shots/title/
+python3 -c 'import json; print(json.dumps({"fps":json.load(open("manifest.json"))["fps"]}))' > shots/title/shot.json
 cd shots/title
 npm ci --no-audit --no-fund
 browser=$(python3 -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
-npm run still -- preview.png --frame=24 --browser-executable="$browser"
-npm run render -- shot.mp4 --codec=h264 --concurrency=2 --browser-executable="$browser"
+npm run still -- preview.png --props=./shot.json --frame=0 --browser-executable="$browser"
+npm run render -- shot.mp4 --props=./shot.json --codec=h264 --concurrency=2 --browser-executable="$browser"
 ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,avg_frame_rate,nb_read_frames -of json shot.mp4
 ```
 

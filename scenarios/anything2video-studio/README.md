@@ -193,6 +193,8 @@ delivery.json
 
 ## 调研与实现证据
 
+制作中可从[导演选读](skills/film-production/references/library/README.md)进入完整原版 Skill 和案例，覆盖范围见[历次研究的总索引](research/skill-library/README.md)。
+
 阅读 [research/README.md](research/README.md) 和 [ARCHITECTURE.md](ARCHITECTURE.md)。18 个文档项目已逐一核查源码与固定提交。采用机制由本项目独立实现，没有复制上游视频项目源码。原始模型探测结果 `config/model-loop-probe.json` 仅保存在本地。
 
 历史外部模型核查中，TokenLinks `/responses` 的两轮工具循环曾失败：第一轮调用工具，第二轮收到工具结果后误称工具不可用。相同模型的 `/messages` 直连两轮通过，但 MA 中仍未稳定完成工具调用。随后 `gpt-6.1-terra` `/responses` 和 `claude-opus-5-5` `/messages` 均通过真实 MA 三步工具测试，Agent9介绍片使用Terra完成。原始历史证据 `config/model-alternatives-probe.json` 与 `config/ma-model-loop-verification.json` 仅保存在本地；Agent 10 使用平台原生 Seed Evolving，Agent 11 恢复 TokenLinks Terra，Agent 12 切换至 TokenLinks Sol。单轮 Bash 成功不足以证明整个生产链路可用。

@@ -1,0 +1,323 @@
+{
+  "witcharon/claude-reel-skills": {
+    "commit": "69edd7dd6b717bdd8a389e07ea6625deabd65e24",
+    "files": [
+      "LICENSE",
+      "NOTICE.md",
+      "skills/reel-taste/SKILL.md",
+      "skills/reel-taste/references/*.md",
+      "skills/motion-studio/SKILL.md",
+      "skills/motion-studio/references/*.md"
+    ]
+  },
+  "g0dam/video-studio-skills": {
+    "commit": "a99151bc42f8de7a73a6ca3caa2ab10a6a653a46",
+    "files": [
+      "LICENSE",
+      "examples/taste/*/source-log.md",
+      "examples/taste/*/taste.md",
+      "examples/taste/*/prompt-vocabulary.md",
+      "video-taste-profiler/SKILL.md",
+      "video-taste-profiler/references/*.md",
+      "video-story-lab/SKILL.md",
+      "video-story-lab/references/*.md",
+      "video-asset-bible/SKILL.md",
+      "video-asset-bible/references/*.md",
+      "video-shotboard-director/SKILL.md",
+      "video-shotboard-director/references/*.md",
+      "video-release-qa/SKILL.md",
+      "video-release-qa/references/*.md"
+    ]
+  },
+  "iart-ai/motion-design-skills": {
+    "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+    "files": [
+      "LICENSE",
+      "skills/animation-principles/SKILL.md",
+      "skills/animation-principles/references/*.md",
+      "skills/motion-art-direction/SKILL.md",
+      "skills/motion-art-direction/references/*.md",
+      "skills/shot-composition/SKILL.md",
+      "skills/shot-composition/references/*.md",
+      "skills/color-motion/SKILL.md",
+      "skills/color-motion/references/*.md",
+      "skills/beat-sync-editing/SKILL.md",
+      "skills/beat-sync-editing/references/*.md",
+      "skills/logo-animation/SKILL.md",
+      "skills/logo-animation/references/*.md",
+      "skills/motion-background/SKILL.md",
+      "skills/motion-background/references/*.md",
+      "skills/remotion-video/SKILL.md",
+      "skills/remotion-video/references/*.md"
+    ]
+  },
+  "iart-ai/data-animation-skills": {
+    "commit": "6570c0c4fbc9daa8d7ac1f1163a890352344206b",
+    "files": [
+      "LICENSE",
+      "skills/chart-animation/SKILL.md",
+      "skills/chart-animation/references/*.md",
+      "skills/animated-infographic/SKILL.md",
+      "skills/animated-infographic/references/*.md",
+      "skills/presentation-video/SKILL.md",
+      "skills/presentation-video/references/*.md"
+    ]
+  },
+  "fal-ai-community/skills": {
+    "commit": "ca79376d624d244e601f9182fa80b5bf66efec9c",
+    "files": [
+      "LICENSE",
+      "skills/cinematography/SKILL.md",
+      "skills/cinematography/references/*.md",
+      "skills/character-design/SKILL.md",
+      "skills/character-design/references/*.md",
+      "skills/storytelling/SKILL.md",
+      "skills/storytelling/references/*.md",
+      "skills/commercial/SKILL.md",
+      "skills/commercial/references/*.md"
+    ]
+  },
+  "sub-level/marketing-videos": {
+    "commit": "696073f596079c137cb8dffa00c4bb56dc508308",
+    "files": [
+      "LICENSE",
+      ".claude/skills/motion-from-reference/SKILL.md",
+      ".claude/skills/motion-from-reference/references/*.md",
+      ".claude/skills/video-audio-stack/SKILL.md",
+      ".claude/skills/video-audio-stack/references/*.md"
+    ]
+  },
+  "kmilo93sd/agent-video-editor": {
+    "commit": "8e32c0aff64c445ef1e2b87bc04408a34d68c973",
+    "files": [
+      "LICENSE",
+      "skills/editing-videos/recipes/*.md",
+      "skills/editing-videos/SKILL.md",
+      "skills/editing-videos/references/*.md"
+    ]
+  },
+  "iart-ai/webgl-animation-skills": {
+    "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+    "files": [
+      "LICENSE",
+      "skills/threejs-animation/SKILL.md",
+      "skills/threejs-animation/references/*.md",
+      "skills/shader-glsl/SKILL.md",
+      "skills/shader-glsl/references/*.md",
+      "skills/particle-system/SKILL.md",
+      "skills/particle-system/references/*.md"
+    ]
+  },
+  "zenstory-ai/drama-skills": {
+    "commit": "9055a84f6563c04fa43b599e1dbd3a216884fdde",
+    "files": [
+      "LICENSE",
+      "skills/short-drama-write/SKILL.md",
+      "skills/short-drama-write/references/*.md",
+      "skills/short-drama-develop/SKILL.md",
+      "skills/short-drama-develop/references/*.md",
+      "skills/short-drama-breakdown/SKILL.md",
+      "skills/short-drama-breakdown/references/*.md",
+      "skills/short-drama-assets/SKILL.md",
+      "skills/short-drama-assets/references/*.md",
+      "skills/short-drama-edit/SKILL.md",
+      "skills/short-drama-edit/references/*.md",
+      "skills/short-drama-review/SKILL.md",
+      "skills/short-drama-review/references/*.md"
+    ]
+  },
+  "xianyu110/ecommerce-video-skills": {
+    "commit": "96c49b349b7d975bda8f05ce6669c1d33500c269",
+    "files": [
+      "LICENSE",
+      "skills/selling-point-storyboard/SKILL.md",
+      "skills/selling-point-storyboard/references/*.md",
+      "skills/hook-3s-script/SKILL.md",
+      "skills/hook-3s-script/references/*.md",
+      "skills/unboxing-comparison-review/SKILL.md",
+      "skills/unboxing-comparison-review/references/*.md",
+      "skills/multilingual-dubbing/SKILL.md",
+      "skills/multilingual-dubbing/references/*.md",
+      "skills/cover-title-ab/SKILL.md",
+      "skills/cover-title-ab/references/*.md"
+    ]
+  },
+  "arjun988/blender-skills": {
+    "commit": "904f095d8f36a6e72adaebb08d07f884a074743d",
+    "files": [
+      "LICENSE",
+      ".claude/skills/camera-cinematography/SKILL.md",
+      ".claude/skills/camera-cinematography/references/*.md",
+      ".claude/skills/lighting/SKILL.md",
+      ".claude/skills/lighting/references/*.md",
+      ".claude/skills/materials/SKILL.md",
+      ".claude/skills/materials/references/*.md",
+      ".claude/skills/set-dressing/SKILL.md",
+      ".claude/skills/set-dressing/references/*.md"
+    ]
+  },
+  "nateherkai/hyperframes-student-kit": {
+    "commit": "10511e5af86fc47756ea89803b397422e2d89284",
+    "files": [
+      "LICENSE",
+      ".agents/skills/video-storytelling/reference/*.md",
+      "docs/STORYTELLING-WORKBOOK.md",
+      "THIRD_PARTY_NOTICES.md",
+      "licenses/*LICENSE*",
+      ".agents/skills/cut-mistakes/SKILL.md",
+      ".agents/skills/cut-mistakes/references/*.md",
+      ".agents/skills/video-storytelling/SKILL.md",
+      ".agents/skills/video-storytelling/references/*.md",
+      ".agents/skills/short-form-edit/SKILL.md",
+      ".agents/skills/short-form-edit/references/*.md"
+    ]
+  },
+  "heygen-com/hyperframes": {
+    "commit": "7975ecc423a0670a510fedd7d722146a370a0186",
+    "files": [
+      "LICENSE",
+      ".agents/skills/cut-the-curve/examples/*.md",
+      "NOTICE",
+      ".agents/skills/seam-craft/SKILL.md",
+      ".agents/skills/seam-craft/references/*.md",
+      ".agents/skills/cut-the-curve/SKILL.md",
+      ".agents/skills/cut-the-curve/references/*.md",
+      ".agents/skills/motion-doctrine/SKILL.md",
+      ".agents/skills/motion-doctrine/references/*.md",
+      ".agents/skills/captions-overlay/SKILL.md",
+      ".agents/skills/captions-overlay/references/*.md"
+    ]
+  },
+  "LearnPrompt/awesome-seedance": {
+    "commit": "922ec675669ac1aa9ba83c5dd0b66b25749fee11",
+    "files": [
+      "LICENSE",
+      "agents/skills/seedance-fashion-lookbook/SKILL.md",
+      "agents/skills/seedance-fashion-lookbook/references/*.md",
+      "agents/skills/seedance-travel-city-walk/SKILL.md",
+      "agents/skills/seedance-travel-city-walk/references/*.md",
+      "agents/skills/seedance-food-asmr/SKILL.md",
+      "agents/skills/seedance-food-asmr/references/*.md",
+      "agents/skills/seedance-3d-cartoon/SKILL.md",
+      "agents/skills/seedance-3d-cartoon/references/*.md",
+      "agents/skills/seedance-retro-dv-home-video/SKILL.md",
+      "agents/skills/seedance-retro-dv-home-video/references/*.md"
+    ]
+  },
+  "Emily2040/seedance-2.0": {
+    "commit": "4668457e560eee06e95d7fcfdf441c8c0bba802e",
+    "files": [
+      "LICENSE",
+      "references/directors-read.md",
+      "references/directing-engine.md",
+      "references/direct-for-the-model.md",
+      "references/quick-ref.md",
+      "references/cinematography-shot-language.md",
+      "references/audio-guide.md",
+      "references/audio-post-delivery.md",
+      "references/continuation-handoff.md",
+      "references/continuity-qc.md",
+      "references/first-last-frame-guide.md",
+      "references/multishot-grammar.md",
+      "references/performance-example-cards.md",
+      "references/product-example-cards.md",
+      "references/reference-transfer-contract.md",
+      "references/shot-list-continuity.md",
+      "references/shot-table.md",
+      "references/sync-budget-protocol.md",
+      "references/vocab/zh.md",
+      "skills/seedance-camera/SKILL.md",
+      "skills/seedance-camera/references/*.md",
+      "skills/seedance-motion/SKILL.md",
+      "skills/seedance-motion/references/*.md",
+      "skills/seedance-sequence/SKILL.md",
+      "skills/seedance-sequence/references/*.md",
+      "skills/seedance-characters/SKILL.md",
+      "skills/seedance-characters/references/*.md",
+      "skills/seedance-audio/SKILL.md",
+      "skills/seedance-audio/references/*.md",
+      "skills/seedance-lighting/SKILL.md",
+      "skills/seedance-lighting/references/*.md",
+      "skills/seedance-continuation/SKILL.md",
+      "skills/seedance-continuation/references/*.md"
+    ]
+  },
+  "rsmed31/video-director-skill": {
+    "commit": "a0fac6bb8026ba74b1e78462998d952120e8ac30",
+    "files": [
+      "LICENSE",
+      "skills/video-director/references/directions.yaml",
+      "skills/video-director/references/motion-library.yaml",
+      "skills/video-director/SKILL.md",
+      "skills/video-director/references/*.md"
+    ]
+  },
+  "FireRedTeam/FireRed-OpenStoryline": {
+    "commit": "c9e945215586f45c12a61c1951ee9a8e9c43a027",
+    "files": [
+      "LICENSE",
+      ".storyline/skills/speech_rough_cut_skill/SKILL.md",
+      ".storyline/skills/speech_rough_cut_skill/references/*.md",
+      ".storyline/skills/subtitle_imitation_skill/SKILL.md",
+      ".storyline/skills/subtitle_imitation_skill/references/*.md",
+      ".storyline/skills/default_editing_workflow_skill/SKILL.md",
+      ".storyline/skills/default_editing_workflow_skill/references/*.md"
+    ]
+  },
+  "ArtCog/chatcut": {
+    "commit": "562987d6783a16eb4a066aacd09f3c54217bd511",
+    "files": [
+      "LICENSE",
+      "skills/*.md"
+    ]
+  },
+  "JohnChow90/video-shotcraft": {
+    "commit": "f0849ba478826cffc8f107b8054a6e08c0b943e3",
+    "files": [
+      "LICENSE",
+      "SKILL.md",
+      "references/*.md"
+    ]
+  },
+  "Liamrjohnston/remotion-motion-graphics-skill": {
+    "commit": "b860c7921f2220b9e2a84e815ba0ae7b10858f08",
+    "files": [
+      "LICENSE",
+      "skills/*/SKILL.md",
+      "skills/*/references/*.md",
+      "docs/prompt-threads.md"
+    ]
+  },
+  "cajias/agentic-video-skills": {
+    "commit": "204cefd08bbb87fd4681f1f2b0dccbc444a978c1",
+    "files": [
+      "NOTICE",
+      "plugins/cinematic-director/skills/cinematic-director/LICENSE",
+      "plugins/cinematic-director/skills/cinematic-director/SKILL.md",
+      "plugins/cinematic-director/skills/cinematic-director/references/*.md"
+    ]
+  },
+  "62656456/ai-film-skills": {
+    "commit": "5fda5740853969c3dcb690b5b386dd1acc4c5f02",
+    "files": [
+      "LICENSE",
+      "COMMERCIAL_USE.md",
+      "THIRD_PARTY_NOTICES.md",
+      "PUBLICATION_SCOPE.md",
+      "skills/noir-design/SKILL.md",
+      "skills/noir-design/references/*.md",
+      "skills/prop-asset/SKILL.md",
+      "skills/scene-asset/SKILL.md"
+    ]
+  },
+  "affaan-m/ECC": {
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "files": [
+      "LICENSE",
+      "skills/taste-application/SKILL.md",
+      "skills/taste-distillation/SKILL.md",
+      "skills/taste-application/SOURCE.md",
+      "skills/taste-application/scripts/LICENSE"
+    ]
+  }
+}

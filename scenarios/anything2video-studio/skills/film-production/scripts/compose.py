@@ -58,7 +58,8 @@ def compose(edit_path, output):
     edit_path = edit_path.resolve()
     project = edit_path.parent
     edit = json.loads(edit_path.read_text())
-    width, height = edit["canvas"]["width"], edit["canvas"]["height"]
+    canvas = edit.get("canvas", {"width": 1920, "height": 1080})
+    width, height = canvas["width"], canvas["height"]
     fps = edit["fps"]
     if width % 2 or height % 2 or fps <= 0:
         raise ValueError("Canvas must be even and fps positive")

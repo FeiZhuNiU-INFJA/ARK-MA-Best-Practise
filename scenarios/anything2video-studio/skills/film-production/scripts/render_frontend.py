@@ -51,7 +51,7 @@ async def doctor(output, webgl=False):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         browser = await launch(p, webgl)
-        page = await browser.new_page(viewport={"width": 640, "height": 360}, device_scale_factor=1)
+        page = await browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
         await page.set_content('<html><body style="margin:0;background:#102425;color:#fff;font:42px sans-serif">前端渲染实际预检<svg width="200" height="140"><circle cx="70" cy="70" r="45" fill="#54dac2"/></svg></body></html>')
         await page.evaluate("document.fonts.ready")
         if webgl:
@@ -206,12 +206,15 @@ if __name__ == "__main__":
     d.add_argument("--webgl", action="store_true", help="检查无显示环境的 WebGL2 出图")
     for command in ("preview", "render"):
         s = sub.add_parser(command); s.add_argument("--html", type=Path, required=True); s.add_argument("--output", type=Path, required=True)
-        s.add_argument("--width", type=int, default=1280); s.add_argument("--height", type=int, default=720); s.add_argument("--fps", type=float, default=24); s.add_argument("--total-frames", type=int)
+        s.add_argument("--width", type=int, default=1920); s.add_argument("--height", type=int, default=1080); s.add_argument("--fps", type=float, help="Output fps (default: manifest.json fps in the project directory, otherwise 30)"); s.add_argument("--total-frames", type=int)
         s.add_argument("--workers", type=int, default=4)
         s.add_argument("--webgl", action="store_true", help="启用 Chromium 的软件 WebGL2 渲染")
         s.add_argument("--frame", type=int, default=0) if command == "preview" else (s.add_argument("--frames", type=int, required=True), s.add_argument("--start-frame", type=int, default=0))
     args = parser.parse_args()
     try:
+        if args.command != "doctor" and args.fps is None:
+            manifest = Path("manifest.json")
+            args.fps = json.loads(manifest.read_text())["fps"] if manifest.is_file() else 30
         result = asyncio.run(doctor(args.output, args.webgl) if args.command == "doctor" else render(args))
         print(json.dumps({k: result[k] for k in ("backend", "ready", "status", "browser_version", "frames", "output_sha256") if k in result}, ensure_ascii=False))
     except Exception as e:

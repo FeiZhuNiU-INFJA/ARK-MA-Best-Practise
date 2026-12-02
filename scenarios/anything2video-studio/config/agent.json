@@ -4,9 +4,10 @@
   "description": "按需求自主制作通用视频。支持叙事策划、连续性参考、素材生成、确定性剪辑、声音、实测审片及可恢复交付。",
   "base_agent": "ultra_vision_agent_preview",
   "model": {
-    "id": "deepseek-v4-1-flash-261017",
-    "service_tier": "default",
-    "thinking": "enabled",
+    "id": "ep-20261130140740-zcs9l",
+    "provider": "ark_net",
+    "protocol": "openai_responses",
+    "base_url": "https://ark-cn-beijing.bytedance.net/api/v3/responses",
     "reasoning_effort": "high"
   },
   "context_management": [

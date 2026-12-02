@@ -14,8 +14,9 @@ function Shot({title}) {
 }
 
 function Root() {
-  return <Composition id="StudioShot" component={Shot} durationInFrames={48}
-    fps={24} width={1280} height={720} defaultProps={{title: 'Studio'}} />;
+  return <Composition id="StudioShot" component={Shot} durationInFrames={60}
+    fps={30} width={1920} height={1080} defaultProps={{title: 'Studio', fps: 30}}
+    calculateMetadata={({props}) => ({fps: props.fps, durationInFrames: Math.round(2 * props.fps)})} />;
 }
 
 registerRoot(Root);
