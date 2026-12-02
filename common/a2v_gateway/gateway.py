@@ -363,22 +363,24 @@ class Progress:
         return text if len(text) <= limit else text[:limit].rstrip() + "…"
 
     @staticmethod
-    def tool_arguments(name, inputs):
-        if not isinstance(inputs, dict):
-            return {}
-        fields = {
-            "Bash": ("command", "timeout", "run_in_background"),
-            "Read": ("file_path", "path", "offset", "limit", "pages"),
-            "Write": ("file_path", "path"),
-        }
+    def tool_arguments(inputs):
+        sensitive = re.compile(r"(?:token|password|secret|authorization|cookie|api[_-]?key|private[_-]?key)$", re.I)
+
+        def redact(value):
+            if isinstance(value, dict):
+                return {key: "[REDACTED]" if sensitive.search(key) else redact(item)
+                        for key, item in value.items()}
+            if isinstance(value, list):
+                return [redact(item) for item in value]
+            return redact_secrets(value) if isinstance(value, str) else value
+
         arguments = {}
-        for key in fields.get(name, ()):
-            value = inputs.get(key)
-            if isinstance(value, (str, int)) and value != "":
-                text = redact_secrets(value)
-                if len(text) > 400:
-                    text = text[:400] + "…"
-                arguments[key] = text
+        for key, value in redact(inputs if isinstance(inputs, dict) else {"input": inputs}).items():
+            text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+            encoded = text.encode()
+            if len(encoded) > 12000:
+                text = encoded[:11997].decode(errors="ignore") + "…"
+            arguments[key] = text if text else '""'
         return arguments
 
     @classmethod
@@ -387,33 +389,38 @@ class Progress:
         caption = f"最近 12 次 / 共 {count} 次" if count > 12 else f"共 {count} 次"
         rows = [{"tag": "markdown", "content": f"**工具详情**　{caption}\n最近发起的调用在最上面，越往下越早。"}]
         actions = {"Bash": "Bash · 执行命令", "Read": "Read · 读取文件", "Write": "Write · 写入文件"}
-        labels = {"offset": "起始偏移", "limit": "最多行数", "pages": "页码",
-                  "timeout": "超时参数", "run_in_background": "后台运行"}
-        for index, tool in enumerate(reversed(tools[-12:])):
+        recent = tools[-12:]
+        # Share the argument text budget among visible calls, including multibyte text.
+        call_budget = 12000 // max(1, len(recent))
+        for index, tool in enumerate(reversed(recent)):
             if index:
                 rows.append({"tag": "hr"})
             name, status = tool["name"], tool["status"]
             marker = "✅" if status == "完成" else "⏳" if status in cls.ACTIVE else "❌"
-            action = actions.get(name, tool["label"])
+            action = actions.get(name) or (name if tool["label"] == "执行制作工具" else f'{tool["label"]} · {name}')
             prefix = "最新调用 · " if index == 0 else ""
             rows.append({"tag": "markdown", "content": f"**{prefix}{action}**　{marker} {status}"})
             lines = []
-            if tool["detail"]:
-                lines.append(tool["detail"])
             arguments = tool.get("arguments", {})
+            if tool["detail"] and (not isinstance(arguments, dict) or "description" not in arguments):
+                lines.append(tool["detail"])
             if isinstance(arguments, str):
                 lines.append(arguments)  # Previously persisted card history.
             else:
-                path = arguments.get("file_path") or arguments.get("path")
-                if path:
-                    lines.append(path)
-                if arguments.get("command"):
-                    lines.append("$ " + arguments["command"])
-                options = [f"{label} {arguments[key]}" for key, label in labels.items() if key in arguments]
-                if options:
-                    lines.append(" · ".join(options))
-            if name not in actions:
-                lines.append(name)
+                remaining = call_budget
+                # Short values leave their unused space for prompts, code and other long inputs.
+                limits = {}
+                for index_left, (key, value) in enumerate(sorted(arguments.items(), key=lambda item: len(item[1].encode()))):
+                    limit = remaining // (len(arguments) - index_left)
+                    size = len(value.encode())
+                    limits[key] = limit
+                    remaining -= min(limit, size)
+                for key, value in arguments.items():
+                    encoded = value.encode()
+                    if len(encoded) > limits[key]:
+                        value = encoded[:max(0, limits[key] - 3)].decode(errors="ignore") + "…"
+                    prefix = "$ " if name == "Bash" and key == "command" else ""
+                    lines.append(f"{key} = {prefix}{value}")
             if lines:
                 rows.append({"tag": "div", "text": {"tag": "plain_text", "content": "\n".join(lines)}})
         return rows
@@ -487,14 +494,14 @@ class Progress:
             if event["id"] in self.tools:
                 return
             name = clean(event.get("name", "工具"))[:80]
-            inputs = event.get("input") or {}
+            inputs = event.get("input", event.get("arguments", {}))
             detail = inputs.get("description", "") if isinstance(inputs, dict) else ""
             self.tools[event["id"]] = {
                 "name": name, "status": "执行中",
                 "detail": self.excerpt(card_message(detail), 120),
                 "label": self.TOOL_LABELS.get(name, "执行制作工具")}
             if profile.SHOW_TOOL_ARGUMENTS:
-                arguments = self.tool_arguments(name, inputs)
+                arguments = self.tool_arguments(inputs)
                 if arguments:
                     self.tools[event["id"]]["arguments"] = arguments
             self.status = "正在制作"
@@ -527,8 +534,7 @@ class Progress:
         tools = list(self.tools.values())
         active = [t for t in tools if t["status"] in self.ACTIVE]
         failed = [t for t in tools if t["status"] in {"失败", "校验拒绝"}]
-        stats = [f"已用 {minutes:02d}:{seconds:02d}", f"分析 {len(self.thinking)} 次",
-                 f"工具 {len(tools)} 次"]
+        stats = [f"分析 {len(self.thinking)} 次", f"工具 {len(tools)} 次"]
         if active:
             stats.append(f"进行中 {len(active)} 项")
         if failed:
@@ -539,7 +545,9 @@ class Progress:
         attention = (phase in ("paused", "failed") or outcome.get("incomplete_reason")
                      or outcome.get("gaps") or outcome.get("stop_reason") in RECOVERABLE_STOPS
                      or job.get("deferred_files") or job.get("preview_errors"))
-        if attention:
+        if phase == "failed":
+            color = "red"
+        elif attention:
             color = "orange"
         elif job.get("stop_requested") or outcome.get("stop_reason") == "user_interrupt":
             color = "grey"
@@ -549,26 +557,37 @@ class Progress:
             color = "purple"
         else:
             color = "blue"
-        title = clean(self.status)
-        if self.brief:
-            title += " · " + self.excerpt(" ".join(self.brief.split()), 32)
-        header = {"title": {"tag": "plain_text", "content": title}, "template": color}
+        title = self.excerpt(" ".join(self.brief.split()), 40) or "视频制作"
+        header = {"title": {"tag": "plain_text", "content": title}, "template": color,
+                  "subtitle": {"tag": "plain_text",
+                               "content": f"{clean(self.status)}　·　已用 {minutes:02d}:{seconds:02d}"}}
         elements = []
-        if active and not attention and phase not in ("complete", "delivering"):
-            lines = ["**正在进行**", *(t["detail"] or t["label"] for t in active[-2:])]
-            if len(active) > 2:
-                lines.append(f"另有 {len(active) - 2} 项进行中")
-            elements.append({"tag": "markdown", "content": "\n".join(lines)})
         message = card_message(self.text)
         if message:
             label = "制作进度"
             if attention:
                 label = "处理说明"
+            elif phase == "complete":
+                label = "本轮结果"
             elements.append({"tag": "markdown", "content": f"**{label}**\n" + self.excerpt(message, 180)})
             if len(message) > 180:
                 elements.append(self.panel("完整回复", [
                     {"tag": "markdown", "content": self.excerpt(message, 6500)}],
                     "progress-full-message"))
+        if active and not attention and phase not in ("complete", "delivering"):
+            current = [t["detail"] or t["label"] for t in reversed(active[-2:])]
+            if len(active) > 2:
+                current.append(f"另有 {len(active) - 2} 项进行中")
+            elements.append({
+                "tag": "column_set", "columns": [{
+                    "tag": "column", "width": "weighted", "weight": 1,
+                    "background_style": "blue-50", "padding": "12px", "vertical_spacing": "4px",
+                    "elements": [
+                        {"tag": "markdown", "text_size": "notation", "content": "正在进行"},
+                        {"tag": "div", "text": {"tag": "plain_text", "content": "\n".join(current)}},
+                    ],
+                }],
+            })
         previous = [summary for eid, text in self.messages.items()
                     if eid != self.message_id and (summary := card_message(text))]
         if previous:
@@ -577,6 +596,20 @@ class Progress:
                                        "progress-history"))
         if job.get("control_feedback"):
             elements.append({"tag": "markdown", "content": clean(job["control_feedback"])})
+        if elements:
+            elements.append({"tag": "hr"})
+        elements.append({"tag": "markdown", "text_size": "notation", "content": " · ".join(stats)})
+        details = self.tool_rows(tools) if tools else []
+        if self.brief:
+            details.append({"tag": "markdown", "content": "**任务需求**\n" + self.brief})
+        session = job.get("session") or self.session
+        if session:
+            console_url = ("https://console.volcengine.com/ark/region:cn-beijing/managed-agents/sessions/"
+                           + urllib.parse.quote(session, safe="") + "/view")
+            elements.append({"tag": "markdown", "text_size": "notation",
+                             "content": f"Session ID：[{session}]({console_url})"})
+        if details:
+            elements.append(self.panel("任务记录", details, "progress-details"))
         actions = card_actions(job) if job.get("owner") else ()
         for action in actions:
             resume = action == "resume"
@@ -595,23 +628,9 @@ class Progress:
             elements.append(button)
         if actions:
             elements.append({"tag": "markdown", "text_size": "notation", "content": "仅任务发起人可操作。"})
-        if elements:
-            elements.append({"tag": "hr"})
-        elements.append({"tag": "markdown", "text_size": "notation", "content": " · ".join(stats)})
-        details = self.tool_rows(tools) if tools else []
-        if self.brief:
-            details.append({"tag": "markdown", "content": "**任务需求**\n" + self.brief})
-        session = job.get("session") or self.session
-        if session:
-            console_url = ("https://console.volcengine.com/ark/region:cn-beijing/managed-agents/sessions/"
-                           + urllib.parse.quote(session, safe="") + "/view")
-            elements.append({"tag": "markdown", "text_size": "notation",
-                             "content": f"Session ID：[{session}]({console_url})"})
-        if details:
-            elements.append(self.panel("任务记录", details, "progress-details"))
         return {
             "schema": "2.0", "config": {"wide_screen_mode": True},
-            "header": header, "body": {"vertical_spacing": "8px", "elements": elements}}
+            "header": header, "body": {"padding": "16px", "vertical_spacing": "12px", "elements": elements}}
 
 
 

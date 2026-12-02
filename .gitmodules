@@ -1,0 +1,4 @@
+[submodule "common/docs"]
+	path = common/docs
+	url = https://github.com/FeiZhuNiU-INFJA/ARK_DOCS.git
+	branch = main

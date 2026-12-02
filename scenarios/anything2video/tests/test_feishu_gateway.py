@@ -86,8 +86,16 @@ class ProgressTests(unittest.TestCase):
 
     @staticmethod
     def visible(card):
-        return "\n".join(e.get("content", "") for e in card["body"]["elements"]
-                         if e["tag"] == "markdown")
+        def visible_text(elements):
+            for element in elements:
+                if element["tag"] == "markdown":
+                    yield element["content"]
+                elif element["tag"] == "div":
+                    yield element["text"]["content"]
+                elif element["tag"] == "column_set":
+                    for column in element["columns"]:
+                        yield from visible_text(column["elements"])
+        return "\n".join(visible_text(card["body"]["elements"]))
 
     def test_session_id_in_live_and_restored_cards(self):
         progress = g.Progress()
@@ -148,7 +156,7 @@ class ProgressTests(unittest.TestCase):
         self.assertIn("$ cat skills/film-production/SKILL.md [SIGNED_URL]", card)
         self.assertNotIn("token=secret", card)
 
-    def test_file_arguments_survive_restore_and_omit_write_body(self):
+    def test_file_arguments_survive_restore(self):
         progress = g.Progress()
         for name, inputs in (
                 ("Read", {"file_path": "skills/film-production/references/rendering.md", "offset": 0, "limit": 20}),
@@ -161,12 +169,20 @@ class ProgressTests(unittest.TestCase):
         self.assertIn("最近发起的调用在最上面，越往下越早。", rows[0]["content"])
         self.assertIn("最新调用 · Write", rows[1]["content"])
         self.assertNotIn("最新调用", rows[4]["content"])
-        self.assertEqual(rows[2]["text"]["content"], "/mnt/session/outputs/script.md")
+        self.assertEqual(rows[2]["text"]["content"], "file_path = /mnt/session/outputs/script.md\ncontent = private body")
         self.assertEqual(rows[3]["tag"], "hr")
         self.assertIn("Read", rows[4]["content"])
         self.assertEqual(rows[5]["text"]["content"],
-                         "skills/film-production/references/rendering.md\n起始偏移 0 · 最多行数 20")
-        self.assertNotIn("private body", str(restored.snapshot()))
+                         "file_path = skills/film-production/references/rendering.md\noffset = 0\nlimit = 20")
+        for event_type in ("agent.tool_use", "agent.custom_tool_use", "agent.mcp_tool_use"):
+            restored.apply({"id": event_type, "type": event_type, "name": "OtherTool",
+                            "input": {"settings": {"layers": [0, False], "api_key": "hidden"},
+                                      "prompt": "镜头说明", "optional": None}})
+        card = json.dumps(restored.card(), ensure_ascii=False)
+        self.assertEqual(card.count("prompt = 镜头说明"), 3)
+        self.assertIn("[0, false]", card)
+        self.assertIn("optional = null", card)
+        self.assertNotIn("hidden", card)
 
     def test_redacts_secrets_and_signed_urls(self):
         with patch.dict(os.environ, {"FEISHU_APP_SECRET": "test-secret"}):
@@ -183,7 +199,10 @@ class ProgressTests(unittest.TestCase):
         progress.apply({"id": "tool", "type": "agent.tool_use", "name": "Bash",
                         "input": {"description": "渲染单缸剖面", "command": "private command"}})
         card = progress.card()
+        self.assertEqual(card["header"]["title"]["content"], "讲解发动机")
+        self.assertIn("已用", card["header"]["subtitle"]["content"])
         visible = self.visible(card)
+        self.assertLess(visible.index("旁白实测"), visible.index("正在进行"))
         self.assertIn("旁白实测约 41 秒", visible)
         self.assertIn("制作进度", visible)
         self.assertNotIn("先核实原理", visible)

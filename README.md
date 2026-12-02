@@ -2,7 +2,9 @@
 
 > 一组围绕**火山方舟 Managed Agents（MA）**的可运行最佳实践：按**场景**组织，通用件下沉到 `common/`。
 
-每个场景是一个独立目录（含自己的 README、代码、案例）；跨场景共享的东西（MA 官方文档合集及其维护脚本）放在 `common/`。想上手某个场景，直接进它的目录看 README。
+每个场景是一个独立目录（含自己的 README、代码、案例）；通用文档由
+[ARK_DOCS](https://github.com/FeiZhuNiU-INFJA/ARK_DOCS) 独立维护，通过 Git submodule
+挂在 `common/docs/`。想上手某个场景，直接进它的目录看 README。
 
 ## 顶层结构
 
@@ -14,15 +16,16 @@ ark-agent-feishu-bot/
 ├── environment.yml                   # MA × 飞书 Bot 的 conda 环境
 ├── debug-oauth-vault-token-limit.md  # OAuth Vault Token 上限排查记录
 ├── common/                           # 跨场景共享的文档与维护工具
-│   ├── docs/
+│   ├── docs/                        # ARK_DOCS submodule，固定文档版本
 │   │   ├── README.md                 # 分类文档索引
 │   │   ├── MA/                       # MA 官方文档、架构全景、BYOK 与飞书接入
 │   │   ├── seedance/                 # Seedance 2.5 系列教程与提示词指南
 │   │   ├── seedream/                 # Seedream 5.5 教程
 │   │   ├── seed3D/                   # 3D 生成任务 API
-│   │   └── doubao-voice/             # 豆包音频生成、语音合成与鉴权说明
+│   │   ├── doubao-voice/             # 豆包音频生成、语音合成与鉴权说明
+│   │   └── scripts/                  # 文档仓库独立维护的同步与校验脚本
 │   ├── scripts/
-│   │   └── sync_seed_docs.py         # 同步 Seed 系列与豆包语音官方原文
+│   │   └── sync_seed_docs.py         # 兼容入口，调用文档仓库脚本
 │   └── skills/                       # 上述文档的同步与校验 skill
 │       ├── volc-docs-sync/
 │       ├── lark-channel-docs-sync/
@@ -74,6 +77,22 @@ ark-agent-feishu-bot/
   ```
 
 ## 上手
+
+首次克隆时同时获取文档 submodule：
+
+```bash
+git clone --recurse-submodules https://github.com/FeiZhuNiU-INFJA/ARK-MA-Best-Practise.git
+```
+
+已有克隆在仓库根目录执行以下命令，获取主项目记录的文档版本：
+
+```bash
+git submodule update --init --recursive
+```
+
+升级到 ARK_DOCS 最新 `main` 时，执行 `git submodule update --remote common/docs`，
+再提交 `common/docs` 的版本指针。文档同步脚本在文档仓库内维护，
+上面的原命令入口继续可用；详情见 [文档维护说明](common/docs/README.md#独立维护与项目引用)。
 
 每个场景自带完整的环境搭建与运行说明——进对应目录看 README。跨场景**没有统一的一键安装**：各场景的依赖与环境相互独立。
 
