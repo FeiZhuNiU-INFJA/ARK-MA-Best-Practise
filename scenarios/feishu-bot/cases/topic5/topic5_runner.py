@@ -1369,6 +1369,13 @@ class Topic5Runner:
                 await self.resume_job(job, f"G3 {decision}: {note}")
                 return
             elif hc_kind == "G4":
+                manager = os.environ.get("TOPIC5_REPORT_MANAGER_OPEN_ID", "").strip()
+                draft = (payload.get("review_context") or {}).get("delivery_draft") or {}
+                if manager:
+                    try:
+                        await asyncio.to_thread(self._feishu.ensure_doc_manager, draft["doc_token"], manager)
+                    except Exception:
+                        log.exception("topic5 default manager grant failed job=%s", job_id)
                 self._store.append_receipt(
                     receipt_type="delivery.ready",
                     sender="topic5_coordinator",
